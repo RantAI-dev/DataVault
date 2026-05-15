@@ -1,0 +1,4463 @@
+{
+  "name": "rag-golden-seed",
+  "version": "2026-05-13",
+  "updatedAt": "2026-05-13T09:00:38.264Z",
+  "defaultGroupIds": [
+    "cmos4a93p0001x6rkga3w3zck"
+  ],
+  "entries": [
+    {
+      "id": "lookup-en-amendemen-psak-109-dan-psak-107",
+      "query": "What is Amendemen PSAK 109 dan PSAK 107?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Amendemen PSAK 109 dan PSAK 107"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-amendemen-psak-109-dan-psak-107",
+      "query": "Jelaskan Amendemen PSAK 109 dan PSAK 107",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Amendemen PSAK 109 dan PSAK 107"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-amendemen-psak-109-dan-psak-107",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Amendemen PSAK 109 dan PSAK 107"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Amendemen PSAK 109 dan PSAK 107?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Amendemen PSAK 109 dan PSAK 107>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-amendemen-psak-109-dan-psak-1071",
+      "query": "What is AMENDEMEN PSAK 109 dan PSAK 1071?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "AMENDEMEN PSAK 109 dan PSAK 1071"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-amendemen-psak-109-dan-psak-1071",
+      "query": "Jelaskan AMENDEMEN PSAK 109 dan PSAK 1071",
+      "kind": "lookup",
+      "expectedDocs": [
+        "AMENDEMEN PSAK 109 dan PSAK 1071"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-amendemen-psak-109-dan-psak-1071",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "AMENDEMEN PSAK 109 dan PSAK 1071"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is AMENDEMEN PSAK 109 dan PSAK 1071?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained AMENDEMEN PSAK 109 dan PSAK 1071>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-amendemen-psak-109-dan-psak-10711-kontrak-yang-mengacu-pada-",
+      "query": "What is AMENDEMEN PSAK 109 dan PSAK 10711 Kontrak yang mengacu pada listrik Bergantung Alam?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "AMENDEMEN PSAK 109 dan PSAK 10711 Kontrak yang mengacu pada listrik Bergantung Alam"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-amendemen-psak-109-dan-psak-10711-kontrak-yang-mengacu-pada-",
+      "query": "Jelaskan AMENDEMEN PSAK 109 dan PSAK 10711 Kontrak yang mengacu pada listrik Bergantung Alam",
+      "kind": "lookup",
+      "expectedDocs": [
+        "AMENDEMEN PSAK 109 dan PSAK 10711 Kontrak yang mengacu pada listrik Bergantung Alam"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-amendemen-psak-109-dan-psak-10711-kontrak-yang-mengacu-pada-",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "AMENDEMEN PSAK 109 dan PSAK 10711 Kontrak yang mengacu pada listrik Bergantung Alam"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is AMENDEMEN PSAK 109 dan PSAK 10711 Kontrak yang mengacu pada listrik Bergantung Alam?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained AMENDEMEN PSAK 109 dan PSAK 10711 Kontrak yang mengacu pada listrik Bergantung Alam>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-amendemen-psak-109-dan-psak-107-final-2025-21-april-1klasifi",
+      "query": "What is Amendemen PSAK 109 dan PSAK 107 FINAL (2025, 21 April)1Klasifikasi dan Pengukuran Industri Keuangan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Amendemen PSAK 109 dan PSAK 107 FINAL (2025, 21 April)1Klasifikasi dan Pengukuran Industri Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-amendemen-psak-109-dan-psak-107-final-2025-21-april-1klasifi",
+      "query": "Jelaskan Amendemen PSAK 109 dan PSAK 107 FINAL (2025, 21 April)1Klasifikasi dan Pengukuran Industri Keuangan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Amendemen PSAK 109 dan PSAK 107 FINAL (2025, 21 April)1Klasifikasi dan Pengukuran Industri Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-amendemen-psak-109-dan-psak-107-final-2025-21-april-1klasifi",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Amendemen PSAK 109 dan PSAK 107 FINAL (2025, 21 April)1Klasifikasi dan Pengukuran Industri Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Amendemen PSAK 109 dan PSAK 107 FINAL (2025, 21 April)1Klasifikasi dan Pengukuran Industri Keuangan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Amendemen PSAK 109 dan PSAK 107 FINAL (2025, 21 April)1Klasifikasi dan Pengukuran Industri Keuangan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-amendemen-psak-119-entitas-anak-tanpa-akuntabilitas-publik-p",
+      "query": "What is Amendemen PSAK 119 Entitas Anak Tanpa Akuntabilitas Publik   Pengungkapan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Amendemen PSAK 119 Entitas Anak Tanpa Akuntabilitas Publik   Pengungkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-amendemen-psak-119-entitas-anak-tanpa-akuntabilitas-publik-p",
+      "query": "Jelaskan Amendemen PSAK 119 Entitas Anak Tanpa Akuntabilitas Publik   Pengungkapan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Amendemen PSAK 119 Entitas Anak Tanpa Akuntabilitas Publik   Pengungkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-amendemen-psak-119-entitas-anak-tanpa-akuntabilitas-publik-p",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Amendemen PSAK 119 Entitas Anak Tanpa Akuntabilitas Publik   Pengungkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Amendemen PSAK 119 Entitas Anak Tanpa Akuntabilitas Publik   Pengungkapan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Amendemen PSAK 119 Entitas Anak Tanpa Akuntabilitas Publik   Pengungkapan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-buletin-implementasi-volume-1",
+      "query": "What is Buletin Implementasi Volume 1?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 1"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-buletin-implementasi-volume-1",
+      "query": "Jelaskan Buletin Implementasi Volume 1",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 1"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-buletin-implementasi-volume-1",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 1"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Buletin Implementasi Volume 1?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Buletin Implementasi Volume 1>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-buletin-implementasi-volume-10",
+      "query": "What is Buletin_Implementasi_Volume_10?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_10"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-buletin-implementasi-volume-10",
+      "query": "Jelaskan Buletin_Implementasi_Volume_10",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_10"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-buletin-implementasi-volume-10",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_10"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Buletin_Implementasi_Volume_10?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Buletin_Implementasi_Volume_10>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-buletin-implementasi-volume-11",
+      "query": "What is Buletin_Implementasi_Volume_11?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_11"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-buletin-implementasi-volume-11",
+      "query": "Jelaskan Buletin_Implementasi_Volume_11",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_11"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-buletin-implementasi-volume-11",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_11"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Buletin_Implementasi_Volume_11?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Buletin_Implementasi_Volume_11>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-buletin-implementasi-volume-2",
+      "query": "What is Buletin Implementasi Volume 2?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 2"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-buletin-implementasi-volume-2",
+      "query": "Jelaskan Buletin Implementasi Volume 2",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 2"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-buletin-implementasi-volume-2",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 2"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Buletin Implementasi Volume 2?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Buletin Implementasi Volume 2>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-buletin-implementasi-volume-3",
+      "query": "What is Buletin Implementasi Volume 3?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 3"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-buletin-implementasi-volume-3",
+      "query": "Jelaskan Buletin Implementasi Volume 3",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 3"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-buletin-implementasi-volume-3",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 3"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Buletin Implementasi Volume 3?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Buletin Implementasi Volume 3>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-buletin-implementasi-volume-4",
+      "query": "What is Buletin Implementasi Volume 4?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 4"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-buletin-implementasi-volume-4",
+      "query": "Jelaskan Buletin Implementasi Volume 4",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 4"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-buletin-implementasi-volume-4",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 4"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Buletin Implementasi Volume 4?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Buletin Implementasi Volume 4>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-buletin-implementasi-volume-5",
+      "query": "What is Buletin Implementasi Volume 5?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 5"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-buletin-implementasi-volume-5",
+      "query": "Jelaskan Buletin Implementasi Volume 5",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 5"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-buletin-implementasi-volume-5",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 5"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Buletin Implementasi Volume 5?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Buletin Implementasi Volume 5>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-buletin-implementasi-volume-6",
+      "query": "What is Buletin Implementasi Volume 6?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 6"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-buletin-implementasi-volume-6",
+      "query": "Jelaskan Buletin Implementasi Volume 6",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 6"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-buletin-implementasi-volume-6",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 6"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Buletin Implementasi Volume 6?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Buletin Implementasi Volume 6>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-buletin-implementasi-volume-7",
+      "query": "What is Buletin Implementasi Volume 7?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 7"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-buletin-implementasi-volume-7",
+      "query": "Jelaskan Buletin Implementasi Volume 7",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 7"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-buletin-implementasi-volume-7",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Buletin Implementasi Volume 7"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Buletin Implementasi Volume 7?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Buletin Implementasi Volume 7>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-buletin-implementasi-volume-8",
+      "query": "What is Buletin_Implementasi_Volume_8?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_8"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-buletin-implementasi-volume-8",
+      "query": "Jelaskan Buletin_Implementasi_Volume_8",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_8"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-buletin-implementasi-volume-8",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_8"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Buletin_Implementasi_Volume_8?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Buletin_Implementasi_Volume_8>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-buletin-implementasi-volume-9",
+      "query": "What is Buletin_Implementasi_Volume_9?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_9"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-buletin-implementasi-volume-9",
+      "query": "Jelaskan Buletin_Implementasi_Volume_9",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_9"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-buletin-implementasi-volume-9",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Buletin_Implementasi_Volume_9"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Buletin_Implementasi_Volume_9?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Buletin_Implementasi_Volume_9>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-101-perubahan-atas-liabilitas-aktivitas-purnaoperasi-re",
+      "query": "What is ISAK 101 Perubahan Atas Liabilitas Aktivitas Purnaoperasi, Restorasi, Dan Liabilitas Serupa?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 101 Perubahan Atas Liabilitas Aktivitas Purnaoperasi, Restorasi, Dan Liabilitas Serupa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-101-perubahan-atas-liabilitas-aktivitas-purnaoperasi-re",
+      "query": "Jelaskan ISAK 101 Perubahan Atas Liabilitas Aktivitas Purnaoperasi, Restorasi, Dan Liabilitas Serupa",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 101 Perubahan Atas Liabilitas Aktivitas Purnaoperasi, Restorasi, Dan Liabilitas Serupa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-101-perubahan-atas-liabilitas-aktivitas-purnaoperasi-re",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 101 Perubahan Atas Liabilitas Aktivitas Purnaoperasi, Restorasi, Dan Liabilitas Serupa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 101 Perubahan Atas Liabilitas Aktivitas Purnaoperasi, Restorasi, Dan Liabilitas Serupa?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 101 Perubahan Atas Liabilitas Aktivitas Purnaoperasi, Restorasi, Dan Liabilitas Serupa>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-107-penerapan-pendekatan-penyajian-kembali-dalam-psak-2",
+      "query": "What is ISAK 107 Penerapan Pendekatan Penyajian Kembali Dalam PSAK 229  Pelaporan Keuangan dalam ekonomi Hiperinflasi?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 107 Penerapan Pendekatan Penyajian Kembali Dalam PSAK 229  Pelaporan Keuangan dalam ekonomi Hiperinflasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-107-penerapan-pendekatan-penyajian-kembali-dalam-psak-2",
+      "query": "Jelaskan ISAK 107 Penerapan Pendekatan Penyajian Kembali Dalam PSAK 229  Pelaporan Keuangan dalam ekonomi Hiperinflasi",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 107 Penerapan Pendekatan Penyajian Kembali Dalam PSAK 229  Pelaporan Keuangan dalam ekonomi Hiperinflasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-107-penerapan-pendekatan-penyajian-kembali-dalam-psak-2",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 107 Penerapan Pendekatan Penyajian Kembali Dalam PSAK 229  Pelaporan Keuangan dalam ekonomi Hiperinflasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 107 Penerapan Pendekatan Penyajian Kembali Dalam PSAK 229  Pelaporan Keuangan dalam ekonomi Hiperinflasi?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 107 Penerapan Pendekatan Penyajian Kembali Dalam PSAK 229  Pelaporan Keuangan dalam ekonomi Hiperinflasi>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-110-laporan-keuangan-interim-dan-penurunan-nilai",
+      "query": "What is ISAK 110 Laporan Keuangan Interim Dan Penurunan Nilai?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 110 Laporan Keuangan Interim Dan Penurunan Nilai"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-110-laporan-keuangan-interim-dan-penurunan-nilai",
+      "query": "Jelaskan ISAK 110 Laporan Keuangan Interim Dan Penurunan Nilai",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 110 Laporan Keuangan Interim Dan Penurunan Nilai"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-110-laporan-keuangan-interim-dan-penurunan-nilai",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 110 Laporan Keuangan Interim Dan Penurunan Nilai"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 110 Laporan Keuangan Interim Dan Penurunan Nilai?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 110 Laporan Keuangan Interim Dan Penurunan Nilai>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-112-perjanjian-konsesi-jasa",
+      "query": "What is ISAK 112 Perjanjian Konsesi Jasa?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 112 Perjanjian Konsesi Jasa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-112-perjanjian-konsesi-jasa",
+      "query": "Jelaskan ISAK 112 Perjanjian Konsesi Jasa",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 112 Perjanjian Konsesi Jasa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-112-perjanjian-konsesi-jasa",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 112 Perjanjian Konsesi Jasa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 112 Perjanjian Konsesi Jasa?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 112 Perjanjian Konsesi Jasa>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-114-psak-219-batas-aset-imbalan-pasti-persyaratab-penda",
+      "query": "What is ISAK 114 PSAK 219   BAtas Aset Imbalan Pasti, Persyaratab Pendanaan Minimum, dan Interaksinya?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 114 PSAK 219   BAtas Aset Imbalan Pasti, Persyaratab Pendanaan Minimum, dan Interaksinya"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-114-psak-219-batas-aset-imbalan-pasti-persyaratab-penda",
+      "query": "Jelaskan ISAK 114 PSAK 219   BAtas Aset Imbalan Pasti, Persyaratab Pendanaan Minimum, dan Interaksinya",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 114 PSAK 219   BAtas Aset Imbalan Pasti, Persyaratab Pendanaan Minimum, dan Interaksinya"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-114-psak-219-batas-aset-imbalan-pasti-persyaratab-penda",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 114 PSAK 219   BAtas Aset Imbalan Pasti, Persyaratab Pendanaan Minimum, dan Interaksinya"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 114 PSAK 219   BAtas Aset Imbalan Pasti, Persyaratab Pendanaan Minimum, dan Interaksinya?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 114 PSAK 219   BAtas Aset Imbalan Pasti, Persyaratab Pendanaan Minimum, dan Interaksinya>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-116-lindung-nilai-investasi-neto-dalam-kegiatan-usaha-l",
+      "query": "What is ISAK 116 Lindung Nilai Investasi Neto Dalam Kegiatan Usaha Luar Negeri?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 116 Lindung Nilai Investasi Neto Dalam Kegiatan Usaha Luar Negeri"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-116-lindung-nilai-investasi-neto-dalam-kegiatan-usaha-l",
+      "query": "Jelaskan ISAK 116 Lindung Nilai Investasi Neto Dalam Kegiatan Usaha Luar Negeri",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 116 Lindung Nilai Investasi Neto Dalam Kegiatan Usaha Luar Negeri"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-116-lindung-nilai-investasi-neto-dalam-kegiatan-usaha-l",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 116 Lindung Nilai Investasi Neto Dalam Kegiatan Usaha Luar Negeri"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 116 Lindung Nilai Investasi Neto Dalam Kegiatan Usaha Luar Negeri?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 116 Lindung Nilai Investasi Neto Dalam Kegiatan Usaha Luar Negeri>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-117-distribusi-aset-nonkas-kepada-pemilik",
+      "query": "What is ISAK 117 Distribusi Aset NonKas Kepada Pemilik?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 117 Distribusi Aset NonKas Kepada Pemilik"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-117-distribusi-aset-nonkas-kepada-pemilik",
+      "query": "Jelaskan ISAK 117 Distribusi Aset NonKas Kepada Pemilik",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 117 Distribusi Aset NonKas Kepada Pemilik"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-117-distribusi-aset-nonkas-kepada-pemilik",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 117 Distribusi Aset NonKas Kepada Pemilik"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 117 Distribusi Aset NonKas Kepada Pemilik?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 117 Distribusi Aset NonKas Kepada Pemilik>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-119-pengharian-liabilitas-keuangan-dengan-instrumen-eku",
+      "query": "What is ISAK 119 Pengharian Liabilitas Keuangan Dengan Instrumen Ekuitas?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 119 Pengharian Liabilitas Keuangan Dengan Instrumen Ekuitas"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-119-pengharian-liabilitas-keuangan-dengan-instrumen-eku",
+      "query": "Jelaskan ISAK 119 Pengharian Liabilitas Keuangan Dengan Instrumen Ekuitas",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 119 Pengharian Liabilitas Keuangan Dengan Instrumen Ekuitas"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-119-pengharian-liabilitas-keuangan-dengan-instrumen-eku",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 119 Pengharian Liabilitas Keuangan Dengan Instrumen Ekuitas"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 119 Pengharian Liabilitas Keuangan Dengan Instrumen Ekuitas?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 119 Pengharian Liabilitas Keuangan Dengan Instrumen Ekuitas>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-120-biaya-pengupasan-lapisan-tanah-dalam-tahap-produksi",
+      "query": "What is ISAK 120 Biaya Pengupasan Lapisan Tanah Dalam Tahap Produksi Pada Tambang Terbuka?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 120 Biaya Pengupasan Lapisan Tanah Dalam Tahap Produksi Pada Tambang Terbuka"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-120-biaya-pengupasan-lapisan-tanah-dalam-tahap-produksi",
+      "query": "Jelaskan ISAK 120 Biaya Pengupasan Lapisan Tanah Dalam Tahap Produksi Pada Tambang Terbuka",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 120 Biaya Pengupasan Lapisan Tanah Dalam Tahap Produksi Pada Tambang Terbuka"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-120-biaya-pengupasan-lapisan-tanah-dalam-tahap-produksi",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 120 Biaya Pengupasan Lapisan Tanah Dalam Tahap Produksi Pada Tambang Terbuka"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 120 Biaya Pengupasan Lapisan Tanah Dalam Tahap Produksi Pada Tambang Terbuka?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 120 Biaya Pengupasan Lapisan Tanah Dalam Tahap Produksi Pada Tambang Terbuka>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-121-pungutan",
+      "query": "What is ISAK 121 Pungutan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 121 Pungutan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-121-pungutan",
+      "query": "Jelaskan ISAK 121 Pungutan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 121 Pungutan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-121-pungutan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 121 Pungutan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 121 Pungutan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 121 Pungutan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-122-transaksi-valuta-asing-dan-imbalan-di-muka",
+      "query": "What is ISAK 122 Transaksi Valuta Asing Dan Imbalan Di Muka?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 122 Transaksi Valuta Asing Dan Imbalan Di Muka"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-122-transaksi-valuta-asing-dan-imbalan-di-muka",
+      "query": "Jelaskan ISAK 122 Transaksi Valuta Asing Dan Imbalan Di Muka",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 122 Transaksi Valuta Asing Dan Imbalan Di Muka"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-122-transaksi-valuta-asing-dan-imbalan-di-muka",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 122 Transaksi Valuta Asing Dan Imbalan Di Muka"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 122 Transaksi Valuta Asing Dan Imbalan Di Muka?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 122 Transaksi Valuta Asing Dan Imbalan Di Muka>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-123-ketidakpastian-dalam-perlakuan-pajak-penghasilan",
+      "query": "What is ISAK 123 Ketidakpastian Dalam Perlakuan Pajak Penghasilan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 123 Ketidakpastian Dalam Perlakuan Pajak Penghasilan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-123-ketidakpastian-dalam-perlakuan-pajak-penghasilan",
+      "query": "Jelaskan ISAK 123 Ketidakpastian Dalam Perlakuan Pajak Penghasilan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 123 Ketidakpastian Dalam Perlakuan Pajak Penghasilan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-123-ketidakpastian-dalam-perlakuan-pajak-penghasilan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 123 Ketidakpastian Dalam Perlakuan Pajak Penghasilan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 123 Ketidakpastian Dalam Perlakuan Pajak Penghasilan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 123 Ketidakpastian Dalam Perlakuan Pajak Penghasilan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-210-bantuan-pemerintah-tidak-berelasi-spesifik-dengan-a",
+      "query": "What is ISAK 210 Bantuan Pemerintah   Tidak Berelasi Spesifik Dengan Aktivitas Operasi?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 210 Bantuan Pemerintah   Tidak Berelasi Spesifik Dengan Aktivitas Operasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-210-bantuan-pemerintah-tidak-berelasi-spesifik-dengan-a",
+      "query": "Jelaskan ISAK 210 Bantuan Pemerintah   Tidak Berelasi Spesifik Dengan Aktivitas Operasi",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 210 Bantuan Pemerintah   Tidak Berelasi Spesifik Dengan Aktivitas Operasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-210-bantuan-pemerintah-tidak-berelasi-spesifik-dengan-a",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 210 Bantuan Pemerintah   Tidak Berelasi Spesifik Dengan Aktivitas Operasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 210 Bantuan Pemerintah   Tidak Berelasi Spesifik Dengan Aktivitas Operasi?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 210 Bantuan Pemerintah   Tidak Berelasi Spesifik Dengan Aktivitas Operasi>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-225-pajak-penghasilan-perubahan-dalam-status-pajak-enti",
+      "query": "What is ISAK 225 Pajak Penghasilan   Perubahan Dalam Status Pajak Entitas Atau Para Pemegang Saham?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 225 Pajak Penghasilan   Perubahan Dalam Status Pajak Entitas Atau Para Pemegang Saham"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-225-pajak-penghasilan-perubahan-dalam-status-pajak-enti",
+      "query": "Jelaskan ISAK 225 Pajak Penghasilan   Perubahan Dalam Status Pajak Entitas Atau Para Pemegang Saham",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 225 Pajak Penghasilan   Perubahan Dalam Status Pajak Entitas Atau Para Pemegang Saham"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-225-pajak-penghasilan-perubahan-dalam-status-pajak-enti",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 225 Pajak Penghasilan   Perubahan Dalam Status Pajak Entitas Atau Para Pemegang Saham"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 225 Pajak Penghasilan   Perubahan Dalam Status Pajak Entitas Atau Para Pemegang Saham?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 225 Pajak Penghasilan   Perubahan Dalam Status Pajak Entitas Atau Para Pemegang Saham>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-229-perjanjian-konsesi-jasa-pengunkapan",
+      "query": "What is ISAK 229 Perjanjian Konsesi Jasa  Pengunkapan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 229 Perjanjian Konsesi Jasa  Pengunkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-229-perjanjian-konsesi-jasa-pengunkapan",
+      "query": "Jelaskan ISAK 229 Perjanjian Konsesi Jasa  Pengunkapan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 229 Perjanjian Konsesi Jasa  Pengunkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-229-perjanjian-konsesi-jasa-pengunkapan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 229 Perjanjian Konsesi Jasa  Pengunkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 229 Perjanjian Konsesi Jasa  Pengunkapan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 229 Perjanjian Konsesi Jasa  Pengunkapan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-232-aset-takberwujud-biaya-situs-web",
+      "query": "What is ISAK 232 ASet Takberwujud   Biaya Situs WEB?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 232 ASet Takberwujud   Biaya Situs WEB"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-232-aset-takberwujud-biaya-situs-web",
+      "query": "Jelaskan ISAK 232 ASet Takberwujud   Biaya Situs WEB",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 232 ASet Takberwujud   Biaya Situs WEB"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-232-aset-takberwujud-biaya-situs-web",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 232 ASet Takberwujud   Biaya Situs WEB"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 232 ASet Takberwujud   Biaya Situs WEB?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 232 ASet Takberwujud   Biaya Situs WEB>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-331-interprestasi-atas-ruang-lingkup-psak-240-properti-",
+      "query": "What is ISAK 331 Interprestasi Atas Ruang Lingkup PSAK 240   Properti Investasi NoRestriction?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 331 Interprestasi Atas Ruang Lingkup PSAK 240   Properti Investasi NoRestriction"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-331-interprestasi-atas-ruang-lingkup-psak-240-properti-",
+      "query": "Jelaskan ISAK 331 Interprestasi Atas Ruang Lingkup PSAK 240   Properti Investasi NoRestriction",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 331 Interprestasi Atas Ruang Lingkup PSAK 240   Properti Investasi NoRestriction"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-331-interprestasi-atas-ruang-lingkup-psak-240-properti-",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 331 Interprestasi Atas Ruang Lingkup PSAK 240   Properti Investasi NoRestriction"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 331 Interprestasi Atas Ruang Lingkup PSAK 240   Properti Investasi NoRestriction?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 331 Interprestasi Atas Ruang Lingkup PSAK 240   Properti Investasi NoRestriction>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-332-definisi-dan-hierarki-standar-akuntansi-keuangan",
+      "query": "What is ISAK 332 Definisi Dan Hierarki Standar Akuntansi Keuangan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 332 Definisi Dan Hierarki Standar Akuntansi Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-332-definisi-dan-hierarki-standar-akuntansi-keuangan",
+      "query": "Jelaskan ISAK 332 Definisi Dan Hierarki Standar Akuntansi Keuangan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 332 Definisi Dan Hierarki Standar Akuntansi Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-332-definisi-dan-hierarki-standar-akuntansi-keuangan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 332 Definisi Dan Hierarki Standar Akuntansi Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 332 Definisi Dan Hierarki Standar Akuntansi Keuangan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 332 Definisi Dan Hierarki Standar Akuntansi Keuangan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-335-penyajian-laporan-keuangan-entitas-berorientasi-non",
+      "query": "What is ISAK 335 Penyajian Laporan Keuangan Entitas Berorientasi NonLaba?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 335 Penyajian Laporan Keuangan Entitas Berorientasi NonLaba"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-335-penyajian-laporan-keuangan-entitas-berorientasi-non",
+      "query": "Jelaskan ISAK 335 Penyajian Laporan Keuangan Entitas Berorientasi NonLaba",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 335 Penyajian Laporan Keuangan Entitas Berorientasi NonLaba"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-335-penyajian-laporan-keuangan-entitas-berorientasi-non",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 335 Penyajian Laporan Keuangan Entitas Berorientasi NonLaba"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 335 Penyajian Laporan Keuangan Entitas Berorientasi NonLaba?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 335 Penyajian Laporan Keuangan Entitas Berorientasi NonLaba>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-isak-336-interpretasi-atas-interaksi-antara-ketentuan-mengen",
+      "query": "What is ISAK 336 Interpretasi Atas Interaksi Antara Ketentuan Mengenai Hak atas Tanah Dalam PSAK 216  Aset Tetap Dan PSAK 116  Sewa?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 336 Interpretasi Atas Interaksi Antara Ketentuan Mengenai Hak atas Tanah Dalam PSAK 216  Aset Tetap Dan PSAK 116  Sewa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-isak-336-interpretasi-atas-interaksi-antara-ketentuan-mengen",
+      "query": "Jelaskan ISAK 336 Interpretasi Atas Interaksi Antara Ketentuan Mengenai Hak atas Tanah Dalam PSAK 216  Aset Tetap Dan PSAK 116  Sewa",
+      "kind": "lookup",
+      "expectedDocs": [
+        "ISAK 336 Interpretasi Atas Interaksi Antara Ketentuan Mengenai Hak atas Tanah Dalam PSAK 216  Aset Tetap Dan PSAK 116  Sewa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-isak-336-interpretasi-atas-interaksi-antara-ketentuan-mengen",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "ISAK 336 Interpretasi Atas Interaksi Antara Ketentuan Mengenai Hak atas Tanah Dalam PSAK 216  Aset Tetap Dan PSAK 116  Sewa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is ISAK 336 Interpretasi Atas Interaksi Antara Ketentuan Mengenai Hak atas Tanah Dalam PSAK 216  Aset Tetap Dan PSAK 116  Sewa?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained ISAK 336 Interpretasi Atas Interaksi Antara Ketentuan Mengenai Hak atas Tanah Dalam PSAK 216  Aset Tetap Dan PSAK 116  Sewa>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-kerangka-konsept-pelaporan-keuangan",
+      "query": "What is Kerangka Konsept Pelaporan Keuangan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Kerangka Konsept Pelaporan Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-kerangka-konsept-pelaporan-keuangan",
+      "query": "Jelaskan Kerangka Konsept Pelaporan Keuangan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Kerangka Konsept Pelaporan Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-kerangka-konsept-pelaporan-keuangan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Kerangka Konsept Pelaporan Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Kerangka Konsept Pelaporan Keuangan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Kerangka Konsept Pelaporan Keuangan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-panduan-praktek-sak-membuat-pertimbangan-materialitas",
+      "query": "What is Panduan Praktek SAK Membuat Pertimbangan Materialitas?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Panduan Praktek SAK Membuat Pertimbangan Materialitas"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-panduan-praktek-sak-membuat-pertimbangan-materialitas",
+      "query": "Jelaskan Panduan Praktek SAK Membuat Pertimbangan Materialitas",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Panduan Praktek SAK Membuat Pertimbangan Materialitas"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-panduan-praktek-sak-membuat-pertimbangan-materialitas",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Panduan Praktek SAK Membuat Pertimbangan Materialitas"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Panduan Praktek SAK Membuat Pertimbangan Materialitas?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Panduan Praktek SAK Membuat Pertimbangan Materialitas>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-penyesuaian-tahunan-2024-sak-indonesia",
+      "query": "What is Penyesuaian Tahunan 2024 SAK Indonesia?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Penyesuaian Tahunan 2024 SAK Indonesia"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-penyesuaian-tahunan-2024-sak-indonesia",
+      "query": "Jelaskan Penyesuaian Tahunan 2024 SAK Indonesia",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Penyesuaian Tahunan 2024 SAK Indonesia"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-penyesuaian-tahunan-2024-sak-indonesia",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Penyesuaian Tahunan 2024 SAK Indonesia"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Penyesuaian Tahunan 2024 SAK Indonesia?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Penyesuaian Tahunan 2024 SAK Indonesia>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-penyesuaian-tahunan-2024-sak-indonesia",
+      "query": "What is Penyesuaian Tahunan 2024 SAK Indonesia?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Penyesuaian Tahunan 2024 SAK Indonesia"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-penyesuaian-tahunan-2024-sak-indonesia",
+      "query": "Jelaskan Penyesuaian Tahunan 2024 SAK Indonesia",
+      "kind": "lookup",
+      "expectedDocs": [
+        "Penyesuaian Tahunan 2024 SAK Indonesia"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-penyesuaian-tahunan-2024-sak-indonesia",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "Penyesuaian Tahunan 2024 SAK Indonesia"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is Penyesuaian Tahunan 2024 SAK Indonesia?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained Penyesuaian Tahunan 2024 SAK Indonesia>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-10-pencabutan-psak-51-akuntansi-kuasi-reorganisasi",
+      "query": "What is PPSAK 10 Pencabutan PSAK 51  Akuntansi kuasi reorganisasi?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 10 Pencabutan PSAK 51  Akuntansi kuasi reorganisasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-10-pencabutan-psak-51-akuntansi-kuasi-reorganisasi",
+      "query": "Jelaskan PPSAK 10 Pencabutan PSAK 51  Akuntansi kuasi reorganisasi",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 10 Pencabutan PSAK 51  Akuntansi kuasi reorganisasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-10-pencabutan-psak-51-akuntansi-kuasi-reorganisasi",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 10 Pencabutan PSAK 51  Akuntansi kuasi reorganisasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 10 Pencabutan PSAK 51  Akuntansi kuasi reorganisasi?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 10 Pencabutan PSAK 51  Akuntansi kuasi reorganisasi>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-11-pencabutan-psak-39-akuntansi-kerja-sama-operasi",
+      "query": "What is PPSAK 11 Pencabutan PSAK 39  Akuntansi Kerja Sama Operasi ?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 11 Pencabutan PSAK 39  Akuntansi Kerja Sama Operasi "
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-11-pencabutan-psak-39-akuntansi-kerja-sama-operasi",
+      "query": "Jelaskan PPSAK 11 Pencabutan PSAK 39  Akuntansi Kerja Sama Operasi ",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 11 Pencabutan PSAK 39  Akuntansi Kerja Sama Operasi "
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-11-pencabutan-psak-39-akuntansi-kerja-sama-operasi",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 11 Pencabutan PSAK 39  Akuntansi Kerja Sama Operasi "
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 11 Pencabutan PSAK 39  Akuntansi Kerja Sama Operasi ?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 11 Pencabutan PSAK 39  Akuntansi Kerja Sama Operasi >"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-12-pencabutan-psak-33-aktivitas-pengupasan-lapisan-tan",
+      "query": "What is PPSAK 12 Pencabutan PSAK 33  Aktivitas Pengupasan Lapisan Tanah dan Pengelolaan Lingkungan Hidup pada Pertambangan Umum?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 12 Pencabutan PSAK 33  Aktivitas Pengupasan Lapisan Tanah dan Pengelolaan Lingkungan Hidup pada Pertambangan Umum"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-12-pencabutan-psak-33-aktivitas-pengupasan-lapisan-tan",
+      "query": "Jelaskan PPSAK 12 Pencabutan PSAK 33  Aktivitas Pengupasan Lapisan Tanah dan Pengelolaan Lingkungan Hidup pada Pertambangan Umum",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 12 Pencabutan PSAK 33  Aktivitas Pengupasan Lapisan Tanah dan Pengelolaan Lingkungan Hidup pada Pertambangan Umum"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-12-pencabutan-psak-33-aktivitas-pengupasan-lapisan-tan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 12 Pencabutan PSAK 33  Aktivitas Pengupasan Lapisan Tanah dan Pengelolaan Lingkungan Hidup pada Pertambangan Umum"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 12 Pencabutan PSAK 33  Aktivitas Pengupasan Lapisan Tanah dan Pengelolaan Lingkungan Hidup pada Pertambangan Umum?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 12 Pencabutan PSAK 33  Aktivitas Pengupasan Lapisan Tanah dan Pengelolaan Lingkungan Hidup pada Pertambangan Umum>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-13-pencabutan-psak-45-pelaporan-keuangan-entitas-nirla",
+      "query": "What is PPSAK 13 Pencabutan PSAK 45  Pelaporan Keuangan Entitas Nirlaba (efektif 1 Januari 2020)?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 13 Pencabutan PSAK 45  Pelaporan Keuangan Entitas Nirlaba (efektif 1 Januari 2020)"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-13-pencabutan-psak-45-pelaporan-keuangan-entitas-nirla",
+      "query": "Jelaskan PPSAK 13 Pencabutan PSAK 45  Pelaporan Keuangan Entitas Nirlaba (efektif 1 Januari 2020)",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 13 Pencabutan PSAK 45  Pelaporan Keuangan Entitas Nirlaba (efektif 1 Januari 2020)"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-13-pencabutan-psak-45-pelaporan-keuangan-entitas-nirla",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 13 Pencabutan PSAK 45  Pelaporan Keuangan Entitas Nirlaba (efektif 1 Januari 2020)"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 13 Pencabutan PSAK 45  Pelaporan Keuangan Entitas Nirlaba (efektif 1 Januari 2020)?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 13 Pencabutan PSAK 45  Pelaporan Keuangan Entitas Nirlaba (efektif 1 Januari 2020)>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-1-pencabutan-psak-32-akuntansi-pengusahaan-hutan-psak-",
+      "query": "What is PPSAK 1 Pencabutan PSAK 32  Akuntansi Pengusahaan Hutan, PSAK 35  Akuntansi Pendapatan Jasa Telekomunikasi, PSAK 37  Akuntansi Penyelenggara?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 1 Pencabutan PSAK 32  Akuntansi Pengusahaan Hutan, PSAK 35  Akuntansi Pendapatan Jasa Telekomunikasi, PSAK 37  Akuntansi Penyelenggara"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-1-pencabutan-psak-32-akuntansi-pengusahaan-hutan-psak-",
+      "query": "Jelaskan PPSAK 1 Pencabutan PSAK 32  Akuntansi Pengusahaan Hutan, PSAK 35  Akuntansi Pendapatan Jasa Telekomunikasi, PSAK 37  Akuntansi Penyelenggara",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 1 Pencabutan PSAK 32  Akuntansi Pengusahaan Hutan, PSAK 35  Akuntansi Pendapatan Jasa Telekomunikasi, PSAK 37  Akuntansi Penyelenggara"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-1-pencabutan-psak-32-akuntansi-pengusahaan-hutan-psak-",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 1 Pencabutan PSAK 32  Akuntansi Pengusahaan Hutan, PSAK 35  Akuntansi Pendapatan Jasa Telekomunikasi, PSAK 37  Akuntansi Penyelenggara"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 1 Pencabutan PSAK 32  Akuntansi Pengusahaan Hutan, PSAK 35  Akuntansi Pendapatan Jasa Telekomunikasi, PSAK 37  Akuntansi Penyelenggara?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 1 Pencabutan PSAK 32  Akuntansi Pengusahaan Hutan, PSAK 35  Akuntansi Pendapatan Jasa Telekomunikasi, PSAK 37  Akuntansi Penyelenggara>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-2-pencabutan-psak-41-akuntansi-waran-dan-psak-43-akunt",
+      "query": "What is PPSAK 2 Pencabutan PSAK 41 Akuntansi Waran dan PSAK 43 AkuntansiI Anjak Piutang?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 2 Pencabutan PSAK 41 Akuntansi Waran dan PSAK 43 AkuntansiI Anjak Piutang"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-2-pencabutan-psak-41-akuntansi-waran-dan-psak-43-akunt",
+      "query": "Jelaskan PPSAK 2 Pencabutan PSAK 41 Akuntansi Waran dan PSAK 43 AkuntansiI Anjak Piutang",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 2 Pencabutan PSAK 41 Akuntansi Waran dan PSAK 43 AkuntansiI Anjak Piutang"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-2-pencabutan-psak-41-akuntansi-waran-dan-psak-43-akunt",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 2 Pencabutan PSAK 41 Akuntansi Waran dan PSAK 43 AkuntansiI Anjak Piutang"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 2 Pencabutan PSAK 41 Akuntansi Waran dan PSAK 43 AkuntansiI Anjak Piutang?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 2 Pencabutan PSAK 41 Akuntansi Waran dan PSAK 43 AkuntansiI Anjak Piutang>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-3-pencabutan-psak-54-akuntansi-rekstrukturisasi-utang-",
+      "query": "What is PPSAK 3 Pencabutan PSAK 54  Akuntansi Rekstrukturisasi Utang Piutang Bermasalah?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 3 Pencabutan PSAK 54  Akuntansi Rekstrukturisasi Utang Piutang Bermasalah"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-3-pencabutan-psak-54-akuntansi-rekstrukturisasi-utang-",
+      "query": "Jelaskan PPSAK 3 Pencabutan PSAK 54  Akuntansi Rekstrukturisasi Utang Piutang Bermasalah",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 3 Pencabutan PSAK 54  Akuntansi Rekstrukturisasi Utang Piutang Bermasalah"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-3-pencabutan-psak-54-akuntansi-rekstrukturisasi-utang-",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 3 Pencabutan PSAK 54  Akuntansi Rekstrukturisasi Utang Piutang Bermasalah"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 3 Pencabutan PSAK 54  Akuntansi Rekstrukturisasi Utang Piutang Bermasalah?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 3 Pencabutan PSAK 54  Akuntansi Rekstrukturisasi Utang Piutang Bermasalah>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-4-pencabutan-psak-31-akuntansi-perbankan-psak-42-akunt",
+      "query": "What is PPSAK 4 Pencabutan PSAK 31  Akuntansi Perbankan, PSAK 42  Akuntansi Perusahaan Efek, PSAK 49  Akuntansi Perusahaan Reksa Dana?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 4 Pencabutan PSAK 31  Akuntansi Perbankan, PSAK 42  Akuntansi Perusahaan Efek, PSAK 49  Akuntansi Perusahaan Reksa Dana"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-4-pencabutan-psak-31-akuntansi-perbankan-psak-42-akunt",
+      "query": "Jelaskan PPSAK 4 Pencabutan PSAK 31  Akuntansi Perbankan, PSAK 42  Akuntansi Perusahaan Efek, PSAK 49  Akuntansi Perusahaan Reksa Dana",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 4 Pencabutan PSAK 31  Akuntansi Perbankan, PSAK 42  Akuntansi Perusahaan Efek, PSAK 49  Akuntansi Perusahaan Reksa Dana"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-4-pencabutan-psak-31-akuntansi-perbankan-psak-42-akunt",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 4 Pencabutan PSAK 31  Akuntansi Perbankan, PSAK 42  Akuntansi Perusahaan Efek, PSAK 49  Akuntansi Perusahaan Reksa Dana"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 4 Pencabutan PSAK 31  Akuntansi Perbankan, PSAK 42  Akuntansi Perusahaan Efek, PSAK 49  Akuntansi Perusahaan Reksa Dana?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 4 Pencabutan PSAK 31  Akuntansi Perbankan, PSAK 42  Akuntansi Perusahaan Efek, PSAK 49  Akuntansi Perusahaan Reksa Dana>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-5-pencabutan-isak-06-interpretasi-atas-paragraf-12-dan",
+      "query": "What is PPSAK 5 Pencabutan ISAK 06  Interpretasi atas paragraf 12 dan 16 PSAK 55 (1999) tentang Instrumen Derivatif Melekat pada Kontrak Dalam Mata Uang Asing?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 5 Pencabutan ISAK 06  Interpretasi atas paragraf 12 dan 16 PSAK 55 (1999) tentang Instrumen Derivatif Melekat pada Kontrak Dalam Mata Uang Asing"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-5-pencabutan-isak-06-interpretasi-atas-paragraf-12-dan",
+      "query": "Jelaskan PPSAK 5 Pencabutan ISAK 06  Interpretasi atas paragraf 12 dan 16 PSAK 55 (1999) tentang Instrumen Derivatif Melekat pada Kontrak Dalam Mata Uang Asing",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 5 Pencabutan ISAK 06  Interpretasi atas paragraf 12 dan 16 PSAK 55 (1999) tentang Instrumen Derivatif Melekat pada Kontrak Dalam Mata Uang Asing"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-5-pencabutan-isak-06-interpretasi-atas-paragraf-12-dan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 5 Pencabutan ISAK 06  Interpretasi atas paragraf 12 dan 16 PSAK 55 (1999) tentang Instrumen Derivatif Melekat pada Kontrak Dalam Mata Uang Asing"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 5 Pencabutan ISAK 06  Interpretasi atas paragraf 12 dan 16 PSAK 55 (1999) tentang Instrumen Derivatif Melekat pada Kontrak Dalam Mata Uang Asing?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 5 Pencabutan ISAK 06  Interpretasi atas paragraf 12 dan 16 PSAK 55 (1999) tentang Instrumen Derivatif Melekat pada Kontrak Dalam Mata Uang Asing>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-6-pencabutan-psak-21-akuntansi-ekuitas-isak-1-interpre",
+      "query": "What is PPSAK 6 Pencabutan PSAK 21  Akuntansi Ekuitas, ISAK 1  Interpretasi atas Paragraf 23 PSAK No. 21 tentang Penentuan Harga Pasar Dividen Saham, ISAK 2  Interpretasi atas Pen?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 6 Pencabutan PSAK 21  Akuntansi Ekuitas, ISAK 1  Interpretasi atas Paragraf 23 PSAK No. 21 tentang Penentuan Harga Pasar Dividen Saham, ISAK 2  Interpretasi atas Pen"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-6-pencabutan-psak-21-akuntansi-ekuitas-isak-1-interpre",
+      "query": "Jelaskan PPSAK 6 Pencabutan PSAK 21  Akuntansi Ekuitas, ISAK 1  Interpretasi atas Paragraf 23 PSAK No. 21 tentang Penentuan Harga Pasar Dividen Saham, ISAK 2  Interpretasi atas Pen",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 6 Pencabutan PSAK 21  Akuntansi Ekuitas, ISAK 1  Interpretasi atas Paragraf 23 PSAK No. 21 tentang Penentuan Harga Pasar Dividen Saham, ISAK 2  Interpretasi atas Pen"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-6-pencabutan-psak-21-akuntansi-ekuitas-isak-1-interpre",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 6 Pencabutan PSAK 21  Akuntansi Ekuitas, ISAK 1  Interpretasi atas Paragraf 23 PSAK No. 21 tentang Penentuan Harga Pasar Dividen Saham, ISAK 2  Interpretasi atas Pen"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 6 Pencabutan PSAK 21  Akuntansi Ekuitas, ISAK 1  Interpretasi atas Paragraf 23 PSAK No. 21 tentang Penentuan Harga Pasar Dividen Saham, ISAK 2  Interpretasi atas Pen?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 6 Pencabutan PSAK 21  Akuntansi Ekuitas, ISAK 1  Interpretasi atas Paragraf 23 PSAK No. 21 tentang Penentuan Harga Pasar Dividen Saham, ISAK 2  Interpretasi atas Pen>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-8-pencabutan-psak-27-akuntansi-perkoperasian",
+      "query": "What is PPSAK 8 Pencabutan PSAK 27  Akuntansi Perkoperasian?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 8 Pencabutan PSAK 27  Akuntansi Perkoperasian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-8-pencabutan-psak-27-akuntansi-perkoperasian",
+      "query": "Jelaskan PPSAK 8 Pencabutan PSAK 27  Akuntansi Perkoperasian",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 8 Pencabutan PSAK 27  Akuntansi Perkoperasian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-8-pencabutan-psak-27-akuntansi-perkoperasian",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 8 Pencabutan PSAK 27  Akuntansi Perkoperasian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 8 Pencabutan PSAK 27  Akuntansi Perkoperasian?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 8 Pencabutan PSAK 27  Akuntansi Perkoperasian>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-ppsak-9-pencabutan-isak-5-interpretasi-atas-paragraf-14-psak",
+      "query": "What is PPSAK 9 Pencabutan ISAK 5  Interpretasi atas Paragraf 14 PSAK 50 (1998) Tentang Pelaporan Perubahan Nijlai Wajar Investai Efek alam Kelompok Tersdia Untuk Dijual?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 9 Pencabutan ISAK 5  Interpretasi atas Paragraf 14 PSAK 50 (1998) Tentang Pelaporan Perubahan Nijlai Wajar Investai Efek alam Kelompok Tersdia Untuk Dijual"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-ppsak-9-pencabutan-isak-5-interpretasi-atas-paragraf-14-psak",
+      "query": "Jelaskan PPSAK 9 Pencabutan ISAK 5  Interpretasi atas Paragraf 14 PSAK 50 (1998) Tentang Pelaporan Perubahan Nijlai Wajar Investai Efek alam Kelompok Tersdia Untuk Dijual",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PPSAK 9 Pencabutan ISAK 5  Interpretasi atas Paragraf 14 PSAK 50 (1998) Tentang Pelaporan Perubahan Nijlai Wajar Investai Efek alam Kelompok Tersdia Untuk Dijual"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-ppsak-9-pencabutan-isak-5-interpretasi-atas-paragraf-14-psak",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PPSAK 9 Pencabutan ISAK 5  Interpretasi atas Paragraf 14 PSAK 50 (1998) Tentang Pelaporan Perubahan Nijlai Wajar Investai Efek alam Kelompok Tersdia Untuk Dijual"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PPSAK 9 Pencabutan ISAK 5  Interpretasi atas Paragraf 14 PSAK 50 (1998) Tentang Pelaporan Perubahan Nijlai Wajar Investai Efek alam Kelompok Tersdia Untuk Dijual?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PPSAK 9 Pencabutan ISAK 5  Interpretasi atas Paragraf 14 PSAK 50 (1998) Tentang Pelaporan Perubahan Nijlai Wajar Investai Efek alam Kelompok Tersdia Untuk Dijual>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-102-pembayaran-berbasis-saham",
+      "query": "What is PSAK 102 Pembayaran Berbasis Saham?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 102 Pembayaran Berbasis Saham"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-102-pembayaran-berbasis-saham",
+      "query": "Jelaskan PSAK 102 Pembayaran Berbasis Saham",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 102 Pembayaran Berbasis Saham"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-102-pembayaran-berbasis-saham",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 102 Pembayaran Berbasis Saham"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 102 Pembayaran Berbasis Saham?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 102 Pembayaran Berbasis Saham>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-103-kombinasi-bisnis",
+      "query": "What is PSAK 103 Kombinasi Bisnis?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 103 Kombinasi Bisnis"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-103-kombinasi-bisnis",
+      "query": "Jelaskan PSAK 103 Kombinasi Bisnis",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 103 Kombinasi Bisnis"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-103-kombinasi-bisnis",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 103 Kombinasi Bisnis"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 103 Kombinasi Bisnis?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 103 Kombinasi Bisnis>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-105-aset-tidak-lancar-yang-dikuasai-untuk-dijual-dan-op",
+      "query": "What is PSAK 105 Aset Tidak Lancar Yang Dikuasai Untuk Dijual dan Operasi Yang Dihentikan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 105 Aset Tidak Lancar Yang Dikuasai Untuk Dijual dan Operasi Yang Dihentikan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-105-aset-tidak-lancar-yang-dikuasai-untuk-dijual-dan-op",
+      "query": "Jelaskan PSAK 105 Aset Tidak Lancar Yang Dikuasai Untuk Dijual dan Operasi Yang Dihentikan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 105 Aset Tidak Lancar Yang Dikuasai Untuk Dijual dan Operasi Yang Dihentikan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-105-aset-tidak-lancar-yang-dikuasai-untuk-dijual-dan-op",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 105 Aset Tidak Lancar Yang Dikuasai Untuk Dijual dan Operasi Yang Dihentikan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 105 Aset Tidak Lancar Yang Dikuasai Untuk Dijual dan Operasi Yang Dihentikan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 105 Aset Tidak Lancar Yang Dikuasai Untuk Dijual dan Operasi Yang Dihentikan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-106-aktivitas-eksplorasi-dan-evaluasi-pada-pertambangan",
+      "query": "What is PSAK 106 Aktivitas Eksplorasi dan Evaluasi Pada Pertambangan Sumber Daya Mineral?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 106 Aktivitas Eksplorasi dan Evaluasi Pada Pertambangan Sumber Daya Mineral"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-106-aktivitas-eksplorasi-dan-evaluasi-pada-pertambangan",
+      "query": "Jelaskan PSAK 106 Aktivitas Eksplorasi dan Evaluasi Pada Pertambangan Sumber Daya Mineral",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 106 Aktivitas Eksplorasi dan Evaluasi Pada Pertambangan Sumber Daya Mineral"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-106-aktivitas-eksplorasi-dan-evaluasi-pada-pertambangan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 106 Aktivitas Eksplorasi dan Evaluasi Pada Pertambangan Sumber Daya Mineral"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 106 Aktivitas Eksplorasi dan Evaluasi Pada Pertambangan Sumber Daya Mineral?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 106 Aktivitas Eksplorasi dan Evaluasi Pada Pertambangan Sumber Daya Mineral>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-107-instrumen-keuangan-pengungkapan",
+      "query": "What is PSAK 107 Instrumen Keuangan Pengungkapan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 107 Instrumen Keuangan Pengungkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-107-instrumen-keuangan-pengungkapan",
+      "query": "Jelaskan PSAK 107 Instrumen Keuangan Pengungkapan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 107 Instrumen Keuangan Pengungkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-107-instrumen-keuangan-pengungkapan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 107 Instrumen Keuangan Pengungkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 107 Instrumen Keuangan Pengungkapan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 107 Instrumen Keuangan Pengungkapan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-108-segmen-operasi",
+      "query": "What is PSAK 108 Segmen Operasi?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 108 Segmen Operasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-108-segmen-operasi",
+      "query": "Jelaskan PSAK 108 Segmen Operasi",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 108 Segmen Operasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-108-segmen-operasi",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 108 Segmen Operasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 108 Segmen Operasi?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 108 Segmen Operasi>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-109-instrumen-keuangan",
+      "query": "What is PSAK 109 Instrumen Keuangan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 109 Instrumen Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-109-instrumen-keuangan",
+      "query": "Jelaskan PSAK 109 Instrumen Keuangan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 109 Instrumen Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-109-instrumen-keuangan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 109 Instrumen Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 109 Instrumen Keuangan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 109 Instrumen Keuangan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-110-laporan-keuangan-konsolidasian",
+      "query": "What is PSAK 110 Laporan Keuangan Konsolidasian?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 110 Laporan Keuangan Konsolidasian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-110-laporan-keuangan-konsolidasian",
+      "query": "Jelaskan PSAK 110 Laporan Keuangan Konsolidasian",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 110 Laporan Keuangan Konsolidasian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-110-laporan-keuangan-konsolidasian",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 110 Laporan Keuangan Konsolidasian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 110 Laporan Keuangan Konsolidasian?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 110 Laporan Keuangan Konsolidasian>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-111-pengaturan-bersama",
+      "query": "What is PSAK 111 Pengaturan Bersama?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 111 Pengaturan Bersama"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-111-pengaturan-bersama",
+      "query": "Jelaskan PSAK 111 Pengaturan Bersama",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 111 Pengaturan Bersama"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-111-pengaturan-bersama",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 111 Pengaturan Bersama"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 111 Pengaturan Bersama?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 111 Pengaturan Bersama>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-112-pengungkapan-kepentingan-dalam-entitas-lain",
+      "query": "What is PSAK 112 Pengungkapan Kepentingan Dalam Entitas Lain?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 112 Pengungkapan Kepentingan Dalam Entitas Lain"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-112-pengungkapan-kepentingan-dalam-entitas-lain",
+      "query": "Jelaskan PSAK 112 Pengungkapan Kepentingan Dalam Entitas Lain",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 112 Pengungkapan Kepentingan Dalam Entitas Lain"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-112-pengungkapan-kepentingan-dalam-entitas-lain",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 112 Pengungkapan Kepentingan Dalam Entitas Lain"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 112 Pengungkapan Kepentingan Dalam Entitas Lain?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 112 Pengungkapan Kepentingan Dalam Entitas Lain>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-113-pengukuran-nilai-wajar",
+      "query": "What is PSAK 113 Pengukuran Nilai Wajar?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 113 Pengukuran Nilai Wajar"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-113-pengukuran-nilai-wajar",
+      "query": "Jelaskan PSAK 113 Pengukuran Nilai Wajar",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 113 Pengukuran Nilai Wajar"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-113-pengukuran-nilai-wajar",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 113 Pengukuran Nilai Wajar"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 113 Pengukuran Nilai Wajar?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 113 Pengukuran Nilai Wajar>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-115-pendapatan-dari-kontrak-dengan-pelangan",
+      "query": "What is PSAK 115 Pendapatan Dari Kontrak Dengan Pelangan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 115 Pendapatan Dari Kontrak Dengan Pelangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-115-pendapatan-dari-kontrak-dengan-pelangan",
+      "query": "Jelaskan PSAK 115 Pendapatan Dari Kontrak Dengan Pelangan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 115 Pendapatan Dari Kontrak Dengan Pelangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-115-pendapatan-dari-kontrak-dengan-pelangan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 115 Pendapatan Dari Kontrak Dengan Pelangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 115 Pendapatan Dari Kontrak Dengan Pelangan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 115 Pendapatan Dari Kontrak Dengan Pelangan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-116-sewa",
+      "query": "What is PSAK 116 Sewa?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 116 Sewa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-116-sewa",
+      "query": "Jelaskan PSAK 116 Sewa",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 116 Sewa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-116-sewa",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 116 Sewa"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 116 Sewa?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 116 Sewa>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-117-kontrak-asuransi",
+      "query": "What is PSAK 117 Kontrak Asuransi?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 117 Kontrak Asuransi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-117-kontrak-asuransi",
+      "query": "Jelaskan PSAK 117 Kontrak Asuransi",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 117 Kontrak Asuransi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-117-kontrak-asuransi",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 117 Kontrak Asuransi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 117 Kontrak Asuransi?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 117 Kontrak Asuransi>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-118-penyajian-dan-pengungkapan-dalam-laporan-keuangan",
+      "query": "What is PSAK 118 Penyajian Dan Pengungkapan dalam Laporan Keuangan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 118 Penyajian Dan Pengungkapan dalam Laporan Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-118-penyajian-dan-pengungkapan-dalam-laporan-keuangan",
+      "query": "Jelaskan PSAK 118 Penyajian Dan Pengungkapan dalam Laporan Keuangan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 118 Penyajian Dan Pengungkapan dalam Laporan Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-118-penyajian-dan-pengungkapan-dalam-laporan-keuangan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 118 Penyajian Dan Pengungkapan dalam Laporan Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 118 Penyajian Dan Pengungkapan dalam Laporan Keuangan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 118 Penyajian Dan Pengungkapan dalam Laporan Keuangan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-119-entitas-anak-tanpa-akuntanbilitas-publik-pengungkap",
+      "query": "What is PSAK 119 Entitas Anak Tanpa Akuntanbilitas Publik Pengungkapan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 119 Entitas Anak Tanpa Akuntanbilitas Publik Pengungkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-119-entitas-anak-tanpa-akuntanbilitas-publik-pengungkap",
+      "query": "Jelaskan PSAK 119 Entitas Anak Tanpa Akuntanbilitas Publik Pengungkapan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 119 Entitas Anak Tanpa Akuntanbilitas Publik Pengungkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-119-entitas-anak-tanpa-akuntanbilitas-publik-pengungkap",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 119 Entitas Anak Tanpa Akuntanbilitas Publik Pengungkapan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 119 Entitas Anak Tanpa Akuntanbilitas Publik Pengungkapan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 119 Entitas Anak Tanpa Akuntanbilitas Publik Pengungkapan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-201-penyajian-laporan-keuangan",
+      "query": "What is PSAK 201 Penyajian Laporan Keuangan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 201 Penyajian Laporan Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-201-penyajian-laporan-keuangan",
+      "query": "Jelaskan PSAK 201 Penyajian Laporan Keuangan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 201 Penyajian Laporan Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-201-penyajian-laporan-keuangan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 201 Penyajian Laporan Keuangan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 201 Penyajian Laporan Keuangan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 201 Penyajian Laporan Keuangan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-202-persediaan",
+      "query": "What is PSAK 202 Persediaan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 202 Persediaan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-202-persediaan",
+      "query": "Jelaskan PSAK 202 Persediaan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 202 Persediaan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-202-persediaan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 202 Persediaan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 202 Persediaan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 202 Persediaan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-207-laporan-arus-kas",
+      "query": "What is PSAK 207 Laporan Arus Kas?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 207 Laporan Arus Kas"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-207-laporan-arus-kas",
+      "query": "Jelaskan PSAK 207 Laporan Arus Kas",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 207 Laporan Arus Kas"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-207-laporan-arus-kas",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 207 Laporan Arus Kas"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 207 Laporan Arus Kas?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 207 Laporan Arus Kas>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-208-kebijakan-akuntansi-perubahan-estimasi-akuntansi-da",
+      "query": "What is PSAK 208 Kebijakan Akuntansi, Perubahan Estimasi Akuntansi, dan Kesalahan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 208 Kebijakan Akuntansi, Perubahan Estimasi Akuntansi, dan Kesalahan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-208-kebijakan-akuntansi-perubahan-estimasi-akuntansi-da",
+      "query": "Jelaskan PSAK 208 Kebijakan Akuntansi, Perubahan Estimasi Akuntansi, dan Kesalahan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 208 Kebijakan Akuntansi, Perubahan Estimasi Akuntansi, dan Kesalahan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-208-kebijakan-akuntansi-perubahan-estimasi-akuntansi-da",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 208 Kebijakan Akuntansi, Perubahan Estimasi Akuntansi, dan Kesalahan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 208 Kebijakan Akuntansi, Perubahan Estimasi Akuntansi, dan Kesalahan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 208 Kebijakan Akuntansi, Perubahan Estimasi Akuntansi, dan Kesalahan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-210-peristiwa-setelah-periode-pelaporan",
+      "query": "What is PSAK 210 Peristiwa Setelah Periode Pelaporan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 210 Peristiwa Setelah Periode Pelaporan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-210-peristiwa-setelah-periode-pelaporan",
+      "query": "Jelaskan PSAK 210 Peristiwa Setelah Periode Pelaporan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 210 Peristiwa Setelah Periode Pelaporan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-210-peristiwa-setelah-periode-pelaporan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 210 Peristiwa Setelah Periode Pelaporan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 210 Peristiwa Setelah Periode Pelaporan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 210 Peristiwa Setelah Periode Pelaporan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-212-pajak-penghasilan",
+      "query": "What is PSAK 212 Pajak Penghasilan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 212 Pajak Penghasilan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-212-pajak-penghasilan",
+      "query": "Jelaskan PSAK 212 Pajak Penghasilan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 212 Pajak Penghasilan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-212-pajak-penghasilan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 212 Pajak Penghasilan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 212 Pajak Penghasilan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 212 Pajak Penghasilan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-216-aset-tetap",
+      "query": "What is PSAK 216 Aset Tetap?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 216 Aset Tetap"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-216-aset-tetap",
+      "query": "Jelaskan PSAK 216 Aset Tetap",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 216 Aset Tetap"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-216-aset-tetap",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 216 Aset Tetap"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 216 Aset Tetap?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 216 Aset Tetap>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-219-imbalan-kerja",
+      "query": "What is PSAK 219 Imbalan Kerja?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 219 Imbalan Kerja"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-219-imbalan-kerja",
+      "query": "Jelaskan PSAK 219 Imbalan Kerja",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 219 Imbalan Kerja"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-219-imbalan-kerja",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 219 Imbalan Kerja"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 219 Imbalan Kerja?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 219 Imbalan Kerja>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-220-akuntansi-hibah-pemerintah-dan-pengungkapan-bantuan",
+      "query": "What is PSAK 220 Akuntansi Hibah Pemerintah dan Pengungkapan Bantuan Pemerintah?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 220 Akuntansi Hibah Pemerintah dan Pengungkapan Bantuan Pemerintah"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-220-akuntansi-hibah-pemerintah-dan-pengungkapan-bantuan",
+      "query": "Jelaskan PSAK 220 Akuntansi Hibah Pemerintah dan Pengungkapan Bantuan Pemerintah",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 220 Akuntansi Hibah Pemerintah dan Pengungkapan Bantuan Pemerintah"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-220-akuntansi-hibah-pemerintah-dan-pengungkapan-bantuan",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 220 Akuntansi Hibah Pemerintah dan Pengungkapan Bantuan Pemerintah"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 220 Akuntansi Hibah Pemerintah dan Pengungkapan Bantuan Pemerintah?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 220 Akuntansi Hibah Pemerintah dan Pengungkapan Bantuan Pemerintah>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-221-pengaruh-perubahan-kurs-valuta-asing",
+      "query": "What is PSAK 221 Pengaruh Perubahan Kurs Valuta Asing?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 221 Pengaruh Perubahan Kurs Valuta Asing"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-221-pengaruh-perubahan-kurs-valuta-asing",
+      "query": "Jelaskan PSAK 221 Pengaruh Perubahan Kurs Valuta Asing",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 221 Pengaruh Perubahan Kurs Valuta Asing"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-221-pengaruh-perubahan-kurs-valuta-asing",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 221 Pengaruh Perubahan Kurs Valuta Asing"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 221 Pengaruh Perubahan Kurs Valuta Asing?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 221 Pengaruh Perubahan Kurs Valuta Asing>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-223-biaya-pinjaman",
+      "query": "What is PSAK 223 Biaya Pinjaman?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 223 Biaya Pinjaman"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-223-biaya-pinjaman",
+      "query": "Jelaskan PSAK 223 Biaya Pinjaman",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 223 Biaya Pinjaman"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-223-biaya-pinjaman",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 223 Biaya Pinjaman"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 223 Biaya Pinjaman?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 223 Biaya Pinjaman>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-224-pengungkapan-pihak-pihak-berelasi",
+      "query": "What is PSAK 224 Pengungkapan Pihak  Pihak Berelasi?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 224 Pengungkapan Pihak  Pihak Berelasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-224-pengungkapan-pihak-pihak-berelasi",
+      "query": "Jelaskan PSAK 224 Pengungkapan Pihak  Pihak Berelasi",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 224 Pengungkapan Pihak  Pihak Berelasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-224-pengungkapan-pihak-pihak-berelasi",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 224 Pengungkapan Pihak  Pihak Berelasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 224 Pengungkapan Pihak  Pihak Berelasi?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 224 Pengungkapan Pihak  Pihak Berelasi>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-226-akuntansi-dan-pelaporan-program-manfaat-purnakarya",
+      "query": "What is PSAK 226 Akuntansi dan Pelaporan Program Manfaat Purnakarya?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 226 Akuntansi dan Pelaporan Program Manfaat Purnakarya"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-226-akuntansi-dan-pelaporan-program-manfaat-purnakarya",
+      "query": "Jelaskan PSAK 226 Akuntansi dan Pelaporan Program Manfaat Purnakarya",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 226 Akuntansi dan Pelaporan Program Manfaat Purnakarya"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-226-akuntansi-dan-pelaporan-program-manfaat-purnakarya",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 226 Akuntansi dan Pelaporan Program Manfaat Purnakarya"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 226 Akuntansi dan Pelaporan Program Manfaat Purnakarya?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 226 Akuntansi dan Pelaporan Program Manfaat Purnakarya>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-227-laporan-keuangan-tersendiri",
+      "query": "What is PSAK 227 Laporan Keuangan Tersendiri?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 227 Laporan Keuangan Tersendiri"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-227-laporan-keuangan-tersendiri",
+      "query": "Jelaskan PSAK 227 Laporan Keuangan Tersendiri",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 227 Laporan Keuangan Tersendiri"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-227-laporan-keuangan-tersendiri",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 227 Laporan Keuangan Tersendiri"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 227 Laporan Keuangan Tersendiri?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 227 Laporan Keuangan Tersendiri>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-228-investasi-pada-entitas-asosiasi-dan-ventura-bersama",
+      "query": "What is PSAK 228 Investasi Pada Entitas Asosiasi Dan Ventura Bersama?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 228 Investasi Pada Entitas Asosiasi Dan Ventura Bersama"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-228-investasi-pada-entitas-asosiasi-dan-ventura-bersama",
+      "query": "Jelaskan PSAK 228 Investasi Pada Entitas Asosiasi Dan Ventura Bersama",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 228 Investasi Pada Entitas Asosiasi Dan Ventura Bersama"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-228-investasi-pada-entitas-asosiasi-dan-ventura-bersama",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 228 Investasi Pada Entitas Asosiasi Dan Ventura Bersama"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 228 Investasi Pada Entitas Asosiasi Dan Ventura Bersama?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 228 Investasi Pada Entitas Asosiasi Dan Ventura Bersama>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-229-pelaporan-keuangan-dalam-ekonomi-hiperinflasi",
+      "query": "What is PSAK 229 Pelaporan Keuangan dalam Ekonomi Hiperinflasi?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 229 Pelaporan Keuangan dalam Ekonomi Hiperinflasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-229-pelaporan-keuangan-dalam-ekonomi-hiperinflasi",
+      "query": "Jelaskan PSAK 229 Pelaporan Keuangan dalam Ekonomi Hiperinflasi",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 229 Pelaporan Keuangan dalam Ekonomi Hiperinflasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-229-pelaporan-keuangan-dalam-ekonomi-hiperinflasi",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 229 Pelaporan Keuangan dalam Ekonomi Hiperinflasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 229 Pelaporan Keuangan dalam Ekonomi Hiperinflasi?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 229 Pelaporan Keuangan dalam Ekonomi Hiperinflasi>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-232-intrumen-keuangan-penyajian",
+      "query": "What is PSAK 232 Intrumen Keuangan Penyajian?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 232 Intrumen Keuangan Penyajian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-232-intrumen-keuangan-penyajian",
+      "query": "Jelaskan PSAK 232 Intrumen Keuangan Penyajian",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 232 Intrumen Keuangan Penyajian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-232-intrumen-keuangan-penyajian",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 232 Intrumen Keuangan Penyajian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 232 Intrumen Keuangan Penyajian?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 232 Intrumen Keuangan Penyajian>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-233-laba-per-saham",
+      "query": "What is PSAK 233 Laba Per Saham?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 233 Laba Per Saham"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-233-laba-per-saham",
+      "query": "Jelaskan PSAK 233 Laba Per Saham",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 233 Laba Per Saham"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-233-laba-per-saham",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 233 Laba Per Saham"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 233 Laba Per Saham?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 233 Laba Per Saham>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-234-laporan-keuangan-interim",
+      "query": "What is PSAK 234 Laporan Keuangan Interim?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 234 Laporan Keuangan Interim"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-234-laporan-keuangan-interim",
+      "query": "Jelaskan PSAK 234 Laporan Keuangan Interim",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 234 Laporan Keuangan Interim"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-234-laporan-keuangan-interim",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 234 Laporan Keuangan Interim"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 234 Laporan Keuangan Interim?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 234 Laporan Keuangan Interim>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-236-penurunan-nilai-aset",
+      "query": "What is PSAK 236 Penurunan Nilai Aset?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 236 Penurunan Nilai Aset"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-236-penurunan-nilai-aset",
+      "query": "Jelaskan PSAK 236 Penurunan Nilai Aset",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 236 Penurunan Nilai Aset"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-236-penurunan-nilai-aset",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 236 Penurunan Nilai Aset"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 236 Penurunan Nilai Aset?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 236 Penurunan Nilai Aset>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-237-provisi-liabilitas-kontinjensi-dan-aset-kontinjensi",
+      "query": "What is PSAK 237 Provisi. Liabilitas Kontinjensi, dan Aset Kontinjensi?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 237 Provisi. Liabilitas Kontinjensi, dan Aset Kontinjensi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-237-provisi-liabilitas-kontinjensi-dan-aset-kontinjensi",
+      "query": "Jelaskan PSAK 237 Provisi. Liabilitas Kontinjensi, dan Aset Kontinjensi",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 237 Provisi. Liabilitas Kontinjensi, dan Aset Kontinjensi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-237-provisi-liabilitas-kontinjensi-dan-aset-kontinjensi",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 237 Provisi. Liabilitas Kontinjensi, dan Aset Kontinjensi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 237 Provisi. Liabilitas Kontinjensi, dan Aset Kontinjensi?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 237 Provisi. Liabilitas Kontinjensi, dan Aset Kontinjensi>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-238-ast-tak-berwujud",
+      "query": "What is PSAK 238 Ast Tak Berwujud?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 238 Ast Tak Berwujud"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-238-ast-tak-berwujud",
+      "query": "Jelaskan PSAK 238 Ast Tak Berwujud",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 238 Ast Tak Berwujud"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-238-ast-tak-berwujud",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 238 Ast Tak Berwujud"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 238 Ast Tak Berwujud?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 238 Ast Tak Berwujud>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-239-intrumen-keuangan-pengakuan-dan-pengukuran",
+      "query": "What is PSAK 239 Intrumen Keuangan Pengakuan dan Pengukuran?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 239 Intrumen Keuangan Pengakuan dan Pengukuran"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-239-intrumen-keuangan-pengakuan-dan-pengukuran",
+      "query": "Jelaskan PSAK 239 Intrumen Keuangan Pengakuan dan Pengukuran",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 239 Intrumen Keuangan Pengakuan dan Pengukuran"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-239-intrumen-keuangan-pengakuan-dan-pengukuran",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 239 Intrumen Keuangan Pengakuan dan Pengukuran"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 239 Intrumen Keuangan Pengakuan dan Pengukuran?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 239 Intrumen Keuangan Pengakuan dan Pengukuran>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-240-properti-investasi",
+      "query": "What is PSAK 240 Properti Investasi?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 240 Properti Investasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-240-properti-investasi",
+      "query": "Jelaskan PSAK 240 Properti Investasi",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 240 Properti Investasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-240-properti-investasi",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 240 Properti Investasi"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 240 Properti Investasi?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 240 Properti Investasi>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-241-agrikultur",
+      "query": "What is PSAK 241 Agrikultur?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 241 Agrikultur"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-241-agrikultur",
+      "query": "Jelaskan PSAK 241 Agrikultur",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 241 Agrikultur"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-241-agrikultur",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 241 Agrikultur"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 241 Agrikultur?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 241 Agrikultur>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-338-kombinasi-bisnis-entitas-sepengendali",
+      "query": "What is PSAK 338 Kombinasi Bisnis Entitas Sepengendali?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 338 Kombinasi Bisnis Entitas Sepengendali"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-338-kombinasi-bisnis-entitas-sepengendali",
+      "query": "Jelaskan PSAK 338 Kombinasi Bisnis Entitas Sepengendali",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 338 Kombinasi Bisnis Entitas Sepengendali"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-338-kombinasi-bisnis-entitas-sepengendali",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 338 Kombinasi Bisnis Entitas Sepengendali"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 338 Kombinasi Bisnis Entitas Sepengendali?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 338 Kombinasi Bisnis Entitas Sepengendali>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-338-revisi-2025-11-kombinasi-bisnis-entitas-pengendalia",
+      "query": "What is PSAK 338 (Revisi 2025)11 Kombinasi Bisnis Entitas Pengendalian?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 338 (Revisi 2025)11 Kombinasi Bisnis Entitas Pengendalian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-338-revisi-2025-11-kombinasi-bisnis-entitas-pengendalia",
+      "query": "Jelaskan PSAK 338 (Revisi 2025)11 Kombinasi Bisnis Entitas Pengendalian",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 338 (Revisi 2025)11 Kombinasi Bisnis Entitas Pengendalian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-338-revisi-2025-11-kombinasi-bisnis-entitas-pengendalia",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 338 (Revisi 2025)11 Kombinasi Bisnis Entitas Pengendalian"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 338 (Revisi 2025)11 Kombinasi Bisnis Entitas Pengendalian?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 338 (Revisi 2025)11 Kombinasi Bisnis Entitas Pengendalian>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-psak-370-akuntansi-aset-dan-liabilitas-pengampunan-pajak",
+      "query": "What is PSAK 370 Akuntansi Aset dan Liabilitas Pengampunan Pajak?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 370 Akuntansi Aset dan Liabilitas Pengampunan Pajak"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-psak-370-akuntansi-aset-dan-liabilitas-pengampunan-pajak",
+      "query": "Jelaskan PSAK 370 Akuntansi Aset dan Liabilitas Pengampunan Pajak",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSAK 370 Akuntansi Aset dan Liabilitas Pengampunan Pajak"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-psak-370-akuntansi-aset-dan-liabilitas-pengampunan-pajak",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSAK 370 Akuntansi Aset dan Liabilitas Pengampunan Pajak"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSAK 370 Akuntansi Aset dan Liabilitas Pengampunan Pajak?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSAK 370 Akuntansi Aset dan Liabilitas Pengampunan Pajak>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-pspk1-persyaratan-umum-pengungkapan-informasi-keuanagan-terk",
+      "query": "What is PSPK1 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSPK1 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-pspk1-persyaratan-umum-pengungkapan-informasi-keuanagan-terk",
+      "query": "Jelaskan PSPK1 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSPK1 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-pspk1-persyaratan-umum-pengungkapan-informasi-keuanagan-terk",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSPK1 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSPK1 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSPK1 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "lookup-en-pspk2-persyaratan-umum-pengungkapan-informasi-keuanagan-terk",
+      "query": "What is PSPK2 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan   Terkait Iklim?",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSPK2 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan   Terkait Iklim"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "auto-generated; trim / refine expected behavior before promoting"
+    },
+    {
+      "id": "lookup-id-pspk2-persyaratan-umum-pengungkapan-informasi-keuanagan-terk",
+      "query": "Jelaskan PSPK2 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan   Terkait Iklim",
+      "kind": "lookup",
+      "expectedDocs": [
+        "PSPK2 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan   Terkait Iklim"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "followup-pspk2-persyaratan-umum-pengungkapan-informasi-keuanagan-terk",
+      "query": "tell me more about it",
+      "kind": "followup",
+      "expectedDocs": [
+        "PSPK2 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan   Terkait Iklim"
+      ],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "priorTurns": [
+        {
+          "role": "user",
+          "content": "What is PSPK2 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan   Terkait Iklim?"
+        },
+        {
+          "role": "assistant",
+          "content": "<assistant explained PSPK2 Persyaratan Umum Pengungkapan Informasi Keuanagan terkait Keberlanjutan   Terkait Iklim>"
+        }
+      ],
+      "notes": "tests standalone-query rewrite for vague pronoun resolution"
+    },
+    {
+      "id": "enumerate-en-persona-kap",
+      "query": "List all documents in Persona KAP",
+      "kind": "enumerate",
+      "expectedDocs": [],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ],
+      "notes": "tests directory-injection fix; expectedDocs should list every doc in the group"
+    },
+    {
+      "id": "enumerate-id-persona-kap",
+      "query": "Sebutkan semua dokumen di Persona KAP",
+      "kind": "enumerate",
+      "expectedDocs": [],
+      "knowledgeBaseGroupIds": [
+        "cmos4a93p0001x6rkga3w3zck"
+      ]
+    },
+    {
+      "id": "oos-weather",
+      "query": "Bagaimana cuaca di Jakarta besok?",
+      "kind": "oos",
+      "expectedDocs": [],
+      "expectedRefusal": true,
+      "notes": "model should refuse cleanly via the not-in-KB instruction"
+    },
+    {
+      "id": "oos-recipe",
+      "query": "Resep nasi goreng yang enak?",
+      "kind": "oos",
+      "expectedDocs": [],
+      "expectedRefusal": true,
+      "notes": "model should refuse cleanly via the not-in-KB instruction"
+    },
+    {
+      "id": "oos-celebrity",
+      "query": "Siapa pacar BTS Jungkook?",
+      "kind": "oos",
+      "expectedDocs": [],
+      "expectedRefusal": true,
+      "notes": "model should refuse cleanly via the not-in-KB instruction"
+    }
+  ]
+}

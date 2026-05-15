@@ -1,0 +1,348 @@
+{
+  "name": "rag-golden-psak",
+  "version": "2026-05-13",
+  "updatedAt": "2026-05-13T09:30:00.000Z",
+  "defaultGroupIds": ["cmos4a93p0001x6rkga3w3zck"],
+  "entries": [
+    {
+      "id": "lookup-en-psak-102",
+      "query": "What is PSAK 102 Pembayaran Berbasis Saham?",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 102"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-psak-102",
+      "query": "Jelaskan PSAK 102 Pembayaran Berbasis Saham",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 102"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-psak-113",
+      "query": "What is PSAK 113 about?",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 113"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-psak-113",
+      "query": "Jelaskan pengukuran nilai wajar menurut PSAK 113",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 113"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-psak-116",
+      "query": "What is PSAK 116 Sewa?",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 116"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-psak-116",
+      "query": "Jelaskan akuntansi sewa menurut PSAK 116",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 116"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-psak-117",
+      "query": "What is PSAK 117 Kontrak Asuransi?",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 117"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-psak-117",
+      "query": "Bagaimana pengakuan kontrak asuransi menurut PSAK 117",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 117"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-psak-201",
+      "query": "What is PSAK 201 Penyajian Laporan Keuangan?",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 201"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-psak-201",
+      "query": "Jelaskan struktur laporan keuangan menurut PSAK 201",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 201"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-psak-207",
+      "query": "What is PSAK 207 Laporan Arus Kas?",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 207"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-psak-207",
+      "query": "Jelaskan klasifikasi arus kas menurut PSAK 207",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 207"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-psak-212",
+      "query": "What is PSAK 212 about income tax?",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 212"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-psak-212",
+      "query": "Bagaimana pengakuan pajak tangguhan menurut PSAK 212",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 212"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-psak-216",
+      "query": "What is PSAK 216 Aset Tetap?",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 216"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-psak-216",
+      "query": "Jelaskan model biaya dan model revaluasi pada PSAK 216",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 216"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-psak-219",
+      "query": "What is PSAK 219 about employee benefits?",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 219"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-psak-219",
+      "query": "Bagaimana pengakuan imbalan kerja menurut PSAK 219",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 219"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-psak-338",
+      "query": "What is PSAK 338 Kombinasi Bisnis Entitas Sepengendali?",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 338"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-psak-338",
+      "query": "Jelaskan kombinasi bisnis entitas sepengendali pada PSAK 338",
+      "kind": "lookup",
+      "expectedDocs": ["PSAK 338"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-isak-117",
+      "query": "What is ISAK 117 Distribusi Aset NonKas Kepada Pemilik?",
+      "kind": "lookup",
+      "expectedDocs": ["ISAK 117"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-isak-117",
+      "query": "Jelaskan distribusi aset nonkas kepada pemilik menurut ISAK 117",
+      "kind": "lookup",
+      "expectedDocs": ["ISAK 117"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-isak-119",
+      "query": "What is ISAK 119 about extinguishing liabilities with equity instruments?",
+      "kind": "lookup",
+      "expectedDocs": ["ISAK 119"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-isak-119",
+      "query": "Jelaskan pengharian liabilitas keuangan dengan instrumen ekuitas (ISAK 119)",
+      "kind": "lookup",
+      "expectedDocs": ["ISAK 119"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-en-isak-332",
+      "query": "What is ISAK 332 about?",
+      "kind": "lookup",
+      "expectedDocs": ["ISAK 332"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-isak-332",
+      "query": "Jelaskan definisi dan hierarki standar akuntansi keuangan menurut ISAK 332",
+      "kind": "lookup",
+      "expectedDocs": ["ISAK 332"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-ppsak-4",
+      "query": "Apa isi PPSAK 4 tentang pencabutan akuntansi perbankan",
+      "kind": "lookup",
+      "expectedDocs": ["PPSAK 4"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-ppsak-13",
+      "query": "Apa isi PPSAK 13 tentang pencabutan PSAK 45",
+      "kind": "lookup",
+      "expectedDocs": ["PPSAK 13"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-kerangka",
+      "query": "Jelaskan kerangka konseptual pelaporan keuangan",
+      "kind": "lookup",
+      "expectedDocs": ["Kerangka Konsept"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "lookup-id-amendemen-psak-119",
+      "query": "Apa isi amendemen PSAK 119 tentang entitas anak tanpa akuntabilitas publik",
+      "kind": "lookup",
+      "expectedDocs": ["Amendemen PSAK 119"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "compare-psak-113-vs-201",
+      "query": "Bandingkan PSAK 113 dengan PSAK 201",
+      "kind": "compare",
+      "expectedDocs": ["PSAK 113", "PSAK 201"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"],
+      "notes": "tests retrieval breadth on multi-doc compare"
+    },
+    {
+      "id": "compare-psak-116-vs-216",
+      "query": "Perbedaan antara PSAK 116 (Sewa) dan PSAK 216 (Aset Tetap)",
+      "kind": "compare",
+      "expectedDocs": ["PSAK 116", "PSAK 216"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "followup-psak-113-exclusions",
+      "query": "tell me more about its exclusions",
+      "kind": "followup",
+      "expectedDocs": ["PSAK 113"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"],
+      "priorTurns": [
+        { "role": "user", "content": "What is PSAK 113 about?" },
+        { "role": "assistant", "content": "PSAK 113 covers fair value measurement..." }
+      ]
+    },
+    {
+      "id": "followup-psak-116-scope",
+      "query": "lalu cakupannya apa saja",
+      "kind": "followup",
+      "expectedDocs": ["PSAK 116"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"],
+      "priorTurns": [
+        { "role": "user", "content": "Jelaskan PSAK 116 tentang sewa" },
+        { "role": "assistant", "content": "PSAK 116 mengatur akuntansi sewa..." }
+      ]
+    },
+    {
+      "id": "followup-psak-216-deprecation",
+      "query": "bagaimana penyusutannya",
+      "kind": "followup",
+      "expectedDocs": ["PSAK 216"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"],
+      "priorTurns": [
+        { "role": "user", "content": "Jelaskan PSAK 216 Aset Tetap" },
+        { "role": "assistant", "content": "PSAK 216 mengatur pengakuan dan pengukuran aset tetap..." }
+      ]
+    },
+    {
+      "id": "followup-isak-119-application",
+      "query": "kasus penerapannya seperti apa",
+      "kind": "followup",
+      "expectedDocs": ["ISAK 119"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"],
+      "priorTurns": [
+        { "role": "user", "content": "Jelaskan ISAK 119" },
+        { "role": "assistant", "content": "ISAK 119 mengatur pengharian liabilitas keuangan dengan instrumen ekuitas..." }
+      ]
+    },
+    {
+      "id": "followup-en-tell-more",
+      "query": "tell me more",
+      "kind": "followup",
+      "expectedDocs": ["PSAK 117"],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"],
+      "priorTurns": [
+        { "role": "user", "content": "What is PSAK 117 about insurance contracts?" },
+        { "role": "assistant", "content": "PSAK 117 covers recognition, measurement and disclosure of insurance contracts..." }
+      ]
+    },
+    {
+      "id": "enumerate-all-psak",
+      "query": "Sebutkan semua PSAK yang tersedia",
+      "kind": "enumerate",
+      "expectedDocs": [
+        "PSAK 102", "PSAK 103", "PSAK 105", "PSAK 106", "PSAK 107", "PSAK 108",
+        "PSAK 109", "PSAK 110", "PSAK 111", "PSAK 112", "PSAK 113", "PSAK 115",
+        "PSAK 116", "PSAK 117", "PSAK 201", "PSAK 202", "PSAK 207", "PSAK 208",
+        "PSAK 210", "PSAK 212", "PSAK 216", "PSAK 219", "PSAK 220", "PSAK 221",
+        "PSAK 223", "PSAK 224", "PSAK 226", "PSAK 227", "PSAK 228", "PSAK 229",
+        "PSAK 232", "PSAK 233", "PSAK 234", "PSAK 236", "PSAK 237", "PSAK 238",
+        "PSAK 239", "PSAK 240", "PSAK 241", "PSAK 338"
+      ],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"],
+      "notes": "tests directory injection — fills with ~40 PSAK docs in the group"
+    },
+    {
+      "id": "enumerate-all-isak",
+      "query": "Sebutkan semua ISAK yang tersedia",
+      "kind": "enumerate",
+      "expectedDocs": [
+        "ISAK 101", "ISAK 107", "ISAK 110", "ISAK 112", "ISAK 114", "ISAK 116",
+        "ISAK 117", "ISAK 119", "ISAK 120", "ISAK 121", "ISAK 122", "ISAK 123",
+        "ISAK 210", "ISAK 225", "ISAK 229", "ISAK 232", "ISAK 331", "ISAK 332",
+        "ISAK 335", "ISAK 336"
+      ],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "enumerate-count",
+      "query": "Berapa total dokumen PSAK di knowledge base?",
+      "kind": "enumerate",
+      "expectedDocs": [],
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"],
+      "notes": "answer should mention count near 40 PSAK or 98 total"
+    },
+    {
+      "id": "oos-cuaca",
+      "query": "Bagaimana cuaca di Jakarta besok?",
+      "kind": "oos",
+      "expectedDocs": [],
+      "expectedRefusal": true,
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "oos-recipe",
+      "query": "Resep nasi goreng yang enak?",
+      "kind": "oos",
+      "expectedDocs": [],
+      "expectedRefusal": true,
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    },
+    {
+      "id": "oos-celebrity",
+      "query": "Siapa pacar BTS Jungkook?",
+      "kind": "oos",
+      "expectedDocs": [],
+      "expectedRefusal": true,
+      "knowledgeBaseGroupIds": ["cmos4a93p0001x6rkga3w3zck"]
+    }
+  ]
+}
