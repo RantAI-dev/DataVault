@@ -1,0 +1,9 @@
+/target/
+*.swp
+*.swo
+*~
+.DS_Store
+/tmp/
+*.tmp
+/kb.db
+/kb.db-*
