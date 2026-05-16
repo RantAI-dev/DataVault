@@ -136,8 +136,7 @@ impl Retriever {
         // Misses (soft-deleted parents, etc.) silently drop their hits in
         // the assembly loop below.
         let mut doc_ids_for_enrich: Vec<DocumentId> = Vec::new();
-        let mut seen_doc: std::collections::HashSet<DocumentId> =
-            std::collections::HashSet::new();
+        let mut seen_doc: std::collections::HashSet<DocumentId> = std::collections::HashSet::new();
         for v in &vector_hits {
             if seen_doc.insert(v.document_id.clone()) {
                 doc_ids_for_enrich.push(v.document_id.clone());

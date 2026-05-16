@@ -190,9 +190,9 @@ impl FakeStore {
         let mut docs_by_id: std::collections::HashMap<DocumentId, Document> =
             std::collections::HashMap::new();
         for v in &vector_hits {
-            docs_by_id
-                .entry(v.document_id.clone())
-                .or_insert_with(|| synth_document(&v.document_id, &v.document_title, &v.categories));
+            docs_by_id.entry(v.document_id.clone()).or_insert_with(|| {
+                synth_document(&v.document_id, &v.document_title, &v.categories)
+            });
         }
         for b in &bm25_hits {
             docs_by_id
@@ -517,8 +517,7 @@ async fn expansion_unions_with_max_similarity() {
     // VectorStore::search_by_vector returns VectorHit (no doc title /
     // categories) — that's the new trait surface as of v0.2. The
     // union-by-id + max-similarity contract stays the same.
-    let mut union: std::collections::HashMap<ChunkId, VectorHit> =
-        std::collections::HashMap::new();
+    let mut union: std::collections::HashMap<ChunkId, VectorHit> = std::collections::HashMap::new();
     for emb in &embeddings {
         let hits = VectorStore::search_by_vector(&*store, emb, 10, &filter)
             .await

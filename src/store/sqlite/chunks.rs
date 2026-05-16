@@ -11,7 +11,7 @@ use rusqlite::params;
 
 use super::SqliteStore;
 use crate::store::{SearchFilter, VectorHit};
-use crate::{Chunk, ChunkId, ChunkMetadata, DocumentId, KbError, KbResult, SearchResult};
+use crate::{Chunk, ChunkId, ChunkMetadata, DocumentId, KbError, KbResult};
 
 /// Serialize a slice of `f32`s into the little-endian byte layout the
 /// sqlite-vec `vec0` virtual table expects. The crate's 0.1 release does
@@ -403,126 +403,6 @@ impl SqliteStore {
                     section,
                     similarity,
                     contextual_prefix,
-                });
-                if results.len() >= limit {
-                    break;
-                }
-            }
-            Ok(results)
-        })
-        .await
-        .map_err(|e| KbError::Other(format!("join: {e}")))?
-    }
-
-    pub(crate) async fn search_by_vector_impl(
-        &self,
-        query: &[f32],
-        limit: usize,
-        filter: &SearchFilter,
-    ) -> KbResult<Vec<SearchResult>> {
-        if query.len() != self.embedding_dim {
-            return Err(KbError::DimensionMismatch {
-                expected: self.embedding_dim,
-                got: query.len(),
-                index: 0,
-            });
-        }
-        let conn = self.conn.clone();
-        let query_bytes = serialize_float32(query);
-        let limit_i = limit as i64;
-        let filter = filter.clone();
-
-        tokio::task::spawn_blocking(move || -> KbResult<Vec<SearchResult>> {
-            let conn = conn.blocking_lock();
-
-            // Resolve a candidate set of allowed document IDs once, so the
-            // per-row `WHERE` stays cheap. Mirrors the TS pre-filter pattern
-            // in vector-store.ts:71-82.
-            let allowed_doc_ids = resolve_allowed_documents(&conn, &filter)?;
-
-            // Over-fetch from vec0 then post-filter in Rust. vec0's MATCH
-            // operator does not accept arbitrary WHERE clauses on joined
-            // tables, so we pull a larger KNN window and filter afterwards.
-            // Heuristic factor of 4 keeps the result set bounded under
-            // typical document/category filters.
-            let knn_limit = (limit_i.saturating_mul(4)).max(limit_i).max(8);
-
-            let mut stmt = conn.prepare(
-                "SELECT v.rowid, v.distance
-                 FROM chunk_vec v
-                 WHERE v.embedding MATCH ?1 AND k = ?2
-                 ORDER BY v.distance",
-            )?;
-            let mut rows = stmt.query(params![query_bytes, knn_limit])?;
-
-            let mut hits: Vec<(i64, f32)> = Vec::new();
-            while let Some(row) = rows.next()? {
-                let rid: i64 = row.get(0)?;
-                let dist: f32 = row.get(1)?;
-                hits.push((rid, dist));
-            }
-            drop(rows);
-            drop(stmt);
-
-            // Join back to chunk + document and apply filters.
-            let mut chunk_stmt = conn.prepare(
-                "SELECT c.id, c.document_id, c.content, c.metadata_json,
-                        c.contextual_prefix, c.chunk_index,
-                        d.title, d.categories_json, d.subcategory
-                 FROM chunk c
-                 JOIN document d ON d.id = c.document_id
-                 WHERE c.rowid = ?1 AND d.deleted_at IS NULL",
-            )?;
-
-            let mut results = Vec::with_capacity(limit);
-            for (rid, dist) in hits {
-                let mut crow = chunk_stmt.query(params![rid])?;
-                let Some(r) = crow.next()? else {
-                    continue;
-                };
-                let chunk_id: String = r.get("id")?;
-                let document_id: String = r.get("document_id")?;
-                if let Some(allowed) = &allowed_doc_ids {
-                    if !allowed.contains(&document_id) {
-                        continue;
-                    }
-                }
-                let categories_json: String = r.get("categories_json")?;
-                let categories: Vec<String> =
-                    serde_json::from_str(&categories_json).unwrap_or_default();
-                let metadata_json: String = r.get("metadata_json")?;
-                let metadata: ChunkMetadata =
-                    serde_json::from_str(&metadata_json).unwrap_or_else(|_| ChunkMetadata {
-                        document_title: r.get("title").unwrap_or_default(),
-                        category: categories.first().cloned().unwrap_or_default(),
-                        subcategory: r.get("subcategory").ok(),
-                        section: None,
-                        chunk_index: 0,
-                        contextual_prefix: r.get("contextual_prefix").ok().flatten(),
-                    });
-
-                // `chunk_vec` is created with `distance_metric=cosine` (see
-                // schema.rs), so `dist` here is cosine distance in [0, 2].
-                // cosine_similarity = 1 - cosine_distance — this conversion
-                // is only correct because the vec0 column is cosine; if the
-                // distance metric ever changes, revisit this line first.
-                let similarity = 1.0 - dist;
-                if let Some(min) = filter.min_similarity {
-                    if similarity < min {
-                        continue;
-                    }
-                }
-
-                results.push(SearchResult {
-                    id: ChunkId(chunk_id),
-                    document_id: DocumentId(document_id),
-                    document_title: r.get("title")?,
-                    content: r.get("content")?,
-                    categories,
-                    subcategory: r.get("subcategory")?,
-                    section: metadata.section.clone(),
-                    similarity,
-                    contextual_prefix: metadata.contextual_prefix.clone(),
                 });
                 if results.len() >= limit {
                     break;

@@ -23,7 +23,7 @@ use tempfile::TempDir;
 use super::common::ENV_LOCK;
 use datavault::api::{router, AppState, AuthConfig};
 use datavault::store::sqlite::SqliteStore;
-use datavault::store::KbStore;
+use datavault::store::MetadataStore;
 use datavault::{Document, DocumentId};
 
 // ────────────────────────────────────────────────────────────────────────────

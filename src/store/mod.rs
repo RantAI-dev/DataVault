@@ -1,18 +1,12 @@
 //! Storage backends for the Knowledge Base.
 //!
-//! v0.2 splits the historic monolithic [`KbStore`] trait into four narrower
-//! traits — [`MetadataStore`], [`VectorStore`], [`LexicalStore`], and the
-//! future-facing [`GraphStore`] — so multiple backends can be mixed per
-//! layer (e.g. SQLite metadata + Zvec vectors + Tantivy lexical + Cozo
-//! graph). A backend may implement any subset; the bundled
-//! [`sqlite::SqliteStore`] today implements the three mandatory traits and
-//! is composed into a [`DataLayer`] via [`DataLayer::from_single`].
-//!
-//! The old [`KbStore`] trait remains during the migration so existing
-//! callers (and the integration test fakes) keep compiling, but it is
-//! `#[deprecated]` and will be removed once every caller is on
-//! [`DataLayer`]. Method shapes for the new traits intentionally mirror
-//! the historic surface so the SQLite impls stay line-by-line auditable.
+//! v0.2 splits storage into four narrower traits — [`MetadataStore`],
+//! [`VectorStore`], [`LexicalStore`], and the future-facing [`GraphStore`]
+//! — so multiple backends can be mixed per layer (e.g. SQLite metadata +
+//! Zvec vectors + Tantivy lexical + Cozo graph). A backend may implement
+//! any subset; the bundled [`sqlite::SqliteStore`] today implements the
+//! three mandatory traits and is composed into a [`DataLayer`] via
+//! [`DataLayer::from_single`].
 //!
 //! Cross-trait concern: vector + lexical search returns *hits* (chunk id +
 //! doc id + score + content) WITHOUT joined document metadata; the
@@ -26,7 +20,7 @@ use std::sync::Arc;
 
 use async_trait::async_trait;
 
-use crate::{Chunk, ChunkId, Document, DocumentId, KbResult, SearchResult};
+use crate::{Chunk, ChunkId, Document, DocumentId, KbResult};
 
 pub mod sqlite;
 
@@ -125,10 +119,7 @@ pub trait VectorStore: Send + Sync {
 
     async fn delete_chunks_by_document(&self, document_id: &DocumentId) -> KbResult<()>;
     async fn chunk_count(&self, document_id: &DocumentId) -> KbResult<usize>;
-    async fn chunk_counts(
-        &self,
-        ids: &[DocumentId],
-    ) -> KbResult<HashMap<DocumentId, usize>>;
+    async fn chunk_counts(&self, ids: &[DocumentId]) -> KbResult<HashMap<DocumentId, usize>>;
     async fn count_by_embedding_model(&self) -> KbResult<Vec<(Option<String>, usize)>>;
 
     /// Paginated walk over chunks for re-embedding. See the historic
@@ -224,77 +215,4 @@ impl DataLayer {
         self.graph = Some(graph);
         self
     }
-}
-
-// ────────────────────────────────────────────────────────────────────────────
-// Legacy monolithic trait — kept for backwards compat during the trait
-// split migration. Marked `#[deprecated]` so callers know to migrate to
-// `DataLayer`; removed in a follow-up commit once every caller is across.
-// ────────────────────────────────────────────────────────────────────────────
-
-#[deprecated(
-    since = "0.2.0",
-    note = "use DataLayer composed of MetadataStore + VectorStore + LexicalStore instead"
-)]
-#[async_trait]
-pub trait KbStore: Send + Sync {
-    // --- documents ---
-    async fn create_document(&self, doc: &Document) -> KbResult<()>;
-    async fn get_document(&self, id: &DocumentId) -> KbResult<Option<Document>>;
-    async fn update_document(&self, doc: &Document) -> KbResult<()>;
-    async fn delete_document(&self, id: &DocumentId, soft: bool) -> KbResult<()>;
-    async fn list_documents(&self, organization_id: Option<&str>) -> KbResult<Vec<Document>>;
-    async fn record_retrieval_hits(&self, ids: &[DocumentId]) -> KbResult<()>;
-
-    // --- chunks ---
-    async fn store_chunks(
-        &self,
-        document_id: &DocumentId,
-        chunks: &[Chunk],
-        embeddings: &[Vec<f32>],
-        embedding_model: &str,
-    ) -> KbResult<()>;
-    async fn delete_chunks_by_document(&self, document_id: &DocumentId) -> KbResult<()>;
-    async fn chunk_count(&self, document_id: &DocumentId) -> KbResult<usize>;
-    async fn chunk_counts(
-        &self,
-        ids: &[DocumentId],
-    ) -> KbResult<std::collections::HashMap<DocumentId, usize>>;
-
-    // --- vector search ---
-    async fn search_by_vector(
-        &self,
-        query: &[f32],
-        limit: usize,
-        filter: &SearchFilter,
-    ) -> KbResult<Vec<SearchResult>>;
-
-    // --- BM25 search ---
-    async fn bm25_search(&self, query: &str, limit: usize) -> KbResult<Vec<Bm25Hit>>;
-
-    // --- maintenance ---
-    async fn count_by_embedding_model(&self) -> KbResult<Vec<(Option<String>, usize)>>;
-
-    /// Paginated walk over chunks for re-embedding. Skips soft-deleted parent
-    /// docs. `after_id` is the last chunk id from the previous page (lexical
-    /// ordering on chunk.id), or `None` for the first page. `skip_model`, if
-    /// `Some(m)`, excludes chunks already tagged with `m` — used by the bulk
-    /// re-embed driver to skip already-current chunks. Returns tuples of
-    /// `(chunk_id, content, current_embedding_model)`.
-    async fn list_chunks_for_re_embed(
-        &self,
-        batch_size: usize,
-        after_id: Option<&str>,
-        skip_model: Option<&str>,
-    ) -> KbResult<Vec<(ChunkId, String, Option<String>)>>;
-
-    /// Update an existing chunk's embedding vector and `embedding_model`
-    /// tag. Validates `new_embedding.len()` against the store's configured
-    /// dim (fails fast with [`crate::KbError::DimensionMismatch`]).
-    async fn update_chunk_embedding(
-        &self,
-        chunk_id: &ChunkId,
-        new_embedding: &[f32],
-        new_model: &str,
-    ) -> KbResult<()>;
 }

@@ -131,7 +131,7 @@ use chrono::Utc;
 use tempfile::TempDir;
 
 use datavault::store::sqlite::SqliteStore;
-use datavault::store::KbStore;
+use datavault::store::MetadataStore;
 use datavault::{Document, DocumentId};
 
 /// Path to the built `rantaiclaw` binary. Cargo populates this env var for

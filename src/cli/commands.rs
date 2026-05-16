@@ -158,9 +158,7 @@ pub async fn dispatch(command: Command) -> KbResult<i32> {
             groups,
             json,
         } => cmd_ingest(&cfg, data, path, title, categories, groups, json).await,
-        Command::List { organization, json } => {
-            cmd_list(data, organization.as_deref(), json).await
-        }
+        Command::List { organization, json } => cmd_list(data, organization.as_deref(), json).await,
         Command::Get { id, json } => cmd_get(data, id, json).await,
         Command::Delete { id, hard } => cmd_delete(data, id, hard).await,
         Command::Drift { json } => cmd_drift(&cfg, data, json).await,

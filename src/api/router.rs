@@ -421,11 +421,8 @@ async fn search(
     }
     let ctx = ensure_kb_ctx().await?;
 
-    let mut retriever = Retriever::new(
-        ctx.cfg.clone(),
-        ctx.data.clone(),
-        Arc::clone(&ctx.embedder),
-    );
+    let mut retriever =
+        Retriever::new(ctx.cfg.clone(), ctx.data.clone(), Arc::clone(&ctx.embedder));
     if let Some(r) = ctx.reranker.as_ref() {
         retriever = retriever.with_reranker(Arc::clone(r));
     }

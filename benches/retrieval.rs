@@ -30,7 +30,7 @@ use datavault::chunk::{prepare_chunk_for_embedding, smart_chunk_document, SmartC
 use datavault::embed::EmbeddingProvider;
 use datavault::retrieve::{RetrieveOptions, Retriever};
 use datavault::store::sqlite::SqliteStore;
-use datavault::store::KbStore;
+use datavault::store::DataLayer;
 use datavault::{Document, DocumentId, KbConfig, KbResult};
 
 const DIM: usize = 256;
@@ -138,11 +138,12 @@ fn bench_cfg() -> KbConfig {
 async fn setup() -> (Retriever, TempDir) {
     let tmp = TempDir::new().expect("tempdir");
     let cfg = bench_cfg();
-    let store: Arc<dyn KbStore> = Arc::new(
+    let store = Arc::new(
         SqliteStore::open(tmp.path().join("kb.db"), DIM)
             .await
             .expect("open SqliteStore"),
     );
+    let data = DataLayer::from_single(store);
     let embedder: Arc<dyn EmbeddingProvider> = Arc::new(FakeEmbedder);
 
     for i in 0..CORPUS_DOC_COUNT {
@@ -179,7 +180,10 @@ async fn setup() -> (Retriever, TempDir) {
             retrieval_count: 0,
             last_retrieved_at: None,
         };
-        store.create_document(&doc).await.expect("create_document");
+        data.metadata
+            .create_document(&doc)
+            .await
+            .expect("create_document");
 
         let chunks =
             smart_chunk_document(&body, &title, "BENCH", None, SmartChunkOptions::default());
@@ -188,13 +192,13 @@ async fn setup() -> (Retriever, TempDir) {
         }
         let texts: Vec<String> = chunks.iter().map(prepare_chunk_for_embedding).collect();
         let embeddings = embedder.embed_many(&texts).await.expect("embed_many");
-        store
+        data.vector
             .store_chunks(&doc.id, &chunks, &embeddings, embedder.model())
             .await
             .expect("store_chunks");
     }
 
-    let retriever = Retriever::new(cfg, store, embedder);
+    let retriever = Retriever::new(cfg, data, embedder);
     (retriever, tmp)
 }
 

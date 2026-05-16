@@ -1,7 +1,10 @@
-//! sqlite-vec + FTS5 backend for [`super::KbStore`].
+//! sqlite-vec + FTS5 backend implementing the v0.2 split traits
+//! ([`super::MetadataStore`], [`super::VectorStore`], [`super::LexicalStore`]).
 //!
 //! Each submodule keeps a single responsibility: schema, document CRUD,
-//! chunk insert/search, BM25, drift.
+//! chunk insert/search, BM25, drift. The three trait impls live in
+//! `traits_v2.rs` as thin delegations to per-concern `*_impl` inherent
+//! methods on [`SqliteStore`].
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -16,7 +19,6 @@ pub mod chunks;
 pub mod documents;
 pub mod drift;
 pub mod schema;
-mod trait_impl;
 mod traits_v2;
 
 /// SQLite-backed KB store. Uses a single connection guarded by a `Mutex` —

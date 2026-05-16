@@ -1,13 +1,17 @@
-//! Integration tests for the sqlite-vec + FTS5 KbStore backend.
+//! Integration tests for the sqlite-vec + FTS5 SqliteStore backend.
 //!
 //! Each test uses a fresh `TempDir` so the on-disk database lifetime is
-//! scoped to the test. `embedding_dim = 4` keeps fixtures cheap.
+//! scoped to the test. `embedding_dim = 4` keeps fixtures cheap. v0.2
+//! trait split: SqliteStore implements MetadataStore + VectorStore +
+//! LexicalStore — the imports below pull in all three so method
+//! resolution can find `create_document`, `store_chunks`, `bm25_search`,
+//! etc. directly on the concrete type.
 
 use chrono::Utc;
 use tempfile::TempDir;
 
 use datavault::store::sqlite::SqliteStore;
-use datavault::store::{KbStore, SearchFilter};
+use datavault::store::{LexicalStore, MetadataStore, SearchFilter, VectorStore};
 use datavault::{Chunk, ChunkMetadata, Document, DocumentId};
 
 fn ones(dim: usize) -> Vec<f32> {
