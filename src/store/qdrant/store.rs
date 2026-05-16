@@ -132,8 +132,10 @@ impl VectorStore for QdrantVectorStore {
         // final allow-list here.
         if let Some(ids) = &filter.document_ids {
             let id_strings: Vec<String> = ids.iter().map(|d| d.0.clone()).collect();
-            builder =
-                builder.filter(Filter::must([Condition::matches(F_DOCUMENT_ID, id_strings)]));
+            builder = builder.filter(Filter::must([Condition::matches(
+                F_DOCUMENT_ID,
+                id_strings,
+            )]));
         }
 
         let response = self
@@ -180,37 +182,29 @@ impl VectorStore for QdrantVectorStore {
     }
 
     async fn delete_chunks_by_document(&self, document_id: &DocumentId) -> KbResult<()> {
-        let filter = Filter::must([Condition::matches(
-            F_DOCUMENT_ID,
-            document_id.0.clone(),
-        )]);
+        let filter = Filter::must([Condition::matches(F_DOCUMENT_ID, document_id.0.clone())]);
         self.client
-            .delete_points(DeletePointsBuilder::new(&self.collection).points(filter).wait(true))
+            .delete_points(
+                DeletePointsBuilder::new(&self.collection)
+                    .points(filter)
+                    .wait(true),
+            )
             .await
             .map_err(|e| KbError::Other(format!("qdrant delete: {e}")))?;
         Ok(())
     }
 
     async fn chunk_count(&self, document_id: &DocumentId) -> KbResult<usize> {
-        let filter = Filter::must([Condition::matches(
-            F_DOCUMENT_ID,
-            document_id.0.clone(),
-        )]);
+        let filter = Filter::must([Condition::matches(F_DOCUMENT_ID, document_id.0.clone())]);
         let resp = self
             .client
             .count(count_builder(&self.collection).filter(filter))
             .await
             .map_err(|e| KbError::Other(format!("qdrant count: {e}")))?;
-        Ok(resp
-            .result
-            .map(|r| r.count as usize)
-            .unwrap_or(0))
+        Ok(resp.result.map(|r| r.count as usize).unwrap_or(0))
     }
 
-    async fn chunk_counts(
-        &self,
-        ids: &[DocumentId],
-    ) -> KbResult<HashMap<DocumentId, usize>> {
+    async fn chunk_counts(&self, ids: &[DocumentId]) -> KbResult<HashMap<DocumentId, usize>> {
         // Qdrant has no batch-count primitive; issue one filtered count
         // per doc id in parallel. Caller batches sanely upstream so this
         // doesn't blow up.
@@ -350,9 +344,7 @@ impl VectorStore for QdrantVectorStore {
 
         let point = PointStruct::new(pid, new_embedding.to_vec(), payload);
         self.client
-            .upsert_points(
-                UpsertPointsBuilder::new(&self.collection, vec![point]).wait(true),
-            )
+            .upsert_points(UpsertPointsBuilder::new(&self.collection, vec![point]).wait(true))
             .await
             .map_err(|e| KbError::Other(format!("qdrant re-embed upsert: {e}")))?;
         Ok(())

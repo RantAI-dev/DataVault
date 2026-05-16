@@ -21,8 +21,7 @@ use datavault::store::{SearchFilter, VectorStore};
 use datavault::{Chunk, ChunkMetadata, DocumentId};
 
 fn test_url() -> String {
-    std::env::var("DATAVAULT_TEST_QDRANT_URL")
-        .unwrap_or_else(|_| "http://localhost:6334".into())
+    std::env::var("DATAVAULT_TEST_QDRANT_URL").unwrap_or_else(|_| "http://localhost:6334".into())
 }
 
 fn unique_collection(stem: &str) -> String {
@@ -170,8 +169,14 @@ async fn qdrant_search_respects_document_ids_filter() {
         document_ids: Some(vec![doc_a.clone()]),
         ..Default::default()
     };
-    let hits = store.search_by_vector(&vec4(1.0), 5, &filter).await.unwrap();
-    assert!(!hits.is_empty(), "filtered search must return at least one hit");
+    let hits = store
+        .search_by_vector(&vec4(1.0), 5, &filter)
+        .await
+        .unwrap();
+    assert!(
+        !hits.is_empty(),
+        "filtered search must return at least one hit"
+    );
     for h in &hits {
         assert_eq!(
             h.document_id.0, doc_a.0,
@@ -189,11 +194,7 @@ async fn qdrant_chunk_count_returns_correct_count() {
         .expect("connect to Qdrant");
 
     let doc = DocumentId(format!("rantai_ccdoc_{}", Uuid::new_v4().simple()));
-    let chunks = vec![
-        chunk(0, "one"),
-        chunk(1, "two"),
-        chunk(2, "three"),
-    ];
+    let chunks = vec![chunk(0, "one"), chunk(1, "two"), chunk(2, "three")];
     let embeddings = vec![vec4(1.0), vec4(0.5), vec4(0.25)];
     store
         .store_chunks(&doc, &chunks, &embeddings, "m1")

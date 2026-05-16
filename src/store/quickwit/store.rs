@@ -83,10 +83,7 @@ impl LexicalStore for QuickwitLexicalStore {
         };
         let resp = self
             .client
-            .post(format!(
-                "{}/api/v1/{}/search",
-                self.base_url, self.index
-            ))
+            .post(format!("{}/api/v1/{}/search", self.base_url, self.index))
             .json(&req)
             .send()
             .await
@@ -132,10 +129,7 @@ impl LexicalStore for QuickwitLexicalStore {
         let body = serde_json::to_string(&doc)?;
         let resp = self
             .client
-            .post(format!(
-                "{}/api/v1/{}/ingest",
-                self.base_url, self.index
-            ))
+            .post(format!("{}/api/v1/{}/ingest", self.base_url, self.index))
             .header("Content-Type", "application/json")
             .body(body)
             .send()

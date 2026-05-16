@@ -25,11 +25,7 @@ use crate::{ChunkId, DocumentId, KbError, KbResult};
 /// Pulled out so `upsert_entity` and the property-set test paths share
 /// the same property list — drift would mean readback failing silently.
 fn set_entity_props_clause(e: &Entity) -> String {
-    let doc = e
-        .document_id
-        .as_ref()
-        .map(|d| d.0.as_str())
-        .unwrap_or("");
+    let doc = e.document_id.as_ref().map(|d| d.0.as_str()).unwrap_or("");
     let chunk = e.chunk_id.as_ref().map(|c| c.0.as_str()).unwrap_or("");
     format!(
         "e.name = '{name}', e.type = '{etype}', e.confidence = {conf}, \
@@ -105,11 +101,7 @@ impl GraphStore for FalkorGraphStore {
         Ok(())
     }
 
-    async fn neighbors(
-        &self,
-        entity: &EntityId,
-        max_hops: u8,
-    ) -> KbResult<Vec<Entity>> {
+    async fn neighbors(&self, entity: &EntityId, max_hops: u8) -> KbResult<Vec<Entity>> {
         // Variable-length traversal up to max_hops. We project the
         // matched neighbor entity's properties directly — keeps the
         // result-set parser straightforward (one row = one Entity).

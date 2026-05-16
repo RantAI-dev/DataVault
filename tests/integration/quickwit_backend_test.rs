@@ -20,8 +20,7 @@ use datavault::store::LexicalStore;
 use datavault::{ChunkId, DocumentId};
 
 fn test_url() -> String {
-    std::env::var("DATAVAULT_TEST_QUICKWIT_URL")
-        .unwrap_or_else(|_| "http://localhost:7280".into())
+    std::env::var("DATAVAULT_TEST_QUICKWIT_URL").unwrap_or_else(|_| "http://localhost:7280".into())
 }
 
 fn unique_index(stem: &str) -> String {
@@ -44,11 +43,11 @@ async fn quickwit_index_and_search_returns_hits() {
         .unwrap();
     store.commit().await.unwrap();
 
-    let hits = store
-        .bm25_search("uniquetokenxyzzy", 10)
-        .await
-        .unwrap();
-    assert!(!hits.is_empty(), "expected at least one hit for the unique token");
+    let hits = store.bm25_search("uniquetokenxyzzy", 10).await.unwrap();
+    assert!(
+        !hits.is_empty(),
+        "expected at least one hit for the unique token"
+    );
     let top = &hits[0];
     assert_eq!(top.id.0, chunk.0, "hit id matches ingested chunk_id");
     assert_eq!(top.document_id.0, doc_id.0, "hit document_id round-trips");
@@ -97,10 +96,7 @@ async fn quickwit_unindex_removes_chunk() {
         .await
         .unwrap();
     store.commit().await.unwrap();
-    let pre = store
-        .bm25_search("deletionprobetokenabc", 5)
-        .await
-        .unwrap();
+    let pre = store.bm25_search("deletionprobetokenabc", 5).await.unwrap();
     assert_eq!(pre.len(), 1, "chunk visible before unindex");
 
     store.unindex_chunk(&chunk).await.unwrap();
@@ -109,10 +105,7 @@ async fn quickwit_unindex_removes_chunk() {
     // catch up quickly, but we still need to wait briefly + retry once.
     for _ in 0..5 {
         store.commit().await.unwrap();
-        let post = store
-            .bm25_search("deletionprobetokenabc", 5)
-            .await
-            .unwrap();
+        let post = store.bm25_search("deletionprobetokenabc", 5).await.unwrap();
         if post.is_empty() {
             return;
         }

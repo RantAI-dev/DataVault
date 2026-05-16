@@ -56,11 +56,9 @@ impl FalkorGraphStore {
     /// a connection pool eagerly; a misconfigured URL surfaces here
     /// instead of on first query. No URL fragment is ever logged.
     pub async fn connect(url: &str, graph_name: &str) -> KbResult<Self> {
-        let conn_info = url
-            .try_into()
-            .map_err(|e: falkordb::FalkorDBError| {
-                KbError::Other(format!("falkordb url parse: {e}"))
-            })?;
+        let conn_info = url.try_into().map_err(|e: falkordb::FalkorDBError| {
+            KbError::Other(format!("falkordb url parse: {e}"))
+        })?;
         let client = FalkorClientBuilder::new_async()
             .with_connection_info(conn_info)
             .build()

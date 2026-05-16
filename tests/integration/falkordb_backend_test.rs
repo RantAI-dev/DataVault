@@ -20,8 +20,7 @@ use datavault::types::{Entity, EntityId};
 use datavault::{ChunkId, DocumentId};
 
 fn test_url() -> String {
-    std::env::var("DATAVAULT_TEST_FALKORDB_URL")
-        .unwrap_or_else(|_| "redis://localhost:6379".into())
+    std::env::var("DATAVAULT_TEST_FALKORDB_URL").unwrap_or_else(|_| "redis://localhost:6379".into())
 }
 
 fn unique_graph(stem: &str) -> String {
@@ -109,8 +108,7 @@ async fn falkordb_neighbors_respects_max_hops() {
         .unwrap();
 
     let two = store.neighbors(&EntityId("A".into()), 2).await.unwrap();
-    let ids2: std::collections::HashSet<String> =
-        two.iter().map(|e| e.id.0.clone()).collect();
+    let ids2: std::collections::HashSet<String> = two.iter().map(|e| e.id.0.clone()).collect();
     assert!(ids2.contains("B"), "B reachable at hop 1");
     assert!(ids2.contains("C"), "C reachable at hop 2");
     assert!(
@@ -119,8 +117,7 @@ async fn falkordb_neighbors_respects_max_hops() {
     );
 
     let three = store.neighbors(&EntityId("A".into()), 3).await.unwrap();
-    let ids3: std::collections::HashSet<String> =
-        three.iter().map(|e| e.id.0.clone()).collect();
+    let ids3: std::collections::HashSet<String> = three.iter().map(|e| e.id.0.clone()).collect();
     assert!(ids3.contains("D"), "D reachable at hop 3");
 }
 

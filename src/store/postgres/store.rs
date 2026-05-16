@@ -261,9 +261,6 @@ impl MetadataStore for PgMetadataStore {
         }
         // Preserve the caller's id order — same contract as the SQLite
         // batch impl ("return docs that exist, drop missing ones").
-        Ok(ids
-            .iter()
-            .filter_map(|id| out.remove(&id.0))
-            .collect())
+        Ok(ids.iter().filter_map(|id| out.remove(&id.0)).collect())
     }
 }
