@@ -33,9 +33,6 @@ pub mod tantivy;
 #[cfg(feature = "zvec-backend")]
 pub mod zvec;
 
-#[cfg(feature = "lancedb-backend")]
-pub mod lancedb;
-
 #[cfg(feature = "cozo-backend")]
 pub mod cozo;
 
@@ -311,7 +308,6 @@ pub enum VectorBackend {
     #[default]
     Sqlite,
     Zvec,
-    LanceDb,
     Qdrant,
 }
 
@@ -321,7 +317,6 @@ impl std::str::FromStr for VectorBackend {
         match s.to_ascii_lowercase().as_str() {
             "sqlite" | "" => Ok(Self::Sqlite),
             "zvec" => Ok(Self::Zvec),
-            "lancedb" | "lance" => Ok(Self::LanceDb),
             "qdrant" => Ok(Self::Qdrant),
             other => Err(format!("unknown vector backend: {other:?}")),
         }

@@ -7,7 +7,7 @@
 //! as a clear `KbError::Config` rather than a silent SQLite fallback.
 //!
 //! Path resolution: backends that need a local directory (Tantivy,
-//! LanceDB, Cozo) default to a sibling of the SQLite DB path
+//! Zvec, Cozo) default to a sibling of the SQLite DB path
 //! (`<db_dir>/<backend>/`) when the operator hasn't set their dedicated
 //! env var. Parents are created as needed so a fresh deployment "just
 //! works" with only `DATAVAULT_DB_PATH` set.
@@ -117,26 +117,6 @@ async fn build_vector(cfg: &KbConfig, db_path: &Path) -> KbResult<Arc<dyn Vector
                 Err(KbError::Config(
                     "DATAVAULT_VECTOR_BACKEND=zvec selected but the \
                      `zvec-backend` Cargo feature is not enabled"
-                        .into(),
-                ))
-            }
-        }
-        VectorBackend::LanceDb => {
-            #[cfg(feature = "lancedb-backend")]
-            {
-                let path = resolve_sibling(db_path, cfg.lancedb_path.as_deref(), "lancedb");
-                ensure_parent(&path)?;
-                let store =
-                    crate::store::lancedb::LanceDbVectorStore::open(&path, cfg.embedding_dim)
-                        .await?;
-                Ok(Arc::new(store))
-            }
-            #[cfg(not(feature = "lancedb-backend"))]
-            {
-                let _ = db_path;
-                Err(KbError::Config(
-                    "DATAVAULT_VECTOR_BACKEND=lancedb selected but the \
-                     `lancedb-backend` Cargo feature is not enabled"
                         .into(),
                 ))
             }
@@ -269,7 +249,6 @@ async fn build_graph(
 #[cfg(any(
     feature = "tantivy-backend",
     feature = "zvec-backend",
-    feature = "lancedb-backend",
     feature = "cozo-backend"
 ))]
 fn resolve_sibling(
@@ -287,9 +266,9 @@ fn resolve_sibling(
 }
 
 /// Ensure the parent directory of a file path exists. Used for backends
-/// that take a *file* path (e.g. LanceDB dataset directory passed as a
-/// path), where the parent must exist first.
-#[cfg(any(feature = "lancedb-backend", feature = "zvec-backend"))]
+/// that take a *file* path (e.g. Zvec collection file), where the parent
+/// must exist first.
+#[cfg(feature = "zvec-backend")]
 fn ensure_parent(path: &Path) -> KbResult<()> {
     if let Some(parent) = path.parent() {
         if !parent.as_os_str().is_empty() {

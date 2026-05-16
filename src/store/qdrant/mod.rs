@@ -2,7 +2,7 @@
 //!
 //! Qdrant is a managed vector search engine; this backend talks to it
 //! over gRPC via the `qdrant-client` crate (tonic + tokio). Logically
-//! parallel to the embedded Zvec / LanceDB / sqlite-vec backends — same
+//! parallel to the embedded Zvec / sqlite-vec backends — same
 //! trait, same `VectorHit` shape, but the vectors live in a Qdrant
 //! collection out-of-process.
 //!

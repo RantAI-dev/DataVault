@@ -141,7 +141,6 @@ fn bench_cfg() -> KbConfig {
         falkordb_url: "redis://localhost:6379".into(),
         falkordb_graph: "datavault_graph".into(),
         tantivy_path: None,
-        lancedb_path: None,
         cozo_path: None,
         zvec_path: None,
     }

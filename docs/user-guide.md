@@ -188,7 +188,7 @@ No MCP server, tool registration, or schema declaration is required — the agen
 
 - **Office formats**: `.docx` and `.xlsx` are supported via the `kb-office` feature. Other formats (`.pptx`, `.rtf`, `.epub`, `.doc`, `.ppt`, `.odt`) are not implemented.
 - **Image OCR via Ollama** (`use_ocr_pipeline: true` in the TS predecessor) is not ported — current builds use OpenRouter vision LLMs only.
-- **LanceDB / HNSW backend**: not shipped. The current `sqlite-vec` backend performs a linear scan over the vector table; this is fast enough for ≤100k chunks. There is no in-tree `kb-lancedb` stub feature — adding one before a real implementation would itself be a YAGNI violation, and `lancedb` would pull Arrow + DataFusion (~50 MB compiled), conflicting with the binary-size goal.
+- **HNSW vector backend**: not shipped. The current `sqlite-vec` backend performs a linear scan over the vector table; this is fast enough for ≤100k chunks. For larger corpora, `DATAVAULT_VECTOR_BACKEND=zvec` enables Alibaba's Proxima HNSW engine (gated by the `zvec-backend` Cargo feature; see [backend-development.md](backend-development.md) for known build issues), and `=qdrant` swaps in a server-mode Qdrant collection.
 - **Artifact indexer**: deferred. The TS-specific sandbox + pandoc artifact-indexing path is out of scope for the Rust port (non-goal documented in the integrating PR).
 
 ## Performance and tuning

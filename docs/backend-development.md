@@ -5,7 +5,7 @@ DataVault v0.2 ships multiple storage backends per trait:
 | Trait           | Default (embedded)              | Phase 2 alternatives          | Phase 3 server-mode       |
 |-----------------|---------------------------------|-------------------------------|---------------------------|
 | `MetadataStore` | `sqlite::SqliteStore`           | —                             | `postgres::PgMetadataStore` |
-| `VectorStore`   | `sqlite::SqliteStore` (vec0)    | `zvec`, `lancedb`             | `qdrant::QdrantVectorStore` |
+| `VectorStore`   | `sqlite::SqliteStore` (vec0)    | `zvec`                        | `qdrant::QdrantVectorStore` |
 | `LexicalStore`  | `sqlite::SqliteStore` (FTS5)    | `tantivy`                     | `quickwit::QuickwitLexicalStore` |
 | `GraphStore`    | — (none)                        | `cozo` (in-memory)            | `falkordb::FalkorGraphStore` |
 
@@ -139,7 +139,7 @@ connection string) fails fast with a clear `KbError::Config`,
 | Variable                          | Default                       | Required when                                            |
 |-----------------------------------|-------------------------------|----------------------------------------------------------|
 | `DATAVAULT_METADATA_BACKEND`      | `sqlite`                      | always — accepts `sqlite` \| `postgres`                  |
-| `DATAVAULT_VECTOR_BACKEND`        | `sqlite`                      | always — accepts `sqlite` \| `zvec` \| `lancedb` \| `qdrant` |
+| `DATAVAULT_VECTOR_BACKEND`        | `sqlite`                      | always — accepts `sqlite` \| `zvec` \| `qdrant`          |
 | `DATAVAULT_LEXICAL_BACKEND`       | `sqlite`                      | always — accepts `sqlite` \| `tantivy` \| `quickwit`     |
 | `DATAVAULT_GRAPH_BACKEND`         | `none`                        | always — accepts `none` \| `cozo` \| `falkordb`          |
 | `DATAVAULT_POSTGRES_URL`          | —                             | `metadata=postgres`                                      |
@@ -150,7 +150,6 @@ connection string) fails fast with a clear `KbError::Config`,
 | `DATAVAULT_FALKORDB_URL`          | `redis://localhost:6379`      | `graph=falkordb`                                         |
 | `DATAVAULT_FALKORDB_GRAPH`        | `datavault_graph`             | `graph=falkordb`                                         |
 | `DATAVAULT_TANTIVY_PATH`          | `<db_dir>/tantivy/`           | `lexical=tantivy` (optional override)                    |
-| `DATAVAULT_LANCEDB_PATH`          | `<db_dir>/lancedb/`           | `vector=lancedb` (optional override)                     |
 | `DATAVAULT_ZVEC_PATH`             | `<db_dir>/zvec/`              | `vector=zvec` (optional override)                        |
 | `DATAVAULT_COZO_PATH`             | in-memory                     | reserved for the future persistent Cozo variant          |
 | `DATAVAULT_DB_PATH`               | platform data dir / `./kb.db` | always (Sqlite DB file + sibling-path anchor)            |
@@ -194,22 +193,23 @@ cargo run --release \
     --bin datavault-server -- --bind 0.0.0.0:8080
 ```
 
-#### 3) Fully embedded: Cozo for graph, LanceDB for vectors
+#### 3) Fully embedded: Cozo for graph, Zvec for vectors
 
 A laptop-friendly setup with no external services and a knowledge graph:
 
 ```bash
-export DATAVAULT_VECTOR_BACKEND=lancedb
+export DATAVAULT_VECTOR_BACKEND=zvec
 export DATAVAULT_GRAPH_BACKEND=cozo
 # Metadata + lexical stay on SQLite (the default).
 
 cargo run \
-    --features 'lancedb-backend cozo-backend' \
+    --features 'zvec-backend cozo-backend' \
     --bin datavault -- list
 ```
 
-LanceDB writes to `<db_dir>/lancedb/`, Cozo runs in-memory (v0.2 ships
+Zvec writes to `<db_dir>/zvec/`, Cozo runs in-memory (v0.2 ships
 only the `mem` engine; persistent Cozo is deferred to a later phase).
+See "Known build issues" below before enabling `zvec-backend`.
 
 #### 4) Fully server: Postgres + Qdrant + Quickwit + FalkorDB
 
