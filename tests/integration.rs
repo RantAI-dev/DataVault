@@ -53,6 +53,10 @@ mod tantivy_backend_test;
 #[path = "integration/zvec_backend_test.rs"]
 mod zvec_backend_test;
 
+#[cfg(feature = "lancedb-backend")]
+#[path = "integration/lancedb_backend_test.rs"]
+mod lancedb_backend_test;
+
 #[cfg(feature = "cozo-backend")]
 #[path = "integration/cozo_backend_test.rs"]
 mod cozo_backend_test;

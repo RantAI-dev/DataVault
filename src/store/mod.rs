@@ -30,6 +30,9 @@ pub mod tantivy;
 #[cfg(feature = "zvec-backend")]
 pub mod zvec;
 
+#[cfg(feature = "lancedb-backend")]
+pub mod lancedb;
+
 #[cfg(feature = "cozo-backend")]
 pub mod cozo;
 
