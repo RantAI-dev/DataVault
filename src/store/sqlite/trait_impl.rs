@@ -2,6 +2,13 @@
 //! to per-concern inherent methods (`documents.rs`, `chunks.rs`, `bm25.rs`,
 //! `drift.rs`). Keeping the trait impl thin makes each task's commit auditable
 //! against one concrete file.
+//!
+//! Retained alongside the new [`crate::store::MetadataStore`] /
+//! [`crate::store::VectorStore`] / [`crate::store::LexicalStore`] impls
+//! during the v0.2 trait-split migration so callers and test fakes that
+//! still hold an `Arc<dyn KbStore>` keep working. Slated for removal once
+//! every caller is on [`crate::store::DataLayer`].
+#![allow(deprecated)]
 
 use std::collections::HashMap;
 
