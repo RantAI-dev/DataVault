@@ -142,7 +142,6 @@ fn bench_cfg() -> KbConfig {
         falkordb_graph: "datavault_graph".into(),
         tantivy_path: None,
         cozo_path: None,
-        zvec_path: None,
     }
 }
 

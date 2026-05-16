@@ -7,7 +7,7 @@
 //! as a clear `KbError::Config` rather than a silent SQLite fallback.
 //!
 //! Path resolution: backends that need a local directory (Tantivy,
-//! Zvec, Cozo) default to a sibling of the SQLite DB path
+//! Cozo) default to a sibling of the SQLite DB path
 //! (`<db_dir>/<backend>/`) when the operator hasn't set their dedicated
 //! env var. Parents are created as needed so a fresh deployment "just
 //! works" with only `DATAVAULT_DB_PATH` set.
@@ -101,25 +101,6 @@ async fn build_vector(cfg: &KbConfig, db_path: &Path) -> KbResult<Arc<dyn Vector
             let store =
                 crate::store::sqlite::SqliteStore::open(db_path, cfg.embedding_dim).await?;
             Ok(Arc::new(store))
-        }
-        VectorBackend::Zvec => {
-            #[cfg(feature = "zvec-backend")]
-            {
-                let path = resolve_sibling(db_path, cfg.zvec_path.as_deref(), "zvec");
-                ensure_parent(&path)?;
-                let store = crate::store::zvec::ZvecVectorStore::open(&path, cfg.embedding_dim)
-                    .await?;
-                Ok(Arc::new(store))
-            }
-            #[cfg(not(feature = "zvec-backend"))]
-            {
-                let _ = db_path;
-                Err(KbError::Config(
-                    "DATAVAULT_VECTOR_BACKEND=zvec selected but the \
-                     `zvec-backend` Cargo feature is not enabled"
-                        .into(),
-                ))
-            }
         }
         VectorBackend::Qdrant => {
             #[cfg(feature = "qdrant-backend")]
@@ -246,11 +227,7 @@ async fn build_graph(
 /// Resolve a backend-local path: explicit override wins, else
 /// `<db_path.parent()>/<name>/`. Falls back to `./<name>` when
 /// `db_path` has no parent (e.g. a bare `kb.db` in the CWD).
-#[cfg(any(
-    feature = "tantivy-backend",
-    feature = "zvec-backend",
-    feature = "cozo-backend"
-))]
+#[cfg(any(feature = "tantivy-backend", feature = "cozo-backend"))]
 fn resolve_sibling(
     db_path: &Path,
     override_path: Option<&Path>,
@@ -263,19 +240,6 @@ fn resolve_sibling(
         Some(parent) if !parent.as_os_str().is_empty() => parent.join(name),
         _ => std::path::PathBuf::from(format!("./{name}")),
     }
-}
-
-/// Ensure the parent directory of a file path exists. Used for backends
-/// that take a *file* path (e.g. Zvec collection file), where the parent
-/// must exist first.
-#[cfg(feature = "zvec-backend")]
-fn ensure_parent(path: &Path) -> KbResult<()> {
-    if let Some(parent) = path.parent() {
-        if !parent.as_os_str().is_empty() {
-            std::fs::create_dir_all(parent)?;
-        }
-    }
-    Ok(())
 }
 
 /// Ensure a directory exists at `path`. Used for backends that take a

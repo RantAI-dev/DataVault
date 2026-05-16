@@ -51,10 +51,6 @@ mod store_sqlite_test;
 #[path = "integration/tantivy_backend_test.rs"]
 mod tantivy_backend_test;
 
-#[cfg(feature = "zvec-backend")]
-#[path = "integration/zvec_backend_test.rs"]
-mod zvec_backend_test;
-
 #[cfg(feature = "cozo-backend")]
 #[path = "integration/cozo_backend_test.rs"]
 mod cozo_backend_test;

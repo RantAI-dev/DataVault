@@ -109,7 +109,6 @@ fn cfg_with_model(model: &str) -> KbConfig {
         falkordb_graph: "datavault_graph".into(),
         tantivy_path: None,
         cozo_path: None,
-        zvec_path: None,
     }
 }
 

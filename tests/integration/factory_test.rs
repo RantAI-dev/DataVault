@@ -40,7 +40,6 @@ const ALL_BACKEND_VARS: &[&str] = &[
     "DATAVAULT_FALKORDB_GRAPH",
     "DATAVAULT_TANTIVY_PATH",
     "DATAVAULT_COZO_PATH",
-    "DATAVAULT_ZVEC_PATH",
 ];
 
 struct EnvGuard(&'static [&'static str]);

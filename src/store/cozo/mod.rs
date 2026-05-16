@@ -28,8 +28,8 @@
 //! The mem-engine store is still fully usable: it supports the entire
 //! [`crate::store::GraphStore`] surface (upsert entity, upsert relation,
 //! neighbors with multi-hop traversal, clear). Tests rely on this
-//! exclusively. Tantivy + Zvec are the v0.2 persistent fast paths;
-//! graph persistence joins them in the follow-up.
+//! exclusively. Tantivy is the v0.2 persistent fast path;
+//! graph persistence joins it in the follow-up.
 //!
 //! ## Schema
 //!

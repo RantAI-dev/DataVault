@@ -62,7 +62,6 @@ fn make_kb_cfg(vision_base_url: String) -> KbConfig {
         falkordb_graph: "datavault_graph".into(),
         tantivy_path: None,
         cozo_path: None,
-        zvec_path: None,
     }
 }
 

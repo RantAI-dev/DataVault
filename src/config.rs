@@ -77,8 +77,6 @@ pub struct KbConfig {
     /// Cozo path. Reserved for the future persistent variant — v0.2 always
     /// uses Cozo's in-memory engine and ignores this field.
     pub cozo_path: Option<PathBuf>,
-    /// Zvec collection path. Defaults to `<db_path.parent()>/zvec/`.
-    pub zvec_path: Option<PathBuf>,
 }
 
 impl KbConfig {
@@ -145,7 +143,6 @@ impl KbConfig {
                 .unwrap_or_else(|_| "datavault_graph".into()),
             tantivy_path: optional_var("DATAVAULT_TANTIVY_PATH").map(PathBuf::from),
             cozo_path: optional_var("DATAVAULT_COZO_PATH").map(PathBuf::from),
-            zvec_path: optional_var("DATAVAULT_ZVEC_PATH").map(PathBuf::from),
         })
     }
 

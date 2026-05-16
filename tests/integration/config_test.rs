@@ -84,7 +84,6 @@ fn defaults_match_ts_kb() {
     assert_eq!(cfg.falkordb_graph, "datavault_graph");
     assert!(cfg.tantivy_path.is_none());
     assert!(cfg.cozo_path.is_none());
-    assert!(cfg.zvec_path.is_none());
 }
 
 #[test]

@@ -313,7 +313,7 @@ impl SqliteStore {
     /// Today's SQLite layout still has every column available in one JOIN,
     /// so this method is structurally identical to
     /// [`Self::search_by_vector_impl`] minus the doc-metadata columns —
-    /// a future Qdrant / Zvec backend would not have those columns at all
+    /// a future Qdrant / LanceDB backend would not have those columns at all
     /// and the trait boundary forces the orchestrator pattern.
     pub(crate) async fn search_by_vector_hits_impl(
         &self,

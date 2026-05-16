@@ -26,10 +26,9 @@ path = "src/bin/datavault-server.rs"
 default = []
 office = ["dep:calamine", "dep:docx-rs"]
 # Phase 2 (v0.2) — alternative embedded backends. Each gates a single
-# trait impl: zvec-backend → VectorStore, tantivy-backend → LexicalStore,
-# cozo-backend → GraphStore. Phase 4 will add runtime selection; for now
-# enabling a flag merely makes the impl available in the crate.
-zvec-backend = ["dep:zvec-bindings"]
+# trait impl: tantivy-backend → LexicalStore, cozo-backend → GraphStore.
+# Phase 4 adds runtime selection; for now enabling a flag merely makes
+# the impl available in the crate.
 tantivy-backend = ["dep:tantivy"]
 cozo-backend = ["dep:cozo"]
 
@@ -93,18 +92,15 @@ calamine = { version = "0.30", optional = true }
 docx-rs = { version = "0.4", optional = true }
 
 # Optional (Phase 2 multi-backend) — pin to crates.io latest stable as of
-# 2026-05-16. zvec-bindings exposes Alibaba's Proxima engine via the
-# safe `Collection` API and requires `cmake` + a C++ compiler + `git` at
-# build time (its build script clones + builds the upstream zvec source).
-# tantivy is the embedded BM25/FTS Lucene-replacement (pure-Rust).
-# cozo's persistent storage features (`storage-sqlite`, `storage-rocksdb`)
-# either conflict with `rusqlite`'s bundled `sqlite3` via `links = "sqlite3"`
-# or pull a heavy native dep, so v0.2 ships the cozo backend with the
-# always-available `mem` engine only. The `rayon` feature is enabled
-# because cozo's lib.rs unconditionally uses `rayon::spawn` on non-wasm
-# targets; without it the crate does not compile. Persistent on-disk Cozo
-# is deferred to Phase 4 alongside the runtime backend selector.
-zvec-bindings = { version = "0.3", optional = true }
+# 2026-05-16. tantivy is the embedded BM25/FTS Lucene-replacement
+# (pure-Rust). cozo's persistent storage features (`storage-sqlite`,
+# `storage-rocksdb`) either conflict with `rusqlite`'s bundled `sqlite3`
+# via `links = "sqlite3"` or pull a heavy native dep, so v0.2 ships the
+# cozo backend with the always-available `mem` engine only. The `rayon`
+# feature is enabled because cozo's lib.rs unconditionally uses
+# `rayon::spawn` on non-wasm targets; without it the crate does not
+# compile. Persistent on-disk Cozo is deferred to Phase 4 alongside the
+# runtime backend selector.
 tantivy = { version = "0.26", optional = true }
 cozo = { version = "0.7", optional = true, default-features = false, features = ["rayon"] }
 

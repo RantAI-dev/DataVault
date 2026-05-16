@@ -88,7 +88,6 @@ fn mock_cfg(base_url: String) -> KbConfig {
         falkordb_graph: "datavault_graph".into(),
         tantivy_path: None,
         cozo_path: None,
-        zvec_path: None,
     }
 }
 

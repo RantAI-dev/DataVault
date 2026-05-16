@@ -3,7 +3,7 @@
 //! v0.2 splits storage into four narrower traits — [`MetadataStore`],
 //! [`VectorStore`], [`LexicalStore`], and the future-facing [`GraphStore`]
 //! — so multiple backends can be mixed per layer (e.g. SQLite metadata +
-//! Zvec vectors + Tantivy lexical + Cozo graph). A backend may implement
+//! Qdrant vectors + Tantivy lexical + Cozo graph). A backend may implement
 //! any subset; the bundled [`sqlite::SqliteStore`] today implements the
 //! three mandatory traits and is composed into a [`DataLayer`] via
 //! [`DataLayer::from_single`].
@@ -29,9 +29,6 @@ pub use factory::build_data_layer;
 
 #[cfg(feature = "tantivy-backend")]
 pub mod tantivy;
-
-#[cfg(feature = "zvec-backend")]
-pub mod zvec;
 
 #[cfg(feature = "cozo-backend")]
 pub mod cozo;
@@ -307,7 +304,6 @@ impl std::str::FromStr for MetadataBackend {
 pub enum VectorBackend {
     #[default]
     Sqlite,
-    Zvec,
     Qdrant,
 }
 
@@ -316,9 +312,10 @@ impl std::str::FromStr for VectorBackend {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s.to_ascii_lowercase().as_str() {
             "sqlite" | "" => Ok(Self::Sqlite),
-            "zvec" => Ok(Self::Zvec),
             "qdrant" => Ok(Self::Qdrant),
-            other => Err(format!("unknown vector backend: {other:?}")),
+            other => Err(format!(
+                "unknown vector backend: {other:?}; valid: sqlite, qdrant"
+            )),
         }
     }
 }
