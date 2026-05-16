@@ -60,3 +60,7 @@ mod lancedb_backend_test;
 #[cfg(feature = "cozo-backend")]
 #[path = "integration/cozo_backend_test.rs"]
 mod cozo_backend_test;
+
+#[cfg(feature = "postgres-backend")]
+#[path = "integration/postgres_backend_test.rs"]
+mod postgres_backend_test;
