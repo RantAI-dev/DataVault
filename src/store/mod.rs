@@ -24,6 +24,15 @@ use crate::{Chunk, ChunkId, Document, DocumentId, KbResult};
 
 pub mod sqlite;
 
+#[cfg(feature = "tantivy-backend")]
+pub mod tantivy;
+
+#[cfg(feature = "zvec-backend")]
+pub mod zvec;
+
+#[cfg(feature = "cozo-backend")]
+pub mod cozo;
+
 /// Filter applied to vector + hybrid searches. Mirrors the TS
 /// `VectorSearchOptions` filter subset (category, group_ids, document_ids,
 /// min_similarity). Default = match-all, which matches TS behavior.
