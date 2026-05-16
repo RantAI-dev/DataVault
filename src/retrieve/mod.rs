@@ -22,8 +22,8 @@ use std::sync::Arc;
 
 use crate::embed::EmbeddingProvider;
 use crate::rerank::{Candidate, Reranker};
-use crate::store::{KbStore, SearchFilter};
-use crate::{ChunkId, DocumentId, KbConfig, KbResult, SearchResult};
+use crate::store::{DataLayer, SearchFilter, VectorHit};
+use crate::{ChunkId, Document, DocumentId, KbConfig, KbResult, SearchResult};
 
 /// Per-call retrieval overrides. Fields are `Option` so the orchestrator can
 /// fall back to `cfg.default_max_chunks` etc.
@@ -60,9 +60,17 @@ const DEFAULT_MIN_SIMILARITY: f32 = 0.30;
 /// Orchestrator that ties together: query expansion → vector + BM25 search in
 /// parallel → RRF → optional rerank → prompt formatting. Mirrors
 /// `retrieveContext` in `src/lib/rag/retriever.ts`.
+///
+/// v0.2 trait split: the retriever holds a [`DataLayer`] composite, not a
+/// single `Arc<dyn KbStore>`. Vector + lexical hits come back without
+/// joined doc metadata; one batched [`crate::store::MetadataStore::get_documents_batch`]
+/// call enriches them into [`SearchResult`]s before the rerank / format
+/// stages. This keeps the round-trip count at "1 vector + 1 lexical + 1
+/// metadata-enrich" — no N+1 — while making each trait surface honest
+/// about which backend owns which data.
 pub struct Retriever {
     pub cfg: KbConfig,
-    pub store: Arc<dyn KbStore>,
+    pub data: DataLayer,
     pub embedder: Arc<dyn EmbeddingProvider>,
     /// Optional reranker. `None` skips the rerank stage entirely; `Some(_)`
     /// activates the "top-fetch_limit → top-max_chunks" reorder when the
@@ -71,14 +79,10 @@ pub struct Retriever {
 }
 
 impl Retriever {
-    pub fn new(
-        cfg: KbConfig,
-        store: Arc<dyn KbStore>,
-        embedder: Arc<dyn EmbeddingProvider>,
-    ) -> Self {
+    pub fn new(cfg: KbConfig, data: DataLayer, embedder: Arc<dyn EmbeddingProvider>) -> Self {
         Self {
             cfg,
-            store,
+            data,
             embedder,
             reranker: None,
         }
@@ -121,40 +125,61 @@ impl Retriever {
         let vector_fut = self.run_vector_arm(&expanded, fetch_limit, min_similarity, &filter);
         let bm25_fut = self.run_bm25_arm(query, fetch_limit);
 
-        let (vector_chunks, bm25_chunks) = tokio::join!(vector_fut, bm25_fut);
-        let vector_chunks = vector_chunks?;
+        let (vector_hits, bm25_hits) = tokio::join!(vector_fut, bm25_fut);
+        let vector_hits = vector_hits?;
         // BM25 is fail-soft per the TS source — store error never fails the
         // whole retrieval.
-        let bm25_chunks = bm25_chunks.unwrap_or_default();
+        let bm25_hits = bm25_hits.unwrap_or_default();
+
+        // Collect the union of doc ids touched by either arm and resolve
+        // them in ONE round-trip through MetadataStore::get_documents_batch.
+        // Misses (soft-deleted parents, etc.) silently drop their hits in
+        // the assembly loop below.
+        let mut doc_ids_for_enrich: Vec<DocumentId> = Vec::new();
+        let mut seen_doc: std::collections::HashSet<DocumentId> =
+            std::collections::HashSet::new();
+        for v in &vector_hits {
+            if seen_doc.insert(v.document_id.clone()) {
+                doc_ids_for_enrich.push(v.document_id.clone());
+            }
+        }
+        for b in &bm25_hits {
+            if seen_doc.insert(b.document_id.clone()) {
+                doc_ids_for_enrich.push(b.document_id.clone());
+            }
+        }
+        let docs_by_id: HashMap<DocumentId, Document> = if doc_ids_for_enrich.is_empty() {
+            HashMap::new()
+        } else {
+            self.data
+                .metadata
+                .get_documents_batch(&doc_ids_for_enrich)
+                .await?
+                .into_iter()
+                .map(|d| (d.id.clone(), d))
+                .collect()
+        };
 
         // Build chunk pool: vector wins metadata ties. BM25-only hits get
-        // synthesized SearchResult records with empty title/categories so
-        // they're addressable but visually distinguishable in the output.
+        // synthesized SearchResult records — content comes from the lexical
+        // hit, title/categories/subcategory from the enrichment map (or
+        // empty when the doc has disappeared between search and enrich).
         let mut pool: HashMap<ChunkId, SearchResult> = HashMap::new();
-        for v in &vector_chunks {
-            pool.insert(v.id.clone(), v.clone());
+        for v in &vector_hits {
+            pool.insert(v.id.clone(), search_result_from_vector_hit(v, &docs_by_id));
         }
-        for b in &bm25_chunks {
-            pool.entry(b.id.clone()).or_insert_with(|| SearchResult {
-                id: b.id.clone(),
-                document_id: b.document_id.clone(),
-                document_title: String::new(),
-                content: b.content.clone(),
-                categories: Vec::new(),
-                subcategory: None,
-                section: None,
-                similarity: 0.0,
-                contextual_prefix: None,
-            });
+        for b in &bm25_hits {
+            pool.entry(b.id.clone())
+                .or_insert_with(|| search_result_from_bm25_hit(b, &docs_by_id));
         }
 
         // RRF only when BM25 actually produced hits — otherwise just rank by
         // vector similarity directly.
-        let fused_ids: Vec<ChunkId> = if self.cfg.hybrid_bm25_enabled && !bm25_chunks.is_empty() {
+        let fused_ids: Vec<ChunkId> = if self.cfg.hybrid_bm25_enabled && !bm25_hits.is_empty() {
             let v_list: Vec<(String, ())> =
-                vector_chunks.iter().map(|c| (c.id.0.clone(), ())).collect();
+                vector_hits.iter().map(|c| (c.id.0.clone(), ())).collect();
             let b_list: Vec<(String, ())> =
-                bm25_chunks.iter().map(|c| (c.id.0.clone(), ())).collect();
+                bm25_hits.iter().map(|c| (c.id.0.clone(), ())).collect();
             let fused = reciprocal_rank_fusion(
                 &[v_list.as_slice(), b_list.as_slice()],
                 RrfOptions {
@@ -164,7 +189,7 @@ impl Retriever {
             );
             fused.into_iter().map(|r| ChunkId(r.id)).collect()
         } else {
-            vector_chunks.iter().map(|c| c.id.clone()).collect()
+            vector_hits.iter().map(|c| c.id.clone()).collect()
         };
 
         let mut chunks: Vec<SearchResult> = fused_ids
@@ -190,11 +215,11 @@ impl Retriever {
         // store call so retrieve() returns even if the store hangs or panics.
         // Mirrors the TS source's `void import(...).then(...).catch(()=>{})`.
         let doc_ids: Vec<DocumentId> = chunks.iter().map(|c| c.document_id.clone()).collect();
-        let store = self.store.clone();
+        let metadata = self.data.metadata.clone();
         tokio::spawn(async move {
             // Errors deliberately swallowed — analytics must never affect the
             // chat path. Tracing surfaces it for ops without blocking.
-            if let Err(e) = store.record_retrieval_hits(&doc_ids).await {
+            if let Err(e) = metadata.record_retrieval_hits(&doc_ids).await {
                 tracing::debug!(target: "kb::retrieve", error = %e, "record_retrieval_hits failed (fire-and-forget)");
             }
         });
@@ -255,27 +280,36 @@ impl Retriever {
     /// Vector search arm. Single-query path uses `embed_query` + a single
     /// `search_by_vector`; multi-query (expansion) path batch-embeds and
     /// unions results keeping the max similarity per chunk id.
+    ///
+    /// Returns [`VectorHit`] (no joined doc metadata) — the caller enriches
+    /// in one batched [`crate::store::MetadataStore::get_documents_batch`]
+    /// call before building [`SearchResult`]s.
     async fn run_vector_arm(
         &self,
         queries: &[String],
         fetch_limit: usize,
         min_similarity: f32,
         filter: &SearchFilter,
-    ) -> KbResult<Vec<SearchResult>> {
+    ) -> KbResult<Vec<VectorHit>> {
         if queries.is_empty() {
             return Ok(Vec::new());
         }
         if queries.len() == 1 {
             let vec = self.embedder.embed_query(&queries[0]).await?;
-            return self.store.search_by_vector(&vec, fetch_limit, filter).await;
+            return self
+                .data
+                .vector
+                .search_by_vector(&vec, fetch_limit, filter)
+                .await;
         }
         // Batch-embed every paraphrase, search each, then union by id keeping
         // the highest similarity. Mirrors `searchSimilarBatch` semantics.
         let embeddings = self.embedder.embed_many(queries).await?;
-        let mut union: HashMap<ChunkId, SearchResult> = HashMap::new();
+        let mut union: HashMap<ChunkId, VectorHit> = HashMap::new();
         for emb in &embeddings {
             let results = self
-                .store
+                .data
+                .vector
                 .search_by_vector(emb, fetch_limit, filter)
                 .await?;
             for r in results {
@@ -290,7 +324,7 @@ impl Retriever {
                 }
             }
         }
-        let mut merged: Vec<SearchResult> = union.into_values().collect();
+        let mut merged: Vec<VectorHit> = union.into_values().collect();
         // Sort by similarity desc — deterministic ordering across runs.
         merged.sort_by(|a, b| {
             b.similarity
@@ -312,7 +346,7 @@ impl Retriever {
         if !self.cfg.hybrid_bm25_enabled {
             return Ok(Vec::new());
         }
-        match self.store.bm25_search(query, fetch_limit).await {
+        match self.data.lexical.bm25_search(query, fetch_limit).await {
             Ok(hits) => Ok(hits),
             Err(e) => {
                 tracing::debug!(target: "kb::retrieve", error = %e, "bm25 arm failed, falling back to vector-only");
@@ -365,5 +399,58 @@ impl Retriever {
                 chunks
             }
         }
+    }
+}
+
+/// Promote a [`VectorHit`] to a full [`SearchResult`] by enriching with
+/// document title / categories / subcategory from `docs_by_id`. When the
+/// doc is missing from the enrichment map (race with soft-delete, etc.)
+/// the title/categories fall back to empty — the hit stays addressable
+/// but visually distinguishable, mirroring the legacy behavior for
+/// BM25-only hits.
+fn search_result_from_vector_hit(
+    v: &VectorHit,
+    docs_by_id: &HashMap<DocumentId, Document>,
+) -> SearchResult {
+    let (title, categories, subcategory) = match docs_by_id.get(&v.document_id) {
+        Some(d) => (d.title.clone(), d.categories.clone(), d.subcategory.clone()),
+        None => (String::new(), Vec::new(), None),
+    };
+    SearchResult {
+        id: v.id.clone(),
+        document_id: v.document_id.clone(),
+        document_title: title,
+        content: v.content.clone(),
+        categories,
+        subcategory,
+        section: v.section.clone(),
+        similarity: v.similarity,
+        contextual_prefix: v.contextual_prefix.clone(),
+    }
+}
+
+/// Promote a [`crate::store::Bm25Hit`] to a [`SearchResult`]. BM25 has no
+/// similarity-comparable score (lower-is-better, then negated by the
+/// SqliteStore impl), so we surface it as `similarity: 0.0` and let RRF
+/// fusion handle the actual ranking — same convention as the legacy
+/// retriever before the trait split.
+fn search_result_from_bm25_hit(
+    b: &crate::store::Bm25Hit,
+    docs_by_id: &HashMap<DocumentId, Document>,
+) -> SearchResult {
+    let (title, categories, subcategory) = match docs_by_id.get(&b.document_id) {
+        Some(d) => (d.title.clone(), d.categories.clone(), d.subcategory.clone()),
+        None => (String::new(), Vec::new(), None),
+    };
+    SearchResult {
+        id: b.id.clone(),
+        document_id: b.document_id.clone(),
+        document_title: title,
+        content: b.content.clone(),
+        categories,
+        subcategory,
+        section: None,
+        similarity: 0.0,
+        contextual_prefix: None,
     }
 }

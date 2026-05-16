@@ -36,7 +36,7 @@ use crate::maintenance::{
 use crate::rerank::{self, Reranker};
 use crate::retrieve::{RetrieveOptions, Retriever, SourceRef};
 use crate::store::sqlite::SqliteStore;
-use crate::store::KbStore;
+use crate::store::DataLayer;
 use crate::{Document, DocumentId, KbConfig, KbError};
 
 /// Upload size cap for the KB ingest route. 32 MiB covers a typical
@@ -71,9 +71,15 @@ pub fn router(state: AppState) -> Router {
 
 /// Bundled KB plumbing shared across handler invocations. Built once via
 /// [`ensure_kb_ctx`]; never re-built within a process.
+///
+/// v0.2 trait split: holds a [`DataLayer`] composite (one impl per
+/// MetadataStore / VectorStore / LexicalStore trait) instead of a single
+/// `Arc<dyn KbStore>`. The current deployment wires one SqliteStore that
+/// implements all three traits via [`DataLayer::from_single`]; future
+/// deployments can swap in per-layer backends without touching this file.
 pub(crate) struct KbContext {
     pub cfg: KbConfig,
-    pub store: Arc<dyn KbStore>,
+    pub data: DataLayer,
     pub embedder: Arc<dyn EmbeddingProvider>,
     /// Optional reranker. `None` when rerank is disabled (the default).
     pub reranker: Option<Arc<dyn Reranker>>,
@@ -124,12 +130,16 @@ async fn build_ctx(path: &std::path::Path) -> Result<Arc<KbContext>, String> {
     let store = SqliteStore::open(path, cfg.embedding_dim)
         .await
         .map_err(|e| format!("sqlite open ({}): {e}", path.display()))?;
-    let store: Arc<dyn KbStore> = Arc::new(store);
+    // SqliteStore implements MetadataStore + VectorStore + LexicalStore,
+    // so DataLayer::from_single wires the three trait slots from one
+    // backend handle. Graph slot stays None (no SqliteStore graph impl
+    // in v0.2).
+    let data = DataLayer::from_single(Arc::new(store));
     let embedder = embed::make_provider(&cfg).map_err(|e| format!("embed provider: {e}"))?;
     let reranker = rerank::make_reranker(&cfg).map(Arc::from);
     Ok(Arc::new(KbContext {
         cfg,
-        store,
+        data,
         embedder,
         reranker,
     }))
@@ -413,7 +423,7 @@ async fn search(
 
     let mut retriever = Retriever::new(
         ctx.cfg.clone(),
-        Arc::clone(&ctx.store),
+        ctx.data.clone(),
         Arc::clone(&ctx.embedder),
     );
     if let Some(r) = ctx.reranker.as_ref() {
@@ -454,7 +464,8 @@ async fn list(
     check_auth(&state, &headers)?;
     let ctx = ensure_kb_ctx().await?;
     let docs = ctx
-        .store
+        .data
+        .metadata
         .list_documents(q.organization.as_deref())
         .await
         .map_err(ApiError::from)?;
@@ -469,7 +480,8 @@ async fn get_doc(
     check_auth(&state, &headers)?;
     let ctx = ensure_kb_ctx().await?;
     let doc = ctx
-        .store
+        .data
+        .metadata
         .get_document(&DocumentId(id.clone()))
         .await
         .map_err(ApiError::from)?;
@@ -489,7 +501,8 @@ async fn delete_doc(
     let ctx = ensure_kb_ctx().await?;
     let hard = q.hard.unwrap_or(false);
     let soft = !hard;
-    ctx.store
+    ctx.data
+        .metadata
         .delete_document(&DocumentId(id.clone()), soft)
         .await
         .map_err(ApiError::from)?;
@@ -505,7 +518,7 @@ async fn drift(
 ) -> Result<Json<DriftResponse>, (StatusCode, Json<ErrorBody>)> {
     check_auth(&state, &headers)?;
     let ctx = ensure_kb_ctx().await?;
-    let report = check_drift(&ctx.cfg, &ctx.store)
+    let report = check_drift(&ctx.cfg, &ctx.data)
         .await
         .map_err(ApiError::from)?;
     Ok(Json(DriftResponse::from(&report)))
@@ -521,7 +534,7 @@ async fn re_embed(
     let batch_size = body.batch_size.unwrap_or(100).max(1);
     let report = run_bulk_re_embed(
         &ctx.cfg,
-        &ctx.store,
+        &ctx.data,
         &ctx.embedder,
         BulkReEmbedOptions {
             batch_size,
@@ -703,11 +716,13 @@ async fn ingest(
         retrieval_count: 0,
         last_retrieved_at: None,
     };
-    ctx.store
+    ctx.data
+        .metadata
         .create_document(&document)
         .await
         .map_err(ApiError::from)?;
-    ctx.store
+    ctx.data
+        .vector
         .store_chunks(&doc_id, &chunks, &embeddings, ctx.embedder.model())
         .await
         .map_err(ApiError::from)?;

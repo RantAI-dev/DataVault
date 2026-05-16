@@ -1,14 +1,13 @@
 //! Embedding-model drift report.
 //!
 //! Port of `src/lib/rag/embedding-drift.ts`. Cheap read-only aggregation
-//! over [`KbStore::count_by_embedding_model`] that tells an operator how
-//! many chunks were embedded with a different model than the one currently
-//! configured in [`KbConfig`]. Bulk re-embed (see [`super::bulk_re_embed`])
-//! is the corrective action when `stale_chunk_count > 0`.
+//! over [`crate::store::VectorStore::count_by_embedding_model`] that tells
+//! an operator how many chunks were embedded with a different model than
+//! the one currently configured in [`KbConfig`]. Bulk re-embed (see
+//! [`super::bulk_re_embed`]) is the corrective action when
+//! `stale_chunk_count > 0`.
 
-use std::sync::Arc;
-
-use crate::store::KbStore;
+use crate::store::DataLayer;
 use crate::{KbConfig, KbResult};
 
 /// Result of a drift scan. Mirrors the TS `DriftReport` shape so admin
@@ -31,9 +30,11 @@ pub struct DriftReport {
 /// Detect chunks embedded with a model other than `cfg.embedding_model`.
 ///
 /// Read-only. Safe to call from an admin endpoint or a periodic cron — the
-/// underlying aggregation is a single `GROUP BY` query in the SQLite backend.
-pub async fn check_drift(cfg: &KbConfig, store: &Arc<dyn KbStore>) -> KbResult<DriftReport> {
-    let by_model = store.count_by_embedding_model().await?;
+/// underlying aggregation is a single `GROUP BY` query in the SQLite
+/// backend. Touches only [`DataLayer::vector`] — drift is a vector-store
+/// concern (the `embedding_model` column lives next to the chunks).
+pub async fn check_drift(cfg: &KbConfig, data: &DataLayer) -> KbResult<DriftReport> {
+    let by_model = data.vector.count_by_embedding_model().await?;
     let stale_chunk_count: usize = by_model
         .iter()
         .filter(|(model, _)| model.as_deref() != Some(cfg.embedding_model.as_str()))

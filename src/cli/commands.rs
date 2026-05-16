@@ -31,7 +31,7 @@ use crate::maintenance::{
 use crate::rerank;
 use crate::retrieve::{RetrieveOptions, Retriever, SourceRef};
 use crate::store::sqlite::SqliteStore;
-use crate::store::KbStore;
+use crate::store::DataLayer;
 use crate::{Document, DocumentId, KbConfig, KbResult, SearchResult};
 
 /// Preview length used when rendering chunk content into TOON rows. Keeps
@@ -141,7 +141,7 @@ pub enum Command {
 /// - `Err(KbError)` — internal failure; caller decides how to render.
 pub async fn dispatch(command: Command) -> KbResult<i32> {
     let cfg = KbConfig::from_env()?;
-    let store = open_store(&cfg).await?;
+    let data = open_data_layer(&cfg).await?;
 
     match command {
         Command::Search {
@@ -150,26 +150,26 @@ pub async fn dispatch(command: Command) -> KbResult<i32> {
             groups,
             category,
             json,
-        } => cmd_search(&cfg, store, query, top, groups, category, json).await,
+        } => cmd_search(&cfg, data, query, top, groups, category, json).await,
         Command::Ingest {
             path,
             title,
             categories,
             groups,
             json,
-        } => cmd_ingest(&cfg, store, path, title, categories, groups, json).await,
+        } => cmd_ingest(&cfg, data, path, title, categories, groups, json).await,
         Command::List { organization, json } => {
-            cmd_list(store, organization.as_deref(), json).await
+            cmd_list(data, organization.as_deref(), json).await
         }
-        Command::Get { id, json } => cmd_get(store, id, json).await,
-        Command::Delete { id, hard } => cmd_delete(store, id, hard).await,
-        Command::Drift { json } => cmd_drift(&cfg, store, json).await,
+        Command::Get { id, json } => cmd_get(data, id, json).await,
+        Command::Delete { id, hard } => cmd_delete(data, id, hard).await,
+        Command::Drift { json } => cmd_drift(&cfg, data, json).await,
         Command::ReEmbed {
             include_current,
             dry_run,
             batch_size,
             json,
-        } => cmd_re_embed(&cfg, store, include_current, dry_run, batch_size, json).await,
+        } => cmd_re_embed(&cfg, data, include_current, dry_run, batch_size, json).await,
     }
 }
 
@@ -179,7 +179,7 @@ pub async fn dispatch(command: Command) -> KbResult<i32> {
 
 async fn cmd_search(
     cfg: &KbConfig,
-    store: Arc<dyn KbStore>,
+    data: DataLayer,
     query: String,
     top: usize,
     groups: Vec<String>,
@@ -189,7 +189,7 @@ async fn cmd_search(
     let embedder = embed::make_provider(cfg)?;
     let reranker = rerank::make_reranker(cfg).map(Arc::from);
 
-    let mut retriever = Retriever::new(cfg.clone(), store, embedder);
+    let mut retriever = Retriever::new(cfg.clone(), data, embedder);
     if let Some(r) = reranker {
         retriever = retriever.with_reranker(r);
     }
@@ -225,7 +225,7 @@ async fn cmd_search(
 
 async fn cmd_ingest(
     cfg: &KbConfig,
-    store: Arc<dyn KbStore>,
+    data: DataLayer,
     path: PathBuf,
     title: Option<String>,
     categories: Vec<String>,
@@ -306,8 +306,8 @@ async fn cmd_ingest(
         retrieval_count: 0,
         last_retrieved_at: None,
     };
-    store.create_document(&document).await?;
-    store
+    data.metadata.create_document(&document).await?;
+    data.vector
         .store_chunks(&doc_id, &chunks, &embeddings, embedder.model())
         .await?;
 
@@ -341,22 +341,18 @@ async fn cmd_ingest(
     Ok(0)
 }
 
-async fn cmd_list(
-    store: Arc<dyn KbStore>,
-    organization: Option<&str>,
-    json: bool,
-) -> KbResult<i32> {
-    let docs = store.list_documents(organization).await?;
+async fn cmd_list(data: DataLayer, organization: Option<&str>, json: bool) -> KbResult<i32> {
+    let docs = data.metadata.list_documents(organization).await?;
     if json {
         println!("{}", serde_json::to_string_pretty(&docs)?);
     } else {
         // Resolve chunk counts in one batched query so we don't N+1 the
-        // store. Empty lists short-circuit.
+        // vector store. Empty lists short-circuit.
         let ids: Vec<DocumentId> = docs.iter().map(|d| d.id.clone()).collect();
         let counts = if ids.is_empty() {
             std::collections::HashMap::new()
         } else {
-            store.chunk_counts(&ids).await?
+            data.vector.chunk_counts(&ids).await?
         };
         let rows: Vec<serde_json::Value> = docs
             .iter()
@@ -382,8 +378,8 @@ async fn cmd_list(
     Ok(0)
 }
 
-async fn cmd_get(store: Arc<dyn KbStore>, id: String, json: bool) -> KbResult<i32> {
-    let document = store.get_document(&DocumentId(id.clone())).await?;
+async fn cmd_get(data: DataLayer, id: String, json: bool) -> KbResult<i32> {
+    let document = data.metadata.get_document(&DocumentId(id.clone())).await?;
     let Some(doc) = document else {
         print_error_toon("not_found", &format!("document {id} not found"));
         return Ok(1);
@@ -420,9 +416,11 @@ async fn cmd_get(store: Arc<dyn KbStore>, id: String, json: bool) -> KbResult<i3
     Ok(0)
 }
 
-async fn cmd_delete(store: Arc<dyn KbStore>, id: String, hard: bool) -> KbResult<i32> {
+async fn cmd_delete(data: DataLayer, id: String, hard: bool) -> KbResult<i32> {
     let soft = !hard;
-    store.delete_document(&DocumentId(id.clone()), soft).await?;
+    data.metadata
+        .delete_document(&DocumentId(id.clone()), soft)
+        .await?;
     let row = serde_json::json!({
         "id": id,
         "mode": if hard { "hard" } else { "soft" },
@@ -434,8 +432,8 @@ async fn cmd_delete(store: Arc<dyn KbStore>, id: String, hard: bool) -> KbResult
     Ok(0)
 }
 
-async fn cmd_drift(cfg: &KbConfig, store: Arc<dyn KbStore>, json: bool) -> KbResult<i32> {
-    let report = check_drift(cfg, &store).await?;
+async fn cmd_drift(cfg: &KbConfig, data: DataLayer, json: bool) -> KbResult<i32> {
+    let report = check_drift(cfg, &data).await?;
     if json {
         println!("{}", drift_to_json(&report));
     } else {
@@ -460,7 +458,7 @@ async fn cmd_drift(cfg: &KbConfig, store: Arc<dyn KbStore>, json: bool) -> KbRes
 
 async fn cmd_re_embed(
     cfg: &KbConfig,
-    store: Arc<dyn KbStore>,
+    data: DataLayer,
     include_current: bool,
     dry_run: bool,
     batch_size: usize,
@@ -470,7 +468,7 @@ async fn cmd_re_embed(
     let started = std::time::Instant::now();
     let report = run_bulk_re_embed(
         cfg,
-        &store,
+        &data,
         &embedder,
         BulkReEmbedOptions {
             batch_size,
@@ -543,10 +541,14 @@ pub fn resolve_db_path() -> PathBuf {
     PathBuf::from("./kb.db")
 }
 
-async fn open_store(cfg: &KbConfig) -> KbResult<Arc<dyn KbStore>> {
+async fn open_data_layer(cfg: &KbConfig) -> KbResult<DataLayer> {
     let path = resolve_db_path();
     let store = SqliteStore::open(&path, cfg.embedding_dim).await?;
-    Ok(Arc::new(store))
+    // SqliteStore implements MetadataStore + VectorStore + LexicalStore,
+    // so DataLayer::from_single wires the three trait slots from a single
+    // backend handle. Future per-layer backends would replace this with
+    // an explicit DataLayer { metadata, vector, lexical, graph } struct.
+    Ok(DataLayer::from_single(Arc::new(store)))
 }
 
 /// Print a TOON-formatted operational-error block to stdout.

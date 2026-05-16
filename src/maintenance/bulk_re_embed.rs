@@ -1,9 +1,10 @@
 //! Bulk re-embed migration.
 //!
 //! Port of `src/lib/rag/bulk-re-embed.ts`. Walks chunks in fixed-size pages
-//! via [`KbStore::list_chunks_for_re_embed`], re-embeds each page through
-//! [`EmbeddingProvider::embed_many`], and replaces the stored vector + model
-//! tag via [`KbStore::update_chunk_embedding`].
+//! via [`crate::store::VectorStore::list_chunks_for_re_embed`], re-embeds
+//! each page through [`EmbeddingProvider::embed_many`], and replaces the
+//! stored vector + model tag via
+//! [`crate::store::VectorStore::update_chunk_embedding`].
 //!
 //! Design notes:
 //! - **Streaming.** Chunks are paginated, never loaded all-at-once, so a
@@ -22,7 +23,7 @@ use std::sync::Arc;
 use std::time::Instant;
 
 use crate::embed::EmbeddingProvider;
-use crate::store::KbStore;
+use crate::store::DataLayer;
 use crate::{KbConfig, KbResult};
 
 /// Caller-facing options. Defaults mirror the TS reference's sensible
@@ -77,7 +78,7 @@ pub struct BulkReEmbedReport {
 /// written into `chunk.embedding_model` for each re-embedded row.
 pub async fn run_bulk_re_embed(
     cfg: &KbConfig,
-    store: &Arc<dyn KbStore>,
+    data: &DataLayer,
     embedder: &Arc<dyn EmbeddingProvider>,
     opts: BulkReEmbedOptions,
 ) -> KbResult<BulkReEmbedReport> {
@@ -96,7 +97,8 @@ pub async fn run_bulk_re_embed(
     let mut batch_idx: usize = 0;
 
     loop {
-        let page = store
+        let page = data
+            .vector
             .list_chunks_for_re_embed(batch_size, after_id.as_deref(), skip_model)
             .await?;
         if page.is_empty() {
@@ -153,7 +155,9 @@ pub async fn run_bulk_re_embed(
         // of corruption that needs operator attention, not a silent skip.
         let mut written: usize = 0;
         for (id, emb) in ids.iter().zip(embeddings.iter()) {
-            store.update_chunk_embedding(id, emb, &target_model).await?;
+            data.vector
+                .update_chunk_embedding(id, emb, &target_model)
+                .await?;
             written += 1;
         }
         report.chunks_re_embedded += written;
