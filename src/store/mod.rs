@@ -42,6 +42,9 @@ pub mod postgres;
 #[cfg(feature = "qdrant-backend")]
 pub mod qdrant;
 
+#[cfg(feature = "quickwit-backend")]
+pub mod quickwit;
+
 /// Filter applied to vector + hybrid searches. Mirrors the TS
 /// `VectorSearchOptions` filter subset (category, group_ids, document_ids,
 /// min_similarity). Default = match-all, which matches TS behavior.
