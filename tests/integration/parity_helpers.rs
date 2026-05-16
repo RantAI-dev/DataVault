@@ -27,7 +27,7 @@ use std::sync::Arc;
 use chrono::Utc;
 use datavault::chunk::{prepare_chunk_for_embedding, smart_chunk_document, SmartChunkOptions};
 use datavault::embed::EmbeddingProvider;
-use datavault::store::KbStore;
+use datavault::store::DataLayer;
 use datavault::{Document, DocumentId};
 
 /// One synthesized document built from a unique `expectedDocs` title.
@@ -121,7 +121,7 @@ pub fn build_corpus_from_fixtures(
 /// Errors propagate so the caller can surface ingest failures before
 /// starting the retrieval portion of the parity test.
 pub async fn ingest_corpus(
-    store: &Arc<dyn KbStore>,
+    data: &DataLayer,
     embedder: &Arc<dyn EmbeddingProvider>,
     docs: &[SeedDoc],
 ) -> Result<usize, Box<dyn std::error::Error>> {
@@ -149,7 +149,7 @@ pub async fn ingest_corpus(
             retrieval_count: 0,
             last_retrieved_at: None,
         };
-        store.create_document(&doc).await?;
+        data.metadata.create_document(&doc).await?;
 
         let chunks = smart_chunk_document(
             &sd.content,
@@ -163,7 +163,7 @@ pub async fn ingest_corpus(
         }
         let texts: Vec<String> = chunks.iter().map(prepare_chunk_for_embedding).collect();
         let embeddings = embedder.embed_many(&texts).await?;
-        store
+        data.vector
             .store_chunks(&doc.id, &chunks, &embeddings, embedder.model())
             .await?;
         total += chunks.len();

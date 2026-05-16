@@ -15,7 +15,7 @@ use tempfile::TempDir;
 use datavault::embed::EmbeddingProvider;
 use datavault::maintenance::{check_drift, run_bulk_re_embed, BulkReEmbedOptions};
 use datavault::store::sqlite::SqliteStore;
-use datavault::store::KbStore;
+use datavault::store::DataLayer;
 use datavault::{Chunk, ChunkMetadata, Document, DocumentId, KbConfig, KbError, KbResult};
 
 const DIM: usize = 4;
@@ -99,31 +99,31 @@ fn cfg_with_model(model: &str) -> KbConfig {
     }
 }
 
-async fn fresh_store() -> (TempDir, Arc<dyn KbStore>) {
+async fn fresh_store() -> (TempDir, DataLayer) {
     let tmp = TempDir::new().unwrap();
     let path = tmp.path().join("kb.db");
     let store = SqliteStore::open(&path, DIM).await.unwrap();
-    let store: Arc<dyn KbStore> = Arc::new(store);
-    (tmp, store)
+    let data = DataLayer::from_single(Arc::new(store));
+    (tmp, data)
 }
 
 // ---- Task 9.1: drift report ------------------------------------------
 
 #[tokio::test]
 async fn drift_report_in_sync_when_all_match() {
-    let (_tmp, store) = fresh_store().await;
+    let (_tmp, data) = fresh_store().await;
     let cfg = cfg_with_model("rantaiclaw_model_current");
 
     let doc = sample_doc("rantaiclaw_doc_a");
-    store.create_document(&doc).await.unwrap();
+    data.metadata.create_document(&doc).await.unwrap();
     let chunks: Vec<_> = (0..3).map(|i| sample_chunk(&doc.title, i)).collect();
     let embeds = vec![ones(); 3];
-    store
+    data.vector
         .store_chunks(&doc.id, &chunks, &embeds, &cfg.embedding_model)
         .await
         .unwrap();
 
-    let report = check_drift(&cfg, &store).await.unwrap();
+    let report = check_drift(&cfg, &data).await.unwrap();
     assert!(report.in_sync);
     assert_eq!(report.stale_chunk_count, 0);
     assert_eq!(report.current_model, "rantaiclaw_model_current");
@@ -131,25 +131,25 @@ async fn drift_report_in_sync_when_all_match() {
 
 #[tokio::test]
 async fn drift_report_counts_stale() {
-    let (_tmp, store) = fresh_store().await;
+    let (_tmp, data) = fresh_store().await;
     let cfg = cfg_with_model("rantaiclaw_model_current");
 
     let doc = sample_doc("rantaiclaw_doc_mixed");
-    store.create_document(&doc).await.unwrap();
+    data.metadata.create_document(&doc).await.unwrap();
     let chunks: Vec<_> = (0..4).map(|i| sample_chunk(&doc.title, i)).collect();
     let embeds = vec![ones(); 4];
 
     // 2 chunks on the old model, 2 on the current model.
-    store
+    data.vector
         .store_chunks(&doc.id, &chunks[..2], &embeds[..2], "rantaiclaw_model_old")
         .await
         .unwrap();
-    store
+    data.vector
         .store_chunks(&doc.id, &chunks[2..], &embeds[..2], &cfg.embedding_model)
         .await
         .unwrap();
 
-    let report = check_drift(&cfg, &store).await.unwrap();
+    let report = check_drift(&cfg, &data).await.unwrap();
     assert!(!report.in_sync);
     assert_eq!(report.stale_chunk_count, 2);
     // Both models surface in by_model.
@@ -166,13 +166,14 @@ async fn drift_report_treats_null_model_as_stale() {
     let tmp = TempDir::new().unwrap();
     let path = tmp.path().join("kb.db");
     let store = SqliteStore::open(&path, DIM).await.unwrap();
+    let data = DataLayer::from_single(Arc::new(store));
     let cfg = cfg_with_model("rantaiclaw_model_current");
 
     let doc = sample_doc("rantaiclaw_doc_pretrack");
-    store.create_document(&doc).await.unwrap();
+    data.metadata.create_document(&doc).await.unwrap();
     let chunks: Vec<_> = (0..2).map(|i| sample_chunk(&doc.title, i)).collect();
     let embeds = vec![ones(); 2];
-    store
+    data.vector
         .store_chunks(&doc.id, &chunks, &embeds, &cfg.embedding_model)
         .await
         .unwrap();
@@ -180,6 +181,9 @@ async fn drift_report_treats_null_model_as_stale() {
     // Drop the SqliteStore connection lock by opening a sibling connection
     // to the same file. The store's mutex is held for the duration of any
     // method call; once the awaits above return, the mutex is released.
+    // The sibling connection is opened AFTER constructing `data` so that
+    // the sqlite-vec auto-extension is registered (SqliteStore::open does
+    // this) before we touch the file from outside.
     {
         let conn = rusqlite::Connection::open(&path).unwrap();
         conn.execute(
@@ -190,8 +194,7 @@ async fn drift_report_treats_null_model_as_stale() {
         .unwrap();
     }
 
-    let store_arc: Arc<dyn KbStore> = Arc::new(store);
-    let report = check_drift(&cfg, &store_arc).await.unwrap();
+    let report = check_drift(&cfg, &data).await.unwrap();
     assert_eq!(
         report.stale_chunk_count, 1,
         "the NULL-model row must count as stale"
@@ -205,9 +208,9 @@ async fn drift_report_treats_null_model_as_stale() {
 
 #[tokio::test]
 async fn drift_report_includes_current_model() {
-    let (_tmp, store) = fresh_store().await;
+    let (_tmp, data) = fresh_store().await;
     let cfg = cfg_with_model("rantaiclaw_model_xyz");
-    let report = check_drift(&cfg, &store).await.unwrap();
+    let report = check_drift(&cfg, &data).await.unwrap();
     assert_eq!(report.current_model, "rantaiclaw_model_xyz");
     assert!(report.in_sync, "empty store has no stale chunks");
     assert!(report.by_model.is_empty());
@@ -269,7 +272,7 @@ impl EmbeddingProvider for ConstantEmbedder {
 /// Seed `count` chunks tagged with `model_tag`. Each chunk has a unique
 /// `chunk_index` so the resulting `chunk.id` ("<doc>_<index>") is unique.
 async fn seed_chunks(
-    store: &Arc<dyn KbStore>,
+    data: &DataLayer,
     doc: &Document,
     starting_index: usize,
     count: usize,
@@ -279,7 +282,7 @@ async fn seed_chunks(
         .map(|i| sample_chunk(&doc.title, starting_index + i))
         .collect();
     let embeds = vec![ones(); count];
-    store
+    data.vector
         .store_chunks(&doc.id, &chunks, &embeds, model_tag)
         .await
         .unwrap();
@@ -287,19 +290,19 @@ async fn seed_chunks(
 
 #[tokio::test]
 async fn bulk_re_embed_skips_already_current_chunks() {
-    let (_tmp, store) = fresh_store().await;
+    let (_tmp, data) = fresh_store().await;
     let cfg = cfg_with_model("rantaiclaw_model_current");
 
     let doc = sample_doc("rantaiclaw_doc_skip");
-    store.create_document(&doc).await.unwrap();
+    data.metadata.create_document(&doc).await.unwrap();
     // 3 chunks already on current model, 3 on an old model.
-    seed_chunks(&store, &doc, 0, 3, &cfg.embedding_model).await;
-    seed_chunks(&store, &doc, 3, 3, "rantaiclaw_model_old").await;
+    seed_chunks(&data, &doc, 0, 3, &cfg.embedding_model).await;
+    seed_chunks(&data, &doc, 3, 3, "rantaiclaw_model_old").await;
 
     let embedder: Arc<dyn EmbeddingProvider> = Arc::new(ConstantEmbedder::new(DIM));
     let report = run_bulk_re_embed(
         &cfg,
-        &store,
+        &data,
         &embedder,
         BulkReEmbedOptions {
             batch_size: 10,
@@ -318,7 +321,7 @@ async fn bulk_re_embed_skips_already_current_chunks() {
     assert!(report.errors.is_empty());
 
     // After the run, drift must be zero — all stale rows now tagged current.
-    let drift = check_drift(&cfg, &store).await.unwrap();
+    let drift = check_drift(&cfg, &data).await.unwrap();
     assert!(
         drift.in_sync,
         "drift must be cleared after a successful run"
@@ -327,18 +330,18 @@ async fn bulk_re_embed_skips_already_current_chunks() {
 
 #[tokio::test]
 async fn bulk_re_embed_processes_all_when_include_current() {
-    let (_tmp, store) = fresh_store().await;
+    let (_tmp, data) = fresh_store().await;
     let cfg = cfg_with_model("rantaiclaw_model_current");
 
     let doc = sample_doc("rantaiclaw_doc_all");
-    store.create_document(&doc).await.unwrap();
-    seed_chunks(&store, &doc, 0, 3, &cfg.embedding_model).await;
-    seed_chunks(&store, &doc, 3, 3, "rantaiclaw_model_old").await;
+    data.metadata.create_document(&doc).await.unwrap();
+    seed_chunks(&data, &doc, 0, 3, &cfg.embedding_model).await;
+    seed_chunks(&data, &doc, 3, 3, "rantaiclaw_model_old").await;
 
     let embedder: Arc<dyn EmbeddingProvider> = Arc::new(ConstantEmbedder::new(DIM));
     let report = run_bulk_re_embed(
         &cfg,
-        &store,
+        &data,
         &embedder,
         BulkReEmbedOptions {
             batch_size: 10,
@@ -356,20 +359,20 @@ async fn bulk_re_embed_processes_all_when_include_current() {
 
 #[tokio::test]
 async fn bulk_re_embed_dry_run_writes_nothing() {
-    let (_tmp, store) = fresh_store().await;
+    let (_tmp, data) = fresh_store().await;
     let cfg = cfg_with_model("rantaiclaw_model_current");
 
     let doc = sample_doc("rantaiclaw_doc_dry");
-    store.create_document(&doc).await.unwrap();
-    seed_chunks(&store, &doc, 0, 4, "rantaiclaw_model_old").await;
+    data.metadata.create_document(&doc).await.unwrap();
+    seed_chunks(&data, &doc, 0, 4, "rantaiclaw_model_old").await;
 
-    let drift_before = check_drift(&cfg, &store).await.unwrap();
+    let drift_before = check_drift(&cfg, &data).await.unwrap();
     assert_eq!(drift_before.stale_chunk_count, 4);
 
     let embedder: Arc<dyn EmbeddingProvider> = Arc::new(ConstantEmbedder::new(DIM));
     let report = run_bulk_re_embed(
         &cfg,
-        &store,
+        &data,
         &embedder,
         BulkReEmbedOptions {
             batch_size: 10,
@@ -382,7 +385,7 @@ async fn bulk_re_embed_dry_run_writes_nothing() {
     assert_eq!(report.chunks_re_embedded, 4, "report shows would-be writes");
 
     // DB must be untouched — drift report identical to before.
-    let drift_after = check_drift(&cfg, &store).await.unwrap();
+    let drift_after = check_drift(&cfg, &data).await.unwrap();
     assert_eq!(
         drift_after.stale_chunk_count, 4,
         "dry_run must NOT modify the DB"
@@ -392,13 +395,13 @@ async fn bulk_re_embed_dry_run_writes_nothing() {
 
 #[tokio::test]
 async fn bulk_re_embed_continues_after_batch_error() {
-    let (_tmp, store) = fresh_store().await;
+    let (_tmp, data) = fresh_store().await;
     let cfg = cfg_with_model("rantaiclaw_model_current");
 
     let doc = sample_doc("rantaiclaw_doc_err");
-    store.create_document(&doc).await.unwrap();
+    data.metadata.create_document(&doc).await.unwrap();
     // 5 stale chunks; batch_size=2 means at least 3 batches.
-    seed_chunks(&store, &doc, 0, 5, "rantaiclaw_model_old").await;
+    seed_chunks(&data, &doc, 0, 5, "rantaiclaw_model_old").await;
 
     // Fail call #2 — first batch succeeds, second batch fails, third batch
     // succeeds. Net: at least one error recorded, plus partial progress.
@@ -407,7 +410,7 @@ async fn bulk_re_embed_continues_after_batch_error() {
     let embedder_dyn: Arc<dyn EmbeddingProvider> = embedder;
     let report = run_bulk_re_embed(
         &cfg,
-        &store,
+        &data,
         &embedder_dyn,
         BulkReEmbedOptions {
             batch_size: 2,
@@ -430,20 +433,20 @@ async fn bulk_re_embed_continues_after_batch_error() {
 
 #[tokio::test]
 async fn bulk_re_embed_respects_batch_size() {
-    let (_tmp, store) = fresh_store().await;
+    let (_tmp, data) = fresh_store().await;
     let cfg = cfg_with_model("rantaiclaw_model_current");
 
     let doc = sample_doc("rantaiclaw_doc_batches");
-    store.create_document(&doc).await.unwrap();
+    data.metadata.create_document(&doc).await.unwrap();
     // 25 stale chunks; with batch_size=10 the driver makes 3 pages.
-    seed_chunks(&store, &doc, 0, 25, "rantaiclaw_model_old").await;
+    seed_chunks(&data, &doc, 0, 25, "rantaiclaw_model_old").await;
 
     let embedder = Arc::new(ConstantEmbedder::new(DIM));
     let calls_handle = embedder.calls.clone();
     let embedder_dyn: Arc<dyn EmbeddingProvider> = embedder;
     let report = run_bulk_re_embed(
         &cfg,
-        &store,
+        &data,
         &embedder_dyn,
         BulkReEmbedOptions {
             batch_size: 10,

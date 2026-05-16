@@ -26,7 +26,7 @@ use std::sync::Arc;
 use datavault::embed::make_provider;
 use datavault::retrieve::{RetrieveOptions, Retriever};
 use datavault::store::sqlite::SqliteStore;
-use datavault::store::KbStore;
+use datavault::store::DataLayer;
 use datavault::KbConfig;
 use tempfile::TempDir;
 
@@ -48,11 +48,12 @@ async fn rag_golden_parity() {
     let cfg = KbConfig::from_env().expect("KbConfig::from_env");
 
     let tmp = TempDir::new().expect("tempdir");
-    let store: Arc<dyn KbStore> = Arc::new(
+    let store = Arc::new(
         SqliteStore::open(tmp.path().join("kb.db"), cfg.embedding_dim)
             .await
             .expect("open SqliteStore"),
     );
+    let data = DataLayer::from_single(store);
     let embedder = make_provider(&cfg).expect("make_provider");
 
     let seed_path = fixture_path("rag-golden-seed.json");
@@ -79,12 +80,12 @@ async fn rag_golden_parity() {
     eprintln!("synthesized {} unique documents", corpus.len());
 
     eprintln!("ingesting corpus (this calls OpenRouter)...");
-    let chunk_total = ingest_corpus(&store, &embedder, &corpus)
+    let chunk_total = ingest_corpus(&data, &embedder, &corpus)
         .await
         .expect("ingest_corpus");
     eprintln!("ingested {chunk_total} chunks");
 
-    let retriever = Retriever::new(cfg.clone(), store.clone(), embedder.clone());
+    let retriever = Retriever::new(cfg.clone(), data.clone(), embedder.clone());
 
     let golden_raw = std::fs::read_to_string(&golden_path).expect("read rag-golden.json");
     let golden: serde_json::Value =

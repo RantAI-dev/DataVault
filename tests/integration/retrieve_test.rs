@@ -14,7 +14,9 @@ use async_trait::async_trait;
 use datavault::embed::EmbeddingProvider;
 use datavault::retrieve::rrf::{reciprocal_rank_fusion, RrfOptions};
 use datavault::retrieve::{RetrieveOptions, Retriever};
-use datavault::store::{Bm25Hit, KbStore, SearchFilter};
+use datavault::store::{
+    Bm25Hit, DataLayer, LexicalStore, MetadataStore, SearchFilter, VectorHit, VectorStore,
+};
 use datavault::{Chunk, ChunkId, Document, DocumentId, KbConfig, KbResult, SearchResult};
 
 // Process-wide env-mutation lock lives in `crate::common::ENV_LOCK`
@@ -154,11 +156,22 @@ fn search_result(id: &str, doc: &str, title: &str, similarity: f32) -> SearchRes
     }
 }
 
-/// Fake KbStore — returns pre-canned vector + BM25 hits, records the doc
+/// Fake store — returns pre-canned vector + BM25 hits, records the doc
 /// ids passed to `record_retrieval_hits` for fire-and-forget assertions.
+///
+/// v0.2 trait split: implements [`MetadataStore`] + [`VectorStore`] +
+/// [`LexicalStore`] separately. The vector arm builds a [`VectorHit`] on
+/// the fly from the canned [`SearchResult`] fixtures (which is how callers
+/// expect to see chunks at the END of the retrieval pipeline) — the
+/// orchestrator then re-enriches via [`MetadataStore::get_documents_batch`]
+/// using the synthesized `docs_by_id` map seeded by `FakeStore::new`.
 struct FakeStore {
     vector_hits: Vec<SearchResult>,
     bm25_hits: Vec<Bm25Hit>,
+    /// Synthesized doc rows keyed by `document_id`, used by the
+    /// `MetadataStore::get_documents_batch` impl so the orchestrator can
+    /// re-attach title / categories / subcategory to enriched hits.
+    docs_by_id: std::collections::HashMap<DocumentId, Document>,
     /// Track that record_retrieval_hits was invoked (fire-and-forget assertion).
     hits_recorded: Arc<AtomicUsize>,
     /// When true, record_retrieval_hits panics — used to prove the orchestrator
@@ -168,17 +181,66 @@ struct FakeStore {
 
 impl FakeStore {
     fn new(vector_hits: Vec<SearchResult>, bm25_hits: Vec<Bm25Hit>) -> Self {
+        // Synthesize a minimal Document row per unique document_id seen in
+        // either hit list — title and categories come from the vector hit
+        // (which carries the joined metadata in our fixture builder); BM25
+        // hits without a vector counterpart get an empty-title doc, which
+        // matches the legacy `SearchResult { document_title: String::new(), .. }`
+        // synthesis for BM25-only hits.
+        let mut docs_by_id: std::collections::HashMap<DocumentId, Document> =
+            std::collections::HashMap::new();
+        for v in &vector_hits {
+            docs_by_id
+                .entry(v.document_id.clone())
+                .or_insert_with(|| synth_document(&v.document_id, &v.document_title, &v.categories));
+        }
+        for b in &bm25_hits {
+            docs_by_id
+                .entry(b.document_id.clone())
+                .or_insert_with(|| synth_document(&b.document_id, "", &[]));
+        }
         Self {
             vector_hits,
             bm25_hits,
+            docs_by_id,
             hits_recorded: Arc::new(AtomicUsize::new(0)),
             panic_on_record: false,
         }
     }
 }
 
+/// Build a minimal [`Document`] row for the fake-store's enrichment map.
+/// Only fields the retrieval orchestrator actually reads (title,
+/// categories, subcategory) carry meaningful values; everything else is
+/// inert placeholder data.
+fn synth_document(id: &DocumentId, title: &str, categories: &[String]) -> Document {
+    let now = chrono::Utc::now();
+    Document {
+        id: id.clone(),
+        title: title.into(),
+        content: String::new(),
+        categories: categories.to_vec(),
+        subcategory: None,
+        metadata: serde_json::Value::Null,
+        s3_key: None,
+        file_type: None,
+        mime_type: None,
+        file_size: None,
+        organization_id: None,
+        created_by: None,
+        session_id: None,
+        artifact_type: None,
+        created_at: now,
+        updated_at: now,
+        deleted_at: None,
+        retention_days: None,
+        retrieval_count: 0,
+        last_retrieved_at: None,
+    }
+}
+
 #[async_trait]
-impl KbStore for FakeStore {
+impl MetadataStore for FakeStore {
     async fn create_document(&self, _doc: &Document) -> KbResult<()> {
         Ok(())
     }
@@ -201,6 +263,16 @@ impl KbStore for FakeStore {
         }
         Ok(())
     }
+    async fn get_documents_batch(&self, ids: &[DocumentId]) -> KbResult<Vec<Document>> {
+        Ok(ids
+            .iter()
+            .filter_map(|id| self.docs_by_id.get(id).cloned())
+            .collect())
+    }
+}
+
+#[async_trait]
+impl VectorStore for FakeStore {
     async fn store_chunks(
         &self,
         _document_id: &DocumentId,
@@ -209,6 +281,36 @@ impl KbStore for FakeStore {
         _embedding_model: &str,
     ) -> KbResult<()> {
         Ok(())
+    }
+    async fn search_by_vector(
+        &self,
+        _query: &[f32],
+        limit: usize,
+        filter: &SearchFilter,
+    ) -> KbResult<Vec<VectorHit>> {
+        // Apply min_similarity here so the orchestrator's expansion-mode
+        // union semantics can be exercised without a real vector DB. The
+        // canned `SearchResult`s are projected down to `VectorHit` — the
+        // doc title / categories ride along in `docs_by_id` and are
+        // re-attached during the orchestrator's enrichment pass.
+        let mut out: Vec<VectorHit> = self
+            .vector_hits
+            .iter()
+            .filter(|r| match filter.min_similarity {
+                Some(min) => r.similarity >= min,
+                None => true,
+            })
+            .map(|r| VectorHit {
+                id: r.id.clone(),
+                document_id: r.document_id.clone(),
+                content: r.content.clone(),
+                section: r.section.clone(),
+                similarity: r.similarity,
+                contextual_prefix: r.contextual_prefix.clone(),
+            })
+            .collect();
+        out.truncate(limit);
+        Ok(out)
     }
     async fn delete_chunks_by_document(&self, _document_id: &DocumentId) -> KbResult<()> {
         Ok(())
@@ -221,31 +323,6 @@ impl KbStore for FakeStore {
         _ids: &[DocumentId],
     ) -> KbResult<std::collections::HashMap<DocumentId, usize>> {
         Ok(std::collections::HashMap::new())
-    }
-    async fn search_by_vector(
-        &self,
-        _query: &[f32],
-        limit: usize,
-        filter: &SearchFilter,
-    ) -> KbResult<Vec<SearchResult>> {
-        // Apply min_similarity here so the orchestrator's expansion-mode
-        // union semantics can be exercised without a real vector DB.
-        let mut out: Vec<SearchResult> = self
-            .vector_hits
-            .iter()
-            .filter(|r| match filter.min_similarity {
-                Some(min) => r.similarity >= min,
-                None => true,
-            })
-            .cloned()
-            .collect();
-        out.truncate(limit);
-        Ok(out)
-    }
-    async fn bm25_search(&self, _query: &str, limit: usize) -> KbResult<Vec<Bm25Hit>> {
-        let mut out = self.bm25_hits.clone();
-        out.truncate(limit);
-        Ok(out)
     }
     async fn count_by_embedding_model(&self) -> KbResult<Vec<(Option<String>, usize)>> {
         Ok(Vec::new())
@@ -265,6 +342,15 @@ impl KbStore for FakeStore {
         _new_model: &str,
     ) -> KbResult<()> {
         Ok(())
+    }
+}
+
+#[async_trait]
+impl LexicalStore for FakeStore {
+    async fn bm25_search(&self, _query: &str, limit: usize) -> KbResult<Vec<Bm25Hit>> {
+        let mut out = self.bm25_hits.clone();
+        out.truncate(limit);
+        Ok(out)
     }
 }
 
@@ -306,7 +392,11 @@ fn make_retriever(cfg: KbConfig, store: Arc<FakeStore>) -> (Retriever, Arc<FakeS
     let embedder: Arc<dyn EmbeddingProvider> = Arc::new(FakeEmbedder {
         dim: cfg.embedding_dim,
     });
-    let r = Retriever::new(cfg, store.clone() as Arc<dyn KbStore>, embedder);
+    // FakeStore implements MetadataStore + VectorStore + LexicalStore —
+    // DataLayer::from_single wires the three trait slots from one handle,
+    // mirroring how SqliteStore is composed in production.
+    let data = DataLayer::from_single(store.clone());
+    let r = Retriever::new(cfg, data, embedder);
     (r, store)
 }
 
@@ -424,10 +514,15 @@ async fn expansion_unions_with_max_similarity() {
         document_ids: None,
         min_similarity: Some(0.3),
     };
-    let mut union: std::collections::HashMap<ChunkId, SearchResult> =
+    // VectorStore::search_by_vector returns VectorHit (no doc title /
+    // categories) — that's the new trait surface as of v0.2. The
+    // union-by-id + max-similarity contract stays the same.
+    let mut union: std::collections::HashMap<ChunkId, VectorHit> =
         std::collections::HashMap::new();
     for emb in &embeddings {
-        let hits = store.search_by_vector(emb, 10, &filter).await.unwrap();
+        let hits = VectorStore::search_by_vector(&*store, emb, 10, &filter)
+            .await
+            .unwrap();
         for r in hits {
             match union.get(&r.id) {
                 Some(prev) if prev.similarity >= r.similarity => {}
