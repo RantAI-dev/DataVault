@@ -1,5 +1,27 @@
 # Backend development
 
+## Known build issues
+
+### Zvec backend (`zvec-backend`)
+
+The upstream `zvec-sys` v0.3.1 crate vendors RocksDB 8.1.1, which fails to compile on
+modern Linux toolchains (current Arch with cmake 4.x + glibc 2.40+ + kernel headers
+6.x). Two workarounds known to make the build succeed:
+
+1. **Install cmake 3.x** alongside cmake 4.x and prepend its bin dir to `PATH` before
+   `cargo build --features zvec-backend`.
+2. **Use the upstream-blessed toolchain** (Ubuntu 22.04 + gcc 11 + cmake 3.22). Zvec
+   builds clean on this baseline per Alibaba's CI.
+
+A patched `zvec-sys` that upgrades to RocksDB 9.x (which compiles on modern toolchains)
+is pending upstream. Once available, this section can be removed.
+
+Until then, the `zvec-backend` integration tests in `tests/integration/zvec_backend_test.rs`
+are gated `#[ignore]` and will only run on environments where `cargo build --features
+zvec-backend` succeeds (run via `cargo test --features zvec-backend -- --ignored`).
+
+## Overview
+
 DataVault v0.2 ships multiple storage backends per trait:
 
 | Trait           | Default (embedded)              | Phase 2 alternatives          | Phase 3 server-mode       |
@@ -139,7 +161,7 @@ connection string) fails fast with a clear `KbError::Config`,
 | Variable                          | Default                       | Required when                                            |
 |-----------------------------------|-------------------------------|----------------------------------------------------------|
 | `DATAVAULT_METADATA_BACKEND`      | `sqlite`                      | always — accepts `sqlite` \| `postgres`                  |
-| `DATAVAULT_VECTOR_BACKEND`        | `sqlite`                      | always — accepts `sqlite` \| `zvec` \| `qdrant`          |
+| `DATAVAULT_VECTOR_BACKEND`        | `sqlite`                      | always — accepts `sqlite` \| `zvec`¹ \| `qdrant`         |
 | `DATAVAULT_LEXICAL_BACKEND`       | `sqlite`                      | always — accepts `sqlite` \| `tantivy` \| `quickwit`     |
 | `DATAVAULT_GRAPH_BACKEND`         | `none`                        | always — accepts `none` \| `cozo` \| `falkordb`          |
 | `DATAVAULT_POSTGRES_URL`          | —                             | `metadata=postgres`                                      |
@@ -153,6 +175,8 @@ connection string) fails fast with a clear `KbError::Config`,
 | `DATAVAULT_ZVEC_PATH`             | `<db_dir>/zvec/`              | `vector=zvec` (optional override)                        |
 | `DATAVAULT_COZO_PATH`             | in-memory                     | reserved for the future persistent Cozo variant          |
 | `DATAVAULT_DB_PATH`               | platform data dir / `./kb.db` | always (Sqlite DB file + sibling-path anchor)            |
+
+¹ `zvec` is the fastest embedded vector backend; see "Known build issues" before enabling.
 
 Path-style env vars default to siblings of `DATAVAULT_DB_PATH` (e.g.
 when `DATAVAULT_DB_PATH=/data/datavault/kb.db`, Tantivy lives at

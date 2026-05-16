@@ -37,6 +37,7 @@ fn unit_vector(dim: usize, peak: usize) -> Vec<f32> {
 }
 
 #[tokio::test]
+#[ignore = "zvec-sys 0.3.1 vendored RocksDB 8.1.1 fails to build on modern glibc/kernel headers — see docs/backend-development.md"]
 async fn zvec_store_and_search_returns_hits() {
     let tmp = TempDir::new().unwrap();
     let store = ZvecVectorStore::open(tmp.path().join("kb.zvec"), 4)
@@ -75,6 +76,7 @@ async fn zvec_store_and_search_returns_hits() {
 }
 
 #[tokio::test]
+#[ignore = "zvec-sys 0.3.1 vendored RocksDB 8.1.1 fails to build on modern glibc/kernel headers — see docs/backend-development.md"]
 async fn zvec_dimension_mismatch_errors_loudly() {
     let tmp = TempDir::new().unwrap();
     let store = ZvecVectorStore::open(tmp.path().join("kb.zvec"), 4)
@@ -106,6 +108,7 @@ async fn zvec_dimension_mismatch_errors_loudly() {
 }
 
 #[tokio::test]
+#[ignore = "zvec-sys 0.3.1 vendored RocksDB 8.1.1 fails to build on modern glibc/kernel headers — see docs/backend-development.md"]
 async fn zvec_delete_chunks_by_document_removes_them() {
     let tmp = TempDir::new().unwrap();
     let store = ZvecVectorStore::open(tmp.path().join("kb.zvec"), 4)
@@ -141,6 +144,7 @@ async fn zvec_delete_chunks_by_document_removes_them() {
 }
 
 #[tokio::test]
+#[ignore = "zvec-sys 0.3.1 vendored RocksDB 8.1.1 fails to build on modern glibc/kernel headers — see docs/backend-development.md"]
 async fn zvec_chunk_count_matches_stored() {
     let tmp = TempDir::new().unwrap();
     let store = ZvecVectorStore::open(tmp.path().join("kb.zvec"), 4)
