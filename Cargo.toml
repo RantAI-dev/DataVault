@@ -25,10 +25,12 @@ path = "src/bin/datavault-server.rs"
 default = []
 office = ["dep:calamine", "dep:docx-rs"]
 # Phase 2 (v0.2) — alternative embedded backends. Each gates a single
-# trait impl: zvec-backend → VectorStore, tantivy-backend → LexicalStore,
-# cozo-backend → GraphStore. Phase 4 will add runtime selection; for now
-# enabling a flag merely makes the impl available in the crate.
+# trait impl: zvec-backend → VectorStore, lancedb-backend → VectorStore,
+# tantivy-backend → LexicalStore, cozo-backend → GraphStore. Phase 4 will
+# add runtime selection; for now enabling a flag merely makes the impl
+# available in the crate.
 zvec-backend = ["dep:zvec-bindings"]
+lancedb-backend = ["dep:lancedb", "dep:arrow-array", "dep:arrow-schema"]
 tantivy-backend = ["dep:tantivy"]
 cozo-backend = ["dep:cozo"]
 
@@ -85,6 +87,17 @@ docx-rs = { version = "0.4", optional = true }
 zvec-bindings = { version = "0.3", optional = true }
 tantivy = { version = "0.26", optional = true }
 cozo = { version = "0.7", optional = true, default-features = false, features = ["rayon"] }
+# LanceDB — pure-Rust embedded columnar vector store (Lance v2 format on
+# disk + DataFusion for SQL filters). Unlike Zvec it has no C/C++ build
+# step, so this is the recommended path on hosts without cmake. The
+# transitive cost is Arrow + DataFusion (~50MB build); that's expected
+# for a serverless-style vector engine and the user opts in via the
+# `lancedb-backend` feature. Arrow 58 is pinned to match LanceDB 0.29's
+# internal dependency so a `RecordBatch` built here is the same type
+# LanceDB consumes (no version-skew duplication).
+lancedb = { version = "0.29", optional = true, default-features = false }
+arrow-array = { version = "58", optional = true }
+arrow-schema = { version = "58", optional = true }
 
 [dev-dependencies]
 tempfile = "3"
