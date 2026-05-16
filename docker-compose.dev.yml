@@ -1,0 +1,55 @@
+# Development services for the Phase 3 (v0.2) server-mode backends.
+#
+# Brings up one container per server backend so the `#[ignore]`-gated
+# integration tests under `tests/integration/{postgres,qdrant,quickwit,
+# falkordb}_backend_test.rs` can run end-to-end.
+#
+# Usage:
+#   docker compose -f docker-compose.dev.yml up -d
+#   cargo test --features 'postgres-backend qdrant-backend quickwit-backend falkordb-backend' -- --ignored
+#   docker compose -f docker-compose.dev.yml down -v
+#
+# All services bind on their default ports; the env vars consumed by the
+# tests (DATAVAULT_TEST_PG_URL / _QDRANT_URL / _QUICKWIT_URL / _FALKORDB_URL)
+# default to these endpoints, so no extra config is needed when running
+# against a fresh compose stack.
+
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: datavault
+      POSTGRES_PASSWORD: datavault
+      POSTGRES_DB: datavault_test
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datavault -d datavault_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      # 6333 is the REST UI, 6334 is the gRPC API the qdrant-client crate
+      # uses. Tests target 6334 by default.
+      - "6333:6333"
+      - "6334:6334"
+
+  quickwit:
+    image: quickwit/quickwit:latest
+    command: run
+    ports:
+      - "7280:7280"
+    environment:
+      # Default config writes splits to /quickwit/qwdata; container
+      # restart wipes them, which is fine for ephemeral dev usage.
+      QW_ENABLE_OPENTELEMETRY_OTLP_EXPORTER: "false"
+
+  falkordb:
+    image: falkordb/falkordb:latest
+    ports:
+      - "6379:6379"
