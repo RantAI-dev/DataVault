@@ -723,6 +723,20 @@ async fn ingest(
         .store_chunks(&doc_id, &chunks, &embeddings, ctx.embedder.model())
         .await
         .map_err(ApiError::from)?;
+    // Mirror every chunk into the lexical index. For SQLite this is a
+    // no-op (FTS5 triggers do the work); for Tantivy each call enqueues a
+    // write that becomes visible after `commit`. See `LexicalStore` docs.
+    // Chunk id format mirrors `SqliteStore::store_chunks_impl`:
+    // `"{document_id}_{chunk_index}"`.
+    for chunk in &chunks {
+        let chunk_id = crate::ChunkId(format!("{}_{}", doc_id.0, chunk.metadata.chunk_index));
+        ctx.data
+            .lexical
+            .index_chunk(&chunk_id, &doc_id, &chunk.content)
+            .await
+            .map_err(ApiError::from)?;
+    }
+    ctx.data.lexical.commit().await.map_err(ApiError::from)?;
 
     // u128 → u64 ms: see comments on the CLI side; the cast is safe in any
     // realistic ingest duration.

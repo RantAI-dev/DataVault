@@ -143,9 +143,40 @@ pub trait VectorStore: Send + Sync {
 /// BM25 / FTS lexical search. Decoupled from [`VectorStore`] so a backend
 /// can pair a dense-only vector store (e.g. Qdrant) with a separate
 /// lexical engine (e.g. Tantivy) without forcing them through one trait.
+///
+/// **Write lifecycle.** Some lexical backends (SQLite FTS5) maintain their
+/// index transparently via triggers fired off the underlying vector/chunk
+/// table — those backends implement [`Self::index_chunk`] /
+/// [`Self::unindex_chunk`] / [`Self::commit`] as no-ops. Other backends
+/// (Tantivy, MeiliSearch) own their own index and need explicit writes
+/// from the orchestrator: every chunk persisted via
+/// [`VectorStore::store_chunks`] must be mirrored into the lexical index,
+/// and every deletion via [`VectorStore::delete_chunks_by_document`] must
+/// be mirrored into [`Self::unindex_chunk`]. The ingest path in
+/// `cli::commands::cmd_ingest` and `api::router::ingest` calls
+/// `index_chunk` per chunk and then `commit` once at the end of the batch.
 #[async_trait]
 pub trait LexicalStore: Send + Sync {
     async fn bm25_search(&self, query: &str, limit: usize) -> KbResult<Vec<Bm25Hit>>;
+
+    /// Index a chunk for lexical search. For backends that hook into the
+    /// vector write path (SQLite FTS5 triggers), this is a no-op. For
+    /// backends owning a separate index (Tantivy), this enqueues a write —
+    /// the chunk only becomes searchable after [`Self::commit`] returns.
+    async fn index_chunk(
+        &self,
+        chunk_id: &ChunkId,
+        document_id: &DocumentId,
+        content: &str,
+    ) -> KbResult<()>;
+
+    /// Remove a chunk's lexical entry. No-op for trigger-driven backends.
+    async fn unindex_chunk(&self, chunk_id: &ChunkId) -> KbResult<()>;
+
+    /// Flush pending lexical writes to disk and refresh readers so newly
+    /// indexed chunks are visible to [`Self::bm25_search`]. Cheap (often a
+    /// `Ok(())`) for trigger-driven backends; meaningful for Tantivy.
+    async fn commit(&self) -> KbResult<()>;
 }
 
 /// Optional graph backend. v0.2 defines the trait but ships no impl — the

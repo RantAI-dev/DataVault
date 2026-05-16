@@ -352,6 +352,20 @@ impl LexicalStore for FakeStore {
         out.truncate(limit);
         Ok(out)
     }
+    async fn index_chunk(
+        &self,
+        _chunk_id: &ChunkId,
+        _document_id: &DocumentId,
+        _content: &str,
+    ) -> KbResult<()> {
+        Ok(())
+    }
+    async fn unindex_chunk(&self, _chunk_id: &ChunkId) -> KbResult<()> {
+        Ok(())
+    }
+    async fn commit(&self) -> KbResult<()> {
+        Ok(())
+    }
 }
 
 /// Fake EmbeddingProvider — returns a unit-length 4-dim vector per query.

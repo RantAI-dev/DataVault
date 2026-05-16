@@ -32,7 +32,7 @@ use crate::rerank;
 use crate::retrieve::{RetrieveOptions, Retriever, SourceRef};
 use crate::store::sqlite::SqliteStore;
 use crate::store::DataLayer;
-use crate::{Document, DocumentId, KbConfig, KbResult, SearchResult};
+use crate::{ChunkId, Document, DocumentId, KbConfig, KbResult, SearchResult};
 
 /// Preview length used when rendering chunk content into TOON rows. Keeps
 /// the row narrow enough to be useful to a downstream LLM without blowing
@@ -308,6 +308,17 @@ async fn cmd_ingest(
     data.vector
         .store_chunks(&doc_id, &chunks, &embeddings, embedder.model())
         .await?;
+    // Mirror chunks into the lexical index. SQLite handles this via FTS5
+    // triggers (no-op here); Tantivy / future engines persist on commit.
+    // Chunk id format mirrors `SqliteStore::store_chunks_impl`:
+    // `"{document_id}_{chunk_index}"`.
+    for chunk in &chunks {
+        let chunk_id = ChunkId(format!("{}_{}", doc_id.0, chunk.metadata.chunk_index));
+        data.lexical
+            .index_chunk(&chunk_id, &doc_id, &chunk.content)
+            .await?;
+    }
+    data.lexical.commit().await?;
 
     // u128 → u64 cast: ingestion that takes more than ~584 million years
     // worth of milliseconds is not a realistic case.

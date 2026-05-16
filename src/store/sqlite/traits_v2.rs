@@ -116,4 +116,30 @@ impl LexicalStore for SqliteStore {
     async fn bm25_search(&self, query: &str, limit: usize) -> KbResult<Vec<Bm25Hit>> {
         self.bm25_search_impl(query, limit).await
     }
+
+    /// No-op: FTS5 triggers (`chunk_ai` / `chunk_ad` / `chunk_au`, see
+    /// `schema.rs::migrate`) mirror every chunk insert into the `chunk_fts`
+    /// virtual table inside the same transaction as the chunk row write.
+    /// The orchestrator still calls `index_chunk` so the trait contract is
+    /// uniform across backends, but the body has nothing to do here.
+    async fn index_chunk(
+        &self,
+        _chunk_id: &ChunkId,
+        _document_id: &DocumentId,
+        _content: &str,
+    ) -> KbResult<()> {
+        Ok(())
+    }
+
+    /// No-op for the same reason as `index_chunk`: the `chunk_ad` AFTER
+    /// DELETE trigger removes the FTS row whenever a chunk row is deleted.
+    async fn unindex_chunk(&self, _chunk_id: &ChunkId) -> KbResult<()> {
+        Ok(())
+    }
+
+    /// SQLite commits per transaction inside the `*_impl` methods. There is
+    /// no batched / deferred index state to flush, so this is a no-op.
+    async fn commit(&self) -> KbResult<()> {
+        Ok(())
+    }
 }
