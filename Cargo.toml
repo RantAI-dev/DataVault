@@ -78,8 +78,12 @@ indexmap = "2"
 pdf-extract = "0.10"
 lopdf = "0.34"
 
-# Identifiers (used for ingest document ids + staged-upload tempdirs)
-uuid = { version = "1.11", features = ["v4"] }
+# Identifiers (used for ingest document ids + staged-upload tempdirs).
+# v5 is needed by the Qdrant backend to derive a UUID PointId from the
+# stable chunk_id string (Qdrant requires either a UUID or an unsigned
+# integer for point ids — raw strings are rejected). Always-on so the
+# Phase 3 feature flag doesn't have to fan it out.
+uuid = { version = "1.11", features = ["v4", "v5"] }
 
 # Misc
 base64 = "0.22"

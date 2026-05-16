@@ -64,3 +64,7 @@ mod cozo_backend_test;
 #[cfg(feature = "postgres-backend")]
 #[path = "integration/postgres_backend_test.rs"]
 mod postgres_backend_test;
+
+#[cfg(feature = "qdrant-backend")]
+#[path = "integration/qdrant_backend_test.rs"]
+mod qdrant_backend_test;

@@ -39,6 +39,9 @@ pub mod cozo;
 #[cfg(feature = "postgres-backend")]
 pub mod postgres;
 
+#[cfg(feature = "qdrant-backend")]
+pub mod qdrant;
+
 /// Filter applied to vector + hybrid searches. Mirrors the TS
 /// `VectorSearchOptions` filter subset (category, group_ids, document_ids,
 /// min_similarity). Default = match-all, which matches TS behavior.
