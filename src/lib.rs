@@ -29,6 +29,7 @@ pub mod types;
 
 pub use config::KbConfig;
 pub use error::{KbError, KbResult};
+pub use store::build_data_layer;
 pub use types::{
     Chunk, ChunkId, ChunkMetadata, Document, DocumentId, Entity, EntityId, SearchResult,
 };

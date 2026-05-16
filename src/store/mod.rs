@@ -22,7 +22,10 @@ use async_trait::async_trait;
 
 use crate::{Chunk, ChunkId, Document, DocumentId, KbResult};
 
+pub mod factory;
 pub mod sqlite;
+
+pub use factory::build_data_layer;
 
 #[cfg(feature = "tantivy-backend")]
 pub mod tantivy;
@@ -284,16 +287,11 @@ impl DataLayer {
 // ────────────────────────────────────────────────────────────────────────────
 
 /// Selects the [`MetadataStore`] implementation used by [`DataLayer`].
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum MetadataBackend {
+    #[default]
     Sqlite,
     Postgres,
-}
-
-impl Default for MetadataBackend {
-    fn default() -> Self {
-        Self::Sqlite
-    }
 }
 
 impl std::str::FromStr for MetadataBackend {
@@ -308,18 +306,13 @@ impl std::str::FromStr for MetadataBackend {
 }
 
 /// Selects the [`VectorStore`] implementation used by [`DataLayer`].
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum VectorBackend {
+    #[default]
     Sqlite,
     Zvec,
     LanceDb,
     Qdrant,
-}
-
-impl Default for VectorBackend {
-    fn default() -> Self {
-        Self::Sqlite
-    }
 }
 
 impl std::str::FromStr for VectorBackend {
@@ -336,17 +329,12 @@ impl std::str::FromStr for VectorBackend {
 }
 
 /// Selects the [`LexicalStore`] implementation used by [`DataLayer`].
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum LexicalBackend {
+    #[default]
     Sqlite,
     Tantivy,
     Quickwit,
-}
-
-impl Default for LexicalBackend {
-    fn default() -> Self {
-        Self::Sqlite
-    }
 }
 
 impl std::str::FromStr for LexicalBackend {
@@ -365,17 +353,12 @@ impl std::str::FromStr for LexicalBackend {
 ///
 /// `None` is the default — the graph slot stays empty unless an operator
 /// opts in.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum GraphBackend {
+    #[default]
     None,
     Cozo,
     FalkorDb,
-}
-
-impl Default for GraphBackend {
-    fn default() -> Self {
-        Self::None
-    }
 }
 
 impl std::str::FromStr for GraphBackend {
