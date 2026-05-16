@@ -43,7 +43,11 @@ datavault re-embed        # re-embed every chunk with the current model
 ## Features
 
 - **Storage** — SQLite with the `sqlite-vec` extension for ANN search, plus
-  FTS5 for BM25 lexical scoring. Single-file database; zero ops.
+  FTS5 for BM25 lexical scoring. Single-file database; zero ops. For
+  embedded corpora that outgrow sqlite-vec's linear scan, the opt-in
+  `lancedb-backend` feature swaps in a pure-Rust columnar vector store
+  (LanceDB / Arrow / DataFusion) with IVF-PQ indexing — millions of
+  vectors per file, no native build dependencies.
 - **Hybrid retrieval** — reciprocal rank fusion combines vector and BM25
   results. Both arms run concurrently.
 - **Pluggable embeddings** — OpenRouter, plain TEI servers, or any HTTP

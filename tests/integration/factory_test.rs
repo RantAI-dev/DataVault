@@ -39,6 +39,7 @@ const ALL_BACKEND_VARS: &[&str] = &[
     "DATAVAULT_FALKORDB_URL",
     "DATAVAULT_FALKORDB_GRAPH",
     "DATAVAULT_TANTIVY_PATH",
+    "DATAVAULT_LANCEDB_PATH",
     "DATAVAULT_COZO_PATH",
 ];
 
@@ -254,4 +255,71 @@ async fn factory_attaches_cozo_graph_store() {
         .find(|e| e.id.0 == entity.id.0)
         .expect("self-link must surface the entity in neighbors");
     assert_eq!(found.name, "Alice");
+}
+
+/// `DATAVAULT_VECTOR_BACKEND=lancedb` swaps in the LanceDB columnar
+/// store while keeping Sqlite for metadata and lexical. Verifies the
+/// vector trait roundtrips through the LanceDB path.
+#[cfg(feature = "lancedb-backend")]
+#[tokio::test]
+async fn factory_can_swap_vector_to_lancedb() {
+    use datavault::store::SearchFilter;
+    use datavault::{Chunk, ChunkMetadata, DocumentId};
+
+    let _lock = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let _guard = EnvGuard(ALL_BACKEND_VARS);
+    clear_backend_env();
+    // SAFETY: serialized via ENV_LOCK.
+    unsafe {
+        std::env::set_var("DATAVAULT_VECTOR_BACKEND", "lancedb");
+        // Keep dim small so the test stays fast.
+        std::env::set_var("KB_EMBEDDING_DIM", "4");
+    }
+    // Also clean the dim override on drop. Stack a tiny guard for it.
+    struct DimGuard;
+    impl Drop for DimGuard {
+        fn drop(&mut self) {
+            // SAFETY: ENV_LOCK held by outer test.
+            unsafe {
+                std::env::remove_var("KB_EMBEDDING_DIM");
+            }
+        }
+    }
+    let _dim = DimGuard;
+
+    let tmp = TempDir::new().unwrap();
+    let cfg = KbConfig::from_env().expect("env config");
+    let dl = build_data_layer(&cfg, &tmp.path().join("kb.db"))
+        .await
+        .expect("factory must build Sqlite+LanceDB stack");
+
+    let doc_id = DocumentId("rantaiclaw_factory_lance_doc".into());
+    let chunks = vec![Chunk {
+        content: "alpha chunk".into(),
+        metadata: ChunkMetadata {
+            document_title: "LanceDB factory doc".into(),
+            category: "FAQ".into(),
+            subcategory: None,
+            section: Some("section_0".into()),
+            chunk_index: 0,
+            contextual_prefix: None,
+        },
+    }];
+    let mut emb = vec![0.0_f32; 4];
+    emb[0] = 1.0;
+
+    dl.vector
+        .store_chunks(&doc_id, &chunks, &[emb.clone()], "test/embedder")
+        .await
+        .unwrap();
+    let hits = dl
+        .vector
+        .search_by_vector(&emb, 4, &SearchFilter::default())
+        .await
+        .unwrap();
+    assert!(
+        !hits.is_empty(),
+        "LanceDB vector search must return at least the inserted chunk"
+    );
+    assert_eq!(hits[0].document_id.0, doc_id.0);
 }

@@ -30,6 +30,9 @@ pub use factory::build_data_layer;
 #[cfg(feature = "tantivy-backend")]
 pub mod tantivy;
 
+#[cfg(feature = "lancedb-backend")]
+pub mod lancedb;
+
 #[cfg(feature = "cozo-backend")]
 pub mod cozo;
 
@@ -304,6 +307,7 @@ impl std::str::FromStr for MetadataBackend {
 pub enum VectorBackend {
     #[default]
     Sqlite,
+    LanceDb,
     Qdrant,
 }
 
@@ -312,9 +316,10 @@ impl std::str::FromStr for VectorBackend {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s.to_ascii_lowercase().as_str() {
             "sqlite" | "" => Ok(Self::Sqlite),
+            "lancedb" | "lance" => Ok(Self::LanceDb),
             "qdrant" => Ok(Self::Qdrant),
             other => Err(format!(
-                "unknown vector backend: {other:?}; valid: sqlite, qdrant"
+                "unknown vector backend: {other:?}; valid: sqlite, lancedb, qdrant"
             )),
         }
     }

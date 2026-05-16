@@ -7,7 +7,7 @@
 //! as a clear `KbError::Config` rather than a silent SQLite fallback.
 //!
 //! Path resolution: backends that need a local directory (Tantivy,
-//! Cozo) default to a sibling of the SQLite DB path
+//! LanceDB, Cozo) default to a sibling of the SQLite DB path
 //! (`<db_dir>/<backend>/`) when the operator hasn't set their dedicated
 //! env var. Parents are created as needed so a fresh deployment "just
 //! works" with only `DATAVAULT_DB_PATH` set.
@@ -101,6 +101,26 @@ async fn build_vector(cfg: &KbConfig, db_path: &Path) -> KbResult<Arc<dyn Vector
             let store =
                 crate::store::sqlite::SqliteStore::open(db_path, cfg.embedding_dim).await?;
             Ok(Arc::new(store))
+        }
+        VectorBackend::LanceDb => {
+            #[cfg(feature = "lancedb-backend")]
+            {
+                let path = resolve_sibling(db_path, cfg.lancedb_path.as_deref(), "lancedb");
+                ensure_dir(&path)?;
+                let store =
+                    crate::store::lancedb::LanceDbVectorStore::open(&path, cfg.embedding_dim)
+                        .await?;
+                Ok(Arc::new(store))
+            }
+            #[cfg(not(feature = "lancedb-backend"))]
+            {
+                let _ = db_path;
+                Err(KbError::Config(
+                    "DATAVAULT_VECTOR_BACKEND=lancedb selected but the \
+                     `lancedb-backend` Cargo feature is not enabled"
+                        .into(),
+                ))
+            }
         }
         VectorBackend::Qdrant => {
             #[cfg(feature = "qdrant-backend")]
@@ -227,7 +247,11 @@ async fn build_graph(
 /// Resolve a backend-local path: explicit override wins, else
 /// `<db_path.parent()>/<name>/`. Falls back to `./<name>` when
 /// `db_path` has no parent (e.g. a bare `kb.db` in the CWD).
-#[cfg(any(feature = "tantivy-backend", feature = "cozo-backend"))]
+#[cfg(any(
+    feature = "tantivy-backend",
+    feature = "lancedb-backend",
+    feature = "cozo-backend"
+))]
 fn resolve_sibling(
     db_path: &Path,
     override_path: Option<&Path>,
@@ -243,8 +267,9 @@ fn resolve_sibling(
 }
 
 /// Ensure a directory exists at `path`. Used for backends that take a
-/// *directory* path directly (e.g. Tantivy's index directory).
-#[cfg(feature = "tantivy-backend")]
+/// *directory* path directly (e.g. Tantivy's index directory, LanceDB's
+/// dataset directory).
+#[cfg(any(feature = "tantivy-backend", feature = "lancedb-backend"))]
 fn ensure_dir(path: &Path) -> KbResult<()> {
     std::fs::create_dir_all(path)?;
     Ok(())

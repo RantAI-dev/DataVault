@@ -188,7 +188,7 @@ No MCP server, tool registration, or schema declaration is required — the agen
 
 - **Office formats**: `.docx` and `.xlsx` are supported via the `kb-office` feature. Other formats (`.pptx`, `.rtf`, `.epub`, `.doc`, `.ppt`, `.odt`) are not implemented.
 - **Image OCR via Ollama** (`use_ocr_pipeline: true` in the TS predecessor) is not ported — current builds use OpenRouter vision LLMs only.
-- **HNSW vector backend**: not shipped embedded by default. The current `sqlite-vec` backend performs a linear scan over the vector table; this is fast enough for ≤50k chunks. For larger corpora, `DATAVAULT_VECTOR_BACKEND=qdrant` swaps in a server-mode Qdrant collection.
+- **Vector backend choices**: the default `sqlite-vec` backend performs a linear scan over the vector table; this is fine for up to ~50k chunks per file. For larger embedded corpora, enable the `lancedb-backend` feature (`DATAVAULT_VECTOR_BACKEND=lancedb`) — a pure-Rust columnar engine with IVF-PQ indexing that scales to millions of vectors per table. For server-mode setups, `DATAVAULT_VECTOR_BACKEND=qdrant` swaps in a Qdrant collection (`qdrant-backend` feature). LanceDB adds ~50 MB of Arrow + DataFusion to the binary, so it's off by default.
 - **Artifact indexer**: deferred. The TS-specific sandbox + pandoc artifact-indexing path is out of scope for the Rust port (non-goal documented in the integrating PR).
 
 ## Performance and tuning

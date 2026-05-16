@@ -555,7 +555,7 @@ async fn open_data_layer(cfg: &KbConfig) -> KbResult<DataLayer> {
     // DATAVAULT_*_BACKEND env vars. Default (all-Sqlite) collapses to
     // the same single-store layout `DataLayer::from_single` produced
     // before, so existing deployments keep their behavior with no env
-    // changes. Other combinations (Tantivy + Qdrant, Postgres-backed
+    // changes. Other combinations (Tantivy + LanceDB, Postgres-backed
     // metadata, etc.) are routed by the factory.
     build_data_layer(cfg, &path).await
 }

@@ -26,11 +26,20 @@ path = "src/bin/datavault-server.rs"
 default = []
 office = ["dep:calamine", "dep:docx-rs"]
 # Phase 2 (v0.2) — alternative embedded backends. Each gates a single
-# trait impl: tantivy-backend → LexicalStore, cozo-backend → GraphStore.
+# trait impl: tantivy-backend → LexicalStore, cozo-backend → GraphStore,
+# lancedb-backend → VectorStore (opt-in scale path beyond sqlite-vec).
 # Phase 4 adds runtime selection; for now enabling a flag merely makes
 # the impl available in the crate.
+#
+# `lancedb-backend` is the opt-in scale-up vector backend. Default
+# embedded vector storage is `sqlite-vec` (brute-force scan, fine for
+# corpora up to ~50k chunks per file, no native build deps). LanceDB
+# is pure Rust (no C++ / cmake) so it builds cleanly on every supported
+# host, but adds ~50 MB of compiled Arrow + DataFusion + lance code to
+# the binary — opt in only when you outgrow sqlite-vec.
 tantivy-backend = ["dep:tantivy"]
 cozo-backend = ["dep:cozo"]
+lancedb-backend = ["dep:lancedb", "dep:arrow-array", "dep:arrow-schema"]
 
 # Phase 3 (v0.2) — server-mode backends. Each gates one trait impl that
 # talks to an external service over the network: postgres-backend →
@@ -103,6 +112,20 @@ docx-rs = { version = "0.4", optional = true }
 # runtime backend selector.
 tantivy = { version = "0.26", optional = true }
 cozo = { version = "0.7", optional = true, default-features = false, features = ["rayon"] }
+# LanceDB — pure-Rust embedded columnar vector store (Lance v2 format on
+# disk + DataFusion for SQL filters). Pure Rust with no C/C++ build
+# step, so it builds cleanly on every supported host. The transitive
+# cost is Arrow + DataFusion (~50 MB build); that's expected for a
+# serverless-style vector engine and the user opts in via the
+# `lancedb-backend` feature. Off by default — sqlite-vec is the default
+# embedded vector backend; LanceDB is the opt-in scale-up path for
+# corpora beyond ~50k chunks per file (IVF-PQ indexing → millions per
+# table). Arrow 58 is pinned to match LanceDB 0.29's internal dependency
+# so a `RecordBatch` built here is the same type LanceDB consumes (no
+# version-skew duplication).
+lancedb = { version = "0.29", optional = true, default-features = false }
+arrow-array = { version = "58", optional = true }
+arrow-schema = { version = "58", optional = true }
 
 # Optional (Phase 3 — server-mode backends). All four are off by default
 # and gated by their respective feature flag above.

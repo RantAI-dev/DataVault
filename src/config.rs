@@ -74,6 +74,8 @@ pub struct KbConfig {
     pub falkordb_graph: String,
     /// Tantivy index directory. Defaults to `<db_path.parent()>/tantivy/`.
     pub tantivy_path: Option<PathBuf>,
+    /// LanceDB dataset path. Defaults to `<db_path.parent()>/lancedb/`.
+    pub lancedb_path: Option<PathBuf>,
     /// Cozo path. Reserved for the future persistent variant — v0.2 always
     /// uses Cozo's in-memory engine and ignores this field.
     pub cozo_path: Option<PathBuf>,
@@ -142,6 +144,7 @@ impl KbConfig {
             falkordb_graph: env::var("DATAVAULT_FALKORDB_GRAPH")
                 .unwrap_or_else(|_| "datavault_graph".into()),
             tantivy_path: optional_var("DATAVAULT_TANTIVY_PATH").map(PathBuf::from),
+            lancedb_path: optional_var("DATAVAULT_LANCEDB_PATH").map(PathBuf::from),
             cozo_path: optional_var("DATAVAULT_COZO_PATH").map(PathBuf::from),
         })
     }

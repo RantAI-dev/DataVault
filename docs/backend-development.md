@@ -7,7 +7,7 @@ DataVault v0.2 ships multiple storage backends per trait:
 | Trait           | Default (embedded)              | Phase 2 alternatives          | Phase 3 server-mode       |
 |-----------------|---------------------------------|-------------------------------|---------------------------|
 | `MetadataStore` | `sqlite::SqliteStore`           | —                             | `postgres::PgMetadataStore` |
-| `VectorStore`   | `sqlite::SqliteStore` (vec0)    | —                             | `qdrant::QdrantVectorStore` |
+| `VectorStore`   | `sqlite::SqliteStore` (vec0)    | `lancedb` (opt-in scale)¹     | `qdrant::QdrantVectorStore` |
 | `LexicalStore`  | `sqlite::SqliteStore` (FTS5)    | `tantivy`                     | `quickwit::QuickwitLexicalStore` |
 | `GraphStore`    | — (none)                        | `cozo` (in-memory)            | `falkordb::FalkorGraphStore` |
 
@@ -17,6 +17,12 @@ Each Phase 3 backend lives behind a Cargo feature flag and is **off by default**
 - `qdrant-backend` — pulls `qdrant-client` 1.18 (gRPC via tonic).
 - `quickwit-backend` — no new dep; talks REST via the existing `reqwest`.
 - `falkordb-backend` — pulls `falkordb` 0.2 (Redis-protocol Cypher client).
+
+¹ `lancedb-backend` — pure-Rust columnar vector store (no native build
+deps); pulls `lancedb` 0.29 + Arrow 58 + DataFusion (~50 MB compiled).
+Off by default. Recommended once a client outgrows sqlite-vec's linear
+scan (typically ~50k chunks per file); LanceDB's IVF-PQ indexing scales
+embedded vector search to millions of vectors per table.
 
 ## Running the server-backend tests
 
@@ -141,7 +147,7 @@ connection string) fails fast with a clear `KbError::Config`,
 | Variable                          | Default                       | Required when                                            |
 |-----------------------------------|-------------------------------|----------------------------------------------------------|
 | `DATAVAULT_METADATA_BACKEND`      | `sqlite`                      | always — accepts `sqlite` \| `postgres`                  |
-| `DATAVAULT_VECTOR_BACKEND`        | `sqlite`                      | always — accepts `sqlite` \| `qdrant`                    |
+| `DATAVAULT_VECTOR_BACKEND`        | `sqlite`                      | always — accepts `sqlite` \| `lancedb`² \| `qdrant`      |
 | `DATAVAULT_LEXICAL_BACKEND`       | `sqlite`                      | always — accepts `sqlite` \| `tantivy` \| `quickwit`     |
 | `DATAVAULT_GRAPH_BACKEND`         | `none`                        | always — accepts `none` \| `cozo` \| `falkordb`          |
 | `DATAVAULT_POSTGRES_URL`          | —                             | `metadata=postgres`                                      |
@@ -152,8 +158,15 @@ connection string) fails fast with a clear `KbError::Config`,
 | `DATAVAULT_FALKORDB_URL`          | `redis://localhost:6379`      | `graph=falkordb`                                         |
 | `DATAVAULT_FALKORDB_GRAPH`        | `datavault_graph`             | `graph=falkordb`                                         |
 | `DATAVAULT_TANTIVY_PATH`          | `<db_dir>/tantivy/`           | `lexical=tantivy` (optional override)                    |
+| `DATAVAULT_LANCEDB_PATH`          | `<db_dir>/lancedb/`           | `vector=lancedb` (optional override)                     |
 | `DATAVAULT_COZO_PATH`             | in-memory                     | reserved for the future persistent Cozo variant          |
 | `DATAVAULT_DB_PATH`               | platform data dir / `./kb.db` | always (Sqlite DB file + sibling-path anchor)            |
+
+² `lancedb` is an opt-in scale backend; recommended once a client
+crosses ~50k chunks per file. Build via `cargo --features
+lancedb-backend`. Adds ~50 MB of Arrow + DataFusion to binary size; off
+by default. Default vector backend stays sqlite-vec — no surprises for
+operators who set nothing.
 
 Path-style env vars default to siblings of `DATAVAULT_DB_PATH` (e.g.
 when `DATAVAULT_DB_PATH=/data/datavault/kb.db`, Tantivy lives at
@@ -194,22 +207,26 @@ cargo run --release \
     --bin datavault-server -- --bind 0.0.0.0:8080
 ```
 
-#### 3) Fully embedded: Cozo for graph, Tantivy for lexical
+#### 3) Fully embedded: Cozo for graph, LanceDB for scale-out vectors
 
-A laptop-friendly setup with no external services and a knowledge graph:
+A laptop-friendly setup with no external services, a knowledge graph,
+and the LanceDB scale backend for larger embedded corpora:
 
 ```bash
-export DATAVAULT_LEXICAL_BACKEND=tantivy
+export DATAVAULT_VECTOR_BACKEND=lancedb
 export DATAVAULT_GRAPH_BACKEND=cozo
-# Metadata + vector stay on SQLite (the default).
+# Metadata + lexical stay on SQLite (the default).
 
 cargo run \
-    --features 'tantivy-backend cozo-backend' \
+    --features 'lancedb-backend cozo-backend' \
     --bin datavault -- list
 ```
 
-Tantivy writes to `<db_dir>/tantivy/`, Cozo runs in-memory (v0.2 ships
+LanceDB writes to `<db_dir>/lancedb/`, Cozo runs in-memory (v0.2 ships
 only the `mem` engine; persistent Cozo is deferred to a later phase).
+Default builds use sqlite-vec for vectors — enable `lancedb-backend`
+only once a deployment outgrows it (~50k chunks per file is a good
+threshold).
 
 #### 4) Fully server: Postgres + Qdrant + Quickwit + FalkorDB
 
