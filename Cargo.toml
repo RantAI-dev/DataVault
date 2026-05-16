@@ -2,6 +2,7 @@
 name = "datavault"
 version = "0.1.0"
 edition = "2021"
+resolver = "2"
 license = "Apache-2.0"
 description = "Embedded knowledge base — sqlite-vec storage, OpenRouter embeddings, hybrid retrieval"
 repository = "https://github.com/RantAI-dev/DataVault"
@@ -33,6 +34,23 @@ zvec-backend = ["dep:zvec-bindings"]
 lancedb-backend = ["dep:lancedb", "dep:arrow-array", "dep:arrow-schema"]
 tantivy-backend = ["dep:tantivy"]
 cozo-backend = ["dep:cozo"]
+
+# Phase 3 (v0.2) — server-mode backends. Each gates one trait impl that
+# talks to an external service over the network: postgres-backend →
+# MetadataStore (sqlx + Postgres wire), qdrant-backend → VectorStore
+# (qdrant-client gRPC), quickwit-backend → LexicalStore (reqwest REST),
+# falkordb-backend → GraphStore (FalkorDB over Redis protocol). The
+# integration tests for these backends are `#[ignore]`-gated so the
+# default `cargo test` flow does not require any service running; bring
+# services up via `docker-compose.dev.yml` at repo root and run with
+# `cargo test --features '...' -- --ignored`.
+postgres-backend = ["dep:sqlx-core", "dep:sqlx-postgres"]
+qdrant-backend = ["dep:qdrant-client"]
+# quickwit-backend has no new dep — it speaks REST via the existing
+# `reqwest` dependency. The feature still exists so `mod` gating and
+# clippy targets line up with the other Phase 3 backends.
+quickwit-backend = []
+falkordb-backend = ["dep:falkordb"]
 
 [dependencies]
 # Core
@@ -98,6 +116,37 @@ cozo = { version = "0.7", optional = true, default-features = false, features = 
 lancedb = { version = "0.29", optional = true, default-features = false }
 arrow-array = { version = "58", optional = true }
 arrow-schema = { version = "58", optional = true }
+
+# Optional (Phase 3 — server-mode backends). All four are off by default
+# and gated by their respective feature flag above.
+#
+# sqlx: PostgreSQL wire driver. `runtime-tokio` + `tls-rustls` keeps the
+# transitive native-deps small (no openssl-sys). The `chrono` / `json` /
+# `macros` features cover the column types `MetadataStore` needs without
+# pulling sqlx's `any` umbrella driver.
+#
+# qdrant-client: Qdrant's official gRPC client (tonic-based). We disable
+# default features (`download_snapshots` pulls reqwest+futures-util) and
+# re-enable only `serde` so payload (de)serialization works against our
+# `Chunk` / `ChunkMetadata` types.
+#
+# falkordb: FalkorDB's Rust client (wraps redis-rs with a Cypher-friendly
+# API). The `tokio-rustls` feature gives us async + TLS without pulling
+# openssl-sys, matching the rest of the crate.
+# NOTE: We deliberately depend on `sqlx-core` + `sqlx-postgres` directly
+# instead of the `sqlx` umbrella crate. The umbrella crate declares
+# `sqlx-sqlite` as an `optional = true` dep, and cargo's resolver still
+# evaluates a version even when the `sqlite` feature is off — which then
+# pulls `libsqlite3-sys ^0.30.1` and collides with `rusqlite`'s
+# `libsqlite3-sys ^0.35.0` over the shared `links = "sqlite3"` value.
+# Splitting the dep skips sqlx-sqlite entirely and resolves the conflict.
+# Functionally identical for our usage — we only need `PgPool` + raw
+# `sqlx::query*` macros, both of which `sqlx-core` re-exports through
+# `sqlx-postgres`.
+sqlx-core = { version = "0.8.6", optional = true, default-features = false, features = ["_rt-tokio", "_tls-rustls-ring-webpki", "json", "migrate"] }
+sqlx-postgres = { version = "0.8.6", optional = true, default-features = false, features = ["chrono", "json", "migrate"] }
+qdrant-client = { version = "1.18", optional = true, default-features = false, features = ["serde"] }
+falkordb = { version = "0.2", optional = true, default-features = false, features = ["tokio-rustls"] }
 
 [dev-dependencies]
 tempfile = "3"
