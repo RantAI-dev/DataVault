@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use rusqlite::params;
 
 use super::SqliteStore;
-use crate::store::SearchFilter;
+use crate::store::{SearchFilter, VectorHit};
 use crate::{Chunk, ChunkId, ChunkMetadata, DocumentId, KbError, KbResult, SearchResult};
 
 /// Serialize a slice of `f32`s into the little-endian byte layout the
@@ -300,6 +300,115 @@ impl SqliteStore {
             )?;
             tx.commit()?;
             Ok(())
+        })
+        .await
+        .map_err(|e| KbError::Other(format!("join: {e}")))?
+    }
+
+    /// New trait-split API: KNN over vec0 + post-filter, returning
+    /// [`VectorHit`] rows WITHOUT joined doc metadata. Document title /
+    /// categories / subcategory are not selected — the orchestrator
+    /// enriches via [`crate::store::MetadataStore::get_documents_batch`].
+    ///
+    /// Today's SQLite layout still has every column available in one JOIN,
+    /// so this method is structurally identical to
+    /// [`Self::search_by_vector_impl`] minus the doc-metadata columns —
+    /// a future Qdrant / Zvec backend would not have those columns at all
+    /// and the trait boundary forces the orchestrator pattern.
+    pub(crate) async fn search_by_vector_hits_impl(
+        &self,
+        query: &[f32],
+        limit: usize,
+        filter: &SearchFilter,
+    ) -> KbResult<Vec<VectorHit>> {
+        if query.len() != self.embedding_dim {
+            return Err(KbError::DimensionMismatch {
+                expected: self.embedding_dim,
+                got: query.len(),
+                index: 0,
+            });
+        }
+        let conn = self.conn.clone();
+        let query_bytes = serialize_float32(query);
+        let limit_i = limit as i64;
+        let filter = filter.clone();
+
+        tokio::task::spawn_blocking(move || -> KbResult<Vec<VectorHit>> {
+            let conn = conn.blocking_lock();
+            let allowed_doc_ids = resolve_allowed_documents(&conn, &filter)?;
+            let knn_limit = (limit_i.saturating_mul(4)).max(limit_i).max(8);
+
+            let mut stmt = conn.prepare(
+                "SELECT v.rowid, v.distance
+                 FROM chunk_vec v
+                 WHERE v.embedding MATCH ?1 AND k = ?2
+                 ORDER BY v.distance",
+            )?;
+            let mut rows = stmt.query(params![query_bytes, knn_limit])?;
+            let mut hits: Vec<(i64, f32)> = Vec::new();
+            while let Some(row) = rows.next()? {
+                let rid: i64 = row.get(0)?;
+                let dist: f32 = row.get(1)?;
+                hits.push((rid, dist));
+            }
+            drop(rows);
+            drop(stmt);
+
+            // Join only to `chunk` (not `document`) — but still need
+            // `document.deleted_at IS NULL` guard so soft-deleted parents
+            // hide their chunks. Selecting just the doc's deleted_at flag
+            // keeps the surface tight without leaking metadata into the hit.
+            let mut chunk_stmt = conn.prepare(
+                "SELECT c.id, c.document_id, c.content, c.metadata_json,
+                        c.contextual_prefix
+                 FROM chunk c
+                 JOIN document d ON d.id = c.document_id
+                 WHERE c.rowid = ?1 AND d.deleted_at IS NULL",
+            )?;
+
+            let mut results = Vec::with_capacity(limit);
+            for (rid, dist) in hits {
+                let mut crow = chunk_stmt.query(params![rid])?;
+                let Some(r) = crow.next()? else { continue };
+                let chunk_id: String = r.get("id")?;
+                let document_id: String = r.get("document_id")?;
+                if let Some(allowed) = &allowed_doc_ids {
+                    if !allowed.contains(&document_id) {
+                        continue;
+                    }
+                }
+                let metadata_json: String = r.get("metadata_json")?;
+                // Parse section + contextual_prefix from chunk metadata
+                // JSON; fall back to the column-level `contextual_prefix`
+                // when the JSON shape is malformed (matches the legacy
+                // `search_by_vector_impl` fallback chain).
+                let parsed: Option<ChunkMetadata> = serde_json::from_str(&metadata_json).ok();
+                let section = parsed.as_ref().and_then(|m| m.section.clone());
+                let contextual_prefix = parsed
+                    .as_ref()
+                    .and_then(|m| m.contextual_prefix.clone())
+                    .or_else(|| r.get("contextual_prefix").ok().flatten());
+
+                let similarity = 1.0 - dist;
+                if let Some(min) = filter.min_similarity {
+                    if similarity < min {
+                        continue;
+                    }
+                }
+
+                results.push(VectorHit {
+                    id: ChunkId(chunk_id),
+                    document_id: DocumentId(document_id),
+                    content: r.get("content")?,
+                    section,
+                    similarity,
+                    contextual_prefix,
+                });
+                if results.len() >= limit {
+                    break;
+                }
+            }
+            Ok(results)
         })
         .await
         .map_err(|e| KbError::Other(format!("join: {e}")))?

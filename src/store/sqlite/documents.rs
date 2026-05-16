@@ -217,6 +217,50 @@ impl SqliteStore {
         .map_err(|e| KbError::Other(format!("join: {e}")))?
     }
 
+    /// Batch fetch documents by id in one round-trip. Skips soft-deleted
+    /// rows (`deleted_at IS NULL`) to match every other read path. Returns
+    /// docs in whatever order the SQL engine emits — callers that need a
+    /// specific order re-index by id on the result.
+    ///
+    /// Backs [`crate::store::MetadataStore::get_documents_batch`], used by
+    /// the retrieval orchestrator to enrich [`crate::store::VectorHit`] /
+    /// [`crate::store::Bm25Hit`] sets without N+1-ing the metadata store.
+    pub(crate) async fn get_documents_batch_impl(
+        &self,
+        ids: &[DocumentId],
+    ) -> KbResult<Vec<Document>> {
+        if ids.is_empty() {
+            return Ok(Vec::new());
+        }
+        let conn = self.conn.clone();
+        let ids: Vec<String> = ids.iter().map(|d| d.0.clone()).collect();
+        tokio::task::spawn_blocking(move || -> KbResult<Vec<Document>> {
+            let conn = conn.blocking_lock();
+            // Inline `IN (?,?,?)` — id list bounded by caller (retrieve
+            // pipeline caps at fetch_limit, typically ≤ rerank_initial_k).
+            // SQLite's default SQLITE_MAX_VARIABLE_NUMBER is 999; we never
+            // come close in practice.
+            let placeholders = std::iter::repeat_n("?", ids.len())
+                .collect::<Vec<_>>()
+                .join(",");
+            let sql = format!(
+                "SELECT * FROM document
+                 WHERE id IN ({placeholders}) AND deleted_at IS NULL"
+            );
+            let mut stmt = conn.prepare(&sql)?;
+            let params: Vec<&dyn rusqlite::ToSql> =
+                ids.iter().map(|s| s as &dyn rusqlite::ToSql).collect();
+            let mut rows = stmt.query(params.as_slice())?;
+            let mut out = Vec::with_capacity(ids.len());
+            while let Some(row) = rows.next()? {
+                out.push(map_row(row)?);
+            }
+            Ok(out)
+        })
+        .await
+        .map_err(|e| KbError::Other(format!("join: {e}")))?
+    }
+
     pub(crate) async fn record_retrieval_hits_impl(&self, ids: &[DocumentId]) -> KbResult<()> {
         if ids.is_empty() {
             return Ok(());

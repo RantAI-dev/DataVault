@@ -17,6 +17,7 @@ pub mod documents;
 pub mod drift;
 pub mod schema;
 mod trait_impl;
+mod traits_v2;
 
 /// SQLite-backed KB store. Uses a single connection guarded by a `Mutex` —
 /// SQLite is internally serialized anyway, and the synchronous rusqlite API
