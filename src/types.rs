@@ -78,3 +78,24 @@ pub struct Category {
     pub is_system: bool,
     pub organization_id: Option<String>,
 }
+
+/// Stable id for an entity node in the optional [`crate::store::GraphStore`]
+/// backend. Opaque string so different graph engines (Cozo, FalkorDB,
+/// in-memory adjacency lists) can keep their own id scheme.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct EntityId(pub String);
+
+/// Graph node representing a named entity discovered during ingestion.
+/// `document_id` / `chunk_id` are optional because some entities are
+/// derived from cross-document inference and don't trace back to a single
+/// source row. The trait + struct ship in v0.2 with no impl yet — real
+/// backends arrive in v0.3.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Entity {
+    pub id: EntityId,
+    pub name: String,
+    pub entity_type: String,
+    pub confidence: f32,
+    pub document_id: Option<DocumentId>,
+    pub chunk_id: Option<ChunkId>,
+}
