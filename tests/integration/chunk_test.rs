@@ -26,10 +26,17 @@ fn short_doc_yields_single_chunk() {
 
 #[test]
 fn long_doc_splits_with_overlap() {
+    // Use `.as_str()` (not `&...`) to force `Add<&str>` resolution.
+    // smartstring 1.0 (transitive dep when cozo-backend is on) adds
+    // `impl Add<SmartString> for String`, which makes `String + &String`
+    // ambiguous because the compiler can't pick between `&str` deref and
+    // a (non-existent) `&SmartString` impl.
+    let alphas = "alpha ".repeat(300);
+    let betas = "beta ".repeat(300);
     let body = "## Section A\n".to_owned()
-        + &"alpha ".repeat(300)
+        + alphas.as_str()
         + "\n\n## Section B\n"
-        + &"beta ".repeat(300);
+        + betas.as_str();
     let chunks = chunk_document(
         &body,
         "T",
@@ -89,10 +96,14 @@ fn respects_priority_separators() {
     // Content with both `\n## ` and `. ` boundaries. With a tight size, the
     // splitter should prefer breaking at `\n## ` (heading) before sentence
     // boundaries. Filler that won't fit in one chunk forces splitting.
+    // .as_str() — see `long_doc_splits_with_overlap` for the smartstring
+    // coherence note.
+    let alphas = "alpha-line one. alpha-line two. ".repeat(20);
+    let betas = "beta-line one. beta-line two. ".repeat(20);
     let body = "## Alpha\n".to_owned()
-        + &"alpha-line one. alpha-line two. ".repeat(20)
+        + alphas.as_str()
         + "\n## Beta\n"
-        + &"beta-line one. beta-line two. ".repeat(20);
+        + betas.as_str();
     let chunks = chunk_document(
         &body,
         "T",
