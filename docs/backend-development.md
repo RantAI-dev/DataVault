@@ -123,3 +123,131 @@ the `redis` crate; we use its async variant. Because
 verbatim without escaping, we build the Cypher query manually with
 an `escape_cypher_str` helper to neutralize quotes / backslashes in
 caller-supplied entity names.
+
+## Configuring backends
+
+Phase 4 of v0.2 wires every backend impl through a single factory
+(`datavault::build_data_layer`) driven by `DATAVAULT_*_BACKEND` env
+vars. Both the `datavault` CLI and the `datavault-server` HTTP
+service read these at startup; misconfiguration (selecting a backend
+whose feature isn't compiled in, or a server backend with no
+connection string) fails fast with a clear `KbError::Config`,
+**never** a silent SQLite fallback.
+
+### Full env-var table
+
+| Variable                          | Default                       | Required when                                            |
+|-----------------------------------|-------------------------------|----------------------------------------------------------|
+| `DATAVAULT_METADATA_BACKEND`      | `sqlite`                      | always — accepts `sqlite` \| `postgres`                  |
+| `DATAVAULT_VECTOR_BACKEND`        | `sqlite`                      | always — accepts `sqlite` \| `zvec` \| `lancedb` \| `qdrant` |
+| `DATAVAULT_LEXICAL_BACKEND`       | `sqlite`                      | always — accepts `sqlite` \| `tantivy` \| `quickwit`     |
+| `DATAVAULT_GRAPH_BACKEND`         | `none`                        | always — accepts `none` \| `cozo` \| `falkordb`          |
+| `DATAVAULT_POSTGRES_URL`          | —                             | `metadata=postgres`                                      |
+| `DATAVAULT_QDRANT_URL`            | `http://localhost:6334`       | `vector=qdrant`                                          |
+| `DATAVAULT_QDRANT_COLLECTION`     | `datavault_chunks`            | `vector=qdrant`                                          |
+| `DATAVAULT_QUICKWIT_URL`          | `http://localhost:7280`       | `lexical=quickwit`                                       |
+| `DATAVAULT_QUICKWIT_INDEX`        | `datavault_lexical`           | `lexical=quickwit`                                       |
+| `DATAVAULT_FALKORDB_URL`          | `redis://localhost:6379`      | `graph=falkordb`                                         |
+| `DATAVAULT_FALKORDB_GRAPH`        | `datavault_graph`             | `graph=falkordb`                                         |
+| `DATAVAULT_TANTIVY_PATH`          | `<db_dir>/tantivy/`           | `lexical=tantivy` (optional override)                    |
+| `DATAVAULT_LANCEDB_PATH`          | `<db_dir>/lancedb/`           | `vector=lancedb` (optional override)                     |
+| `DATAVAULT_ZVEC_PATH`             | `<db_dir>/zvec/`              | `vector=zvec` (optional override)                        |
+| `DATAVAULT_COZO_PATH`             | in-memory                     | reserved for the future persistent Cozo variant          |
+| `DATAVAULT_DB_PATH`               | platform data dir / `./kb.db` | always (Sqlite DB file + sibling-path anchor)            |
+
+Path-style env vars default to siblings of `DATAVAULT_DB_PATH` (e.g.
+when `DATAVAULT_DB_PATH=/data/datavault/kb.db`, Tantivy lives at
+`/data/datavault/tantivy/`). Operators only need to set the path
+overrides when they want the indexes on a different volume.
+
+### Example deployments
+
+#### 1) Default embedded SQLite stack (no env needed)
+
+```bash
+# A bare invocation uses SQLite for metadata/vector/lexical, no graph.
+# The factory short-circuits into the single-store fast path.
+datavault list
+```
+
+This is what existing v0.1 deployments get for free — no migration.
+
+#### 2) Postgres + Qdrant + Tantivy hybrid
+
+Operators who already run Postgres + Qdrant + want faster local BM25:
+
+```bash
+export DATAVAULT_METADATA_BACKEND=postgres
+export DATAVAULT_VECTOR_BACKEND=qdrant
+export DATAVAULT_LEXICAL_BACKEND=tantivy
+
+export DATAVAULT_POSTGRES_URL='postgres://datavault:secret@db.internal:5432/kb'
+export DATAVAULT_QDRANT_URL='http://qdrant.internal:6334'
+export DATAVAULT_QDRANT_COLLECTION=prod_chunks
+
+# DATAVAULT_TANTIVY_PATH defaults to <DATAVAULT_DB_PATH parent>/tantivy/
+export DATAVAULT_DB_PATH=/var/lib/datavault/kb.db
+
+# Build needs the matching features compiled in.
+cargo run --release \
+    --features 'postgres-backend qdrant-backend tantivy-backend' \
+    --bin datavault-server -- --bind 0.0.0.0:8080
+```
+
+#### 3) Fully embedded: Cozo for graph, LanceDB for vectors
+
+A laptop-friendly setup with no external services and a knowledge graph:
+
+```bash
+export DATAVAULT_VECTOR_BACKEND=lancedb
+export DATAVAULT_GRAPH_BACKEND=cozo
+# Metadata + lexical stay on SQLite (the default).
+
+cargo run \
+    --features 'lancedb-backend cozo-backend' \
+    --bin datavault -- list
+```
+
+LanceDB writes to `<db_dir>/lancedb/`, Cozo runs in-memory (v0.2 ships
+only the `mem` engine; persistent Cozo is deferred to a later phase).
+
+#### 4) Fully server: Postgres + Qdrant + Quickwit + FalkorDB
+
+Production-style, every trait talks to its own service:
+
+```bash
+export DATAVAULT_METADATA_BACKEND=postgres
+export DATAVAULT_VECTOR_BACKEND=qdrant
+export DATAVAULT_LEXICAL_BACKEND=quickwit
+export DATAVAULT_GRAPH_BACKEND=falkordb
+
+export DATAVAULT_POSTGRES_URL='postgres://datavault@db:5432/kb'
+export DATAVAULT_QDRANT_URL='http://qdrant:6334'
+export DATAVAULT_QUICKWIT_URL='http://quickwit:7280'
+export DATAVAULT_FALKORDB_URL='redis://falkordb:6379'
+
+cargo run --release \
+    --features 'postgres-backend qdrant-backend quickwit-backend falkordb-backend' \
+    --bin datavault-server -- --bind 0.0.0.0:8080
+```
+
+The server logs the resolved tuple on the boot listen line, e.g.
+
+```
+datavault-server listening on http://0.0.0.0:8080 (backends: metadata=Postgres vector=Qdrant lexical=Quickwit graph=FalkorDb)
+```
+
+Connection strings are deliberately **not** logged — they may carry
+credentials.
+
+### Failure modes
+
+- **Backend selected but feature not compiled in** → `KbError::Config`
+  naming both the env var and the missing Cargo feature, e.g.
+  `"DATAVAULT_VECTOR_BACKEND=qdrant selected but the qdrant-backend
+  Cargo feature is not enabled"`.
+- **Postgres metadata without `DATAVAULT_POSTGRES_URL`** → `KbError::Config`
+  naming the missing URL var. No SQLite fallback.
+- **Unknown enum value** (e.g. `DATAVAULT_VECTOR_BACKEND=qdarnt`) →
+  `KbConfig::from_env()` rejects it at parse time, before the factory
+  is reached. Catches typos before they hit production.
