@@ -28,6 +28,8 @@ mod cli_test;
 mod config_test;
 #[path = "integration/embed_test.rs"]
 mod embed_test;
+#[path = "integration/factory_test.rs"]
+mod factory_test;
 #[path = "integration/extract_test.rs"]
 mod extract_test;
 #[path = "integration/file_test.rs"]
