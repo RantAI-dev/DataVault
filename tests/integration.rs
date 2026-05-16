@@ -72,3 +72,7 @@ mod qdrant_backend_test;
 #[cfg(feature = "quickwit-backend")]
 #[path = "integration/quickwit_backend_test.rs"]
 mod quickwit_backend_test;
+
+#[cfg(feature = "falkordb-backend")]
+#[path = "integration/falkordb_backend_test.rs"]
+mod falkordb_backend_test;

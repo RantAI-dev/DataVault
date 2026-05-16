@@ -45,6 +45,9 @@ pub mod qdrant;
 #[cfg(feature = "quickwit-backend")]
 pub mod quickwit;
 
+#[cfg(feature = "falkordb-backend")]
+pub mod falkordb;
+
 /// Filter applied to vector + hybrid searches. Mirrors the TS
 /// `VectorSearchOptions` filter subset (category, group_ids, document_ids,
 /// min_similarity). Default = match-all, which matches TS behavior.
