@@ -1,5 +1,7 @@
+use crate::store::{GraphBackend, LexicalBackend, MetadataBackend, VectorBackend};
 use crate::{KbError, KbResult};
 use std::env;
+use std::path::PathBuf;
 
 // Field shape mirrors TS `RagConfig` 1:1 for env-var parity. The four
 // `*_enabled` bools are independent feature toggles, not a state machine,
@@ -40,6 +42,45 @@ pub struct KbConfig {
     /// override this. Mirrors the same env-override pattern as
     /// `KB_EMBEDDING_BASE_URL`.
     pub openrouter_chat_url: String,
+
+    // ───────────────────────── Phase 4 (v0.2): backend selection ─────────
+    /// Which [`crate::store::MetadataStore`] impl to wire into
+    /// [`crate::store::DataLayer`]. Default `Sqlite`.
+    pub metadata_backend: MetadataBackend,
+    /// Which [`crate::store::VectorStore`] impl to wire into
+    /// [`crate::store::DataLayer`]. Default `Sqlite`.
+    pub vector_backend: VectorBackend,
+    /// Which [`crate::store::LexicalStore`] impl to wire into
+    /// [`crate::store::DataLayer`]. Default `Sqlite`.
+    pub lexical_backend: LexicalBackend,
+    /// Which optional [`crate::store::GraphStore`] impl to attach.
+    /// Default `None` (graph slot stays empty).
+    pub graph_backend: GraphBackend,
+
+    /// PostgreSQL connect URL (`postgres://user:pass@host:port/db`).
+    /// Required when `metadata_backend == Postgres`.
+    pub postgres_url: Option<String>,
+    /// Qdrant gRPC endpoint. Defaults to `http://localhost:6334`.
+    pub qdrant_url: String,
+    /// Qdrant collection name. Defaults to `datavault_chunks`.
+    pub qdrant_collection: String,
+    /// Quickwit REST endpoint. Defaults to `http://localhost:7280`.
+    pub quickwit_url: String,
+    /// Quickwit index id. Defaults to `datavault_lexical`.
+    pub quickwit_index: String,
+    /// FalkorDB Redis URL. Defaults to `redis://localhost:6379`.
+    pub falkordb_url: String,
+    /// FalkorDB graph name. Defaults to `datavault_graph`.
+    pub falkordb_graph: String,
+    /// Tantivy index directory. Defaults to `<db_path.parent()>/tantivy/`.
+    pub tantivy_path: Option<PathBuf>,
+    /// LanceDB dataset path. Defaults to `<db_path.parent()>/lancedb/`.
+    pub lancedb_path: Option<PathBuf>,
+    /// Cozo path. Reserved for the future persistent variant — v0.2 always
+    /// uses Cozo's in-memory engine and ignores this field.
+    pub cozo_path: Option<PathBuf>,
+    /// Zvec collection path. Defaults to `<db_path.parent()>/zvec/`.
+    pub zvec_path: Option<PathBuf>,
 }
 
 impl KbConfig {
@@ -87,6 +128,27 @@ impl KbConfig {
             )?,
             openrouter_chat_url: env::var("KB_OPENROUTER_CHAT_URL")
                 .unwrap_or_else(|_| "https://openrouter.ai/api/v1/chat/completions".into()),
+            metadata_backend: parse_backend("DATAVAULT_METADATA_BACKEND")?,
+            vector_backend: parse_backend("DATAVAULT_VECTOR_BACKEND")?,
+            lexical_backend: parse_backend("DATAVAULT_LEXICAL_BACKEND")?,
+            graph_backend: parse_backend("DATAVAULT_GRAPH_BACKEND")?,
+            postgres_url: optional_var("DATAVAULT_POSTGRES_URL"),
+            qdrant_url: env::var("DATAVAULT_QDRANT_URL")
+                .unwrap_or_else(|_| "http://localhost:6334".into()),
+            qdrant_collection: env::var("DATAVAULT_QDRANT_COLLECTION")
+                .unwrap_or_else(|_| "datavault_chunks".into()),
+            quickwit_url: env::var("DATAVAULT_QUICKWIT_URL")
+                .unwrap_or_else(|_| "http://localhost:7280".into()),
+            quickwit_index: env::var("DATAVAULT_QUICKWIT_INDEX")
+                .unwrap_or_else(|_| "datavault_lexical".into()),
+            falkordb_url: env::var("DATAVAULT_FALKORDB_URL")
+                .unwrap_or_else(|_| "redis://localhost:6379".into()),
+            falkordb_graph: env::var("DATAVAULT_FALKORDB_GRAPH")
+                .unwrap_or_else(|_| "datavault_graph".into()),
+            tantivy_path: optional_var("DATAVAULT_TANTIVY_PATH").map(PathBuf::from),
+            lancedb_path: optional_var("DATAVAULT_LANCEDB_PATH").map(PathBuf::from),
+            cozo_path: optional_var("DATAVAULT_COZO_PATH").map(PathBuf::from),
+            zvec_path: optional_var("DATAVAULT_ZVEC_PATH").map(PathBuf::from),
         })
     }
 
@@ -118,5 +180,32 @@ where
             ))
         }),
         _ => Ok(fallback),
+    }
+}
+
+/// Parse a backend-selection env var into the requested enum (`T`),
+/// returning `T::default()` on unset/empty. Unknown values become a
+/// `KbError::Config` instead of a panic, matching the policy for
+/// numeric env vars above.
+fn parse_backend<T>(key: &str) -> KbResult<T>
+where
+    T: std::str::FromStr + Default,
+    T::Err: std::fmt::Display,
+{
+    match env::var(key) {
+        Ok(raw) if !raw.is_empty() => raw
+            .parse::<T>()
+            .map_err(|e| KbError::Config(format!("{key}: {e}"))),
+        _ => Ok(T::default()),
+    }
+}
+
+/// Read an env var, returning `None` for unset or empty values. Useful
+/// for optional connection strings / path overrides where an explicit
+/// empty string should NOT be treated as a configured value.
+fn optional_var(key: &str) -> Option<String> {
+    match env::var(key) {
+        Ok(v) if !v.is_empty() => Some(v),
+        _ => None,
     }
 }

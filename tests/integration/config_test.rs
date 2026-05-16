@@ -1,3 +1,4 @@
+use datavault::store::{GraphBackend, LexicalBackend, MetadataBackend, VectorBackend};
 use datavault::KbConfig;
 
 use crate::common::ENV_LOCK;
@@ -32,9 +33,9 @@ fn defaults_match_ts_kb() {
     // this, an unrelated assertion failure cascades as a misleading
     // "poisoned mutex" panic here.
     let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
-    // Ensure no KB_* env vars leak into the test.
+    // Ensure no KB_* / DATAVAULT_* env vars leak into the test.
     for (k, _) in std::env::vars() {
-        if k.starts_with("KB_") {
+        if k.starts_with("KB_") || k.starts_with("DATAVAULT_") {
             unsafe {
                 std::env::remove_var(&k);
             }
@@ -67,6 +68,71 @@ fn defaults_match_ts_kb() {
     assert_eq!(
         cfg.openrouter_chat_url,
         "https://openrouter.ai/api/v1/chat/completions"
+    );
+
+    // Phase 4 — backend selection defaults: all-SQLite, no graph.
+    assert_eq!(cfg.metadata_backend, MetadataBackend::Sqlite);
+    assert_eq!(cfg.vector_backend, VectorBackend::Sqlite);
+    assert_eq!(cfg.lexical_backend, LexicalBackend::Sqlite);
+    assert_eq!(cfg.graph_backend, GraphBackend::None);
+    assert!(cfg.postgres_url.is_none());
+    assert_eq!(cfg.qdrant_url, "http://localhost:6334");
+    assert_eq!(cfg.qdrant_collection, "datavault_chunks");
+    assert_eq!(cfg.quickwit_url, "http://localhost:7280");
+    assert_eq!(cfg.quickwit_index, "datavault_lexical");
+    assert_eq!(cfg.falkordb_url, "redis://localhost:6379");
+    assert_eq!(cfg.falkordb_graph, "datavault_graph");
+    assert!(cfg.tantivy_path.is_none());
+    assert!(cfg.lancedb_path.is_none());
+    assert!(cfg.cozo_path.is_none());
+    assert!(cfg.zvec_path.is_none());
+}
+
+#[test]
+fn backend_env_overrides_apply() {
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let _env = EnvGuard(vec![
+        "DATAVAULT_METADATA_BACKEND",
+        "DATAVAULT_VECTOR_BACKEND",
+        "DATAVAULT_LEXICAL_BACKEND",
+        "DATAVAULT_GRAPH_BACKEND",
+        "DATAVAULT_POSTGRES_URL",
+        "DATAVAULT_QDRANT_URL",
+    ]);
+    unsafe {
+        std::env::set_var("DATAVAULT_METADATA_BACKEND", "postgres");
+        std::env::set_var("DATAVAULT_VECTOR_BACKEND", "qdrant");
+        std::env::set_var("DATAVAULT_LEXICAL_BACKEND", "tantivy");
+        std::env::set_var("DATAVAULT_GRAPH_BACKEND", "cozo");
+        std::env::set_var(
+            "DATAVAULT_POSTGRES_URL",
+            "postgres://u:p@example.invalid:5432/db",
+        );
+        std::env::set_var("DATAVAULT_QDRANT_URL", "http://qdrant.invalid:6334");
+    }
+    let cfg = KbConfig::from_env().expect("env config");
+    assert_eq!(cfg.metadata_backend, MetadataBackend::Postgres);
+    assert_eq!(cfg.vector_backend, VectorBackend::Qdrant);
+    assert_eq!(cfg.lexical_backend, LexicalBackend::Tantivy);
+    assert_eq!(cfg.graph_backend, GraphBackend::Cozo);
+    assert_eq!(
+        cfg.postgres_url.as_deref(),
+        Some("postgres://u:p@example.invalid:5432/db")
+    );
+    assert_eq!(cfg.qdrant_url, "http://qdrant.invalid:6334");
+}
+
+#[test]
+fn unknown_backend_returns_error() {
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let _env = EnvGuard(vec!["DATAVAULT_METADATA_BACKEND"]);
+    unsafe {
+        std::env::set_var("DATAVAULT_METADATA_BACKEND", "nonesuch");
+    }
+    let result = KbConfig::from_env();
+    assert!(
+        result.is_err(),
+        "unknown backend value must surface as KbError::Config"
     );
 }
 

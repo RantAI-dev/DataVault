@@ -139,6 +139,21 @@ fn test_cfg() -> KbConfig {
         // Default points at the public URL; per-test we overwrite to
         // `server.uri()` so we don't have to set KB_OPENROUTER_CHAT_URL.
         openrouter_chat_url: "http://localhost".into(),
+        metadata_backend: Default::default(),
+        vector_backend: Default::default(),
+        lexical_backend: Default::default(),
+        graph_backend: Default::default(),
+        postgres_url: None,
+        qdrant_url: "http://localhost:6334".into(),
+        qdrant_collection: "datavault_chunks".into(),
+        quickwit_url: "http://localhost:7280".into(),
+        quickwit_index: "datavault_lexical".into(),
+        falkordb_url: "redis://localhost:6379".into(),
+        falkordb_graph: "datavault_graph".into(),
+        tantivy_path: None,
+        lancedb_path: None,
+        cozo_path: None,
+        zvec_path: None,
     }
 }
 

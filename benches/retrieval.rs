@@ -129,6 +129,21 @@ fn bench_cfg() -> KbConfig {
         query_embed_cache_size: 256,
         query_embed_cache_ttl_ms: 5 * 60 * 1_000,
         openrouter_chat_url: "bench://fake".into(),
+        metadata_backend: Default::default(),
+        vector_backend: Default::default(),
+        lexical_backend: Default::default(),
+        graph_backend: Default::default(),
+        postgres_url: None,
+        qdrant_url: "http://localhost:6334".into(),
+        qdrant_collection: "datavault_chunks".into(),
+        quickwit_url: "http://localhost:7280".into(),
+        quickwit_index: "datavault_lexical".into(),
+        falkordb_url: "redis://localhost:6379".into(),
+        falkordb_graph: "datavault_graph".into(),
+        tantivy_path: None,
+        lancedb_path: None,
+        cozo_path: None,
+        zvec_path: None,
     }
 }
 

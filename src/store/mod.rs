@@ -271,3 +271,121 @@ impl DataLayer {
         self
     }
 }
+
+// ────────────────────────────────────────────────────────────────────────────
+// Backend selection enums — Phase 4 of v0.2 (runtime backend selection).
+//
+// Each variant names an impl that may or may not be compiled in via its
+// feature flag. The factory in `factory.rs` checks `cfg(feature = "...")`
+// and surfaces a `KbError::Config` at runtime if a selected backend wasn't
+// compiled in. Parsing from env via `FromStr` is lenient on case and
+// accepts a small set of synonyms so operators don't have to remember the
+// exact spelling.
+// ────────────────────────────────────────────────────────────────────────────
+
+/// Selects the [`MetadataStore`] implementation used by [`DataLayer`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MetadataBackend {
+    Sqlite,
+    Postgres,
+}
+
+impl Default for MetadataBackend {
+    fn default() -> Self {
+        Self::Sqlite
+    }
+}
+
+impl std::str::FromStr for MetadataBackend {
+    type Err = String;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s.to_ascii_lowercase().as_str() {
+            "sqlite" | "" => Ok(Self::Sqlite),
+            "postgres" | "postgresql" | "pg" => Ok(Self::Postgres),
+            other => Err(format!("unknown metadata backend: {other:?}")),
+        }
+    }
+}
+
+/// Selects the [`VectorStore`] implementation used by [`DataLayer`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum VectorBackend {
+    Sqlite,
+    Zvec,
+    LanceDb,
+    Qdrant,
+}
+
+impl Default for VectorBackend {
+    fn default() -> Self {
+        Self::Sqlite
+    }
+}
+
+impl std::str::FromStr for VectorBackend {
+    type Err = String;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s.to_ascii_lowercase().as_str() {
+            "sqlite" | "" => Ok(Self::Sqlite),
+            "zvec" => Ok(Self::Zvec),
+            "lancedb" | "lance" => Ok(Self::LanceDb),
+            "qdrant" => Ok(Self::Qdrant),
+            other => Err(format!("unknown vector backend: {other:?}")),
+        }
+    }
+}
+
+/// Selects the [`LexicalStore`] implementation used by [`DataLayer`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LexicalBackend {
+    Sqlite,
+    Tantivy,
+    Quickwit,
+}
+
+impl Default for LexicalBackend {
+    fn default() -> Self {
+        Self::Sqlite
+    }
+}
+
+impl std::str::FromStr for LexicalBackend {
+    type Err = String;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s.to_ascii_lowercase().as_str() {
+            "sqlite" | "" => Ok(Self::Sqlite),
+            "tantivy" => Ok(Self::Tantivy),
+            "quickwit" => Ok(Self::Quickwit),
+            other => Err(format!("unknown lexical backend: {other:?}")),
+        }
+    }
+}
+
+/// Selects the optional [`GraphStore`] implementation used by [`DataLayer`].
+///
+/// `None` is the default — the graph slot stays empty unless an operator
+/// opts in.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GraphBackend {
+    None,
+    Cozo,
+    FalkorDb,
+}
+
+impl Default for GraphBackend {
+    fn default() -> Self {
+        Self::None
+    }
+}
+
+impl std::str::FromStr for GraphBackend {
+    type Err = String;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s.to_ascii_lowercase().as_str() {
+            "none" | "" => Ok(Self::None),
+            "cozo" => Ok(Self::Cozo),
+            "falkordb" | "falkor" => Ok(Self::FalkorDb),
+            other => Err(format!("unknown graph backend: {other:?}")),
+        }
+    }
+}
