@@ -30,8 +30,7 @@ use crate::maintenance::{
 };
 use crate::rerank;
 use crate::retrieve::{RetrieveOptions, Retriever, SourceRef};
-use crate::store::sqlite::SqliteStore;
-use crate::store::DataLayer;
+use crate::store::{build_data_layer, DataLayer};
 use crate::{ChunkId, Document, DocumentId, KbConfig, KbResult, SearchResult};
 
 /// Preview length used when rendering chunk content into TOON rows. Keeps
@@ -552,12 +551,13 @@ pub fn resolve_db_path() -> PathBuf {
 
 async fn open_data_layer(cfg: &KbConfig) -> KbResult<DataLayer> {
     let path = resolve_db_path();
-    let store = SqliteStore::open(&path, cfg.embedding_dim).await?;
-    // SqliteStore implements MetadataStore + VectorStore + LexicalStore,
-    // so DataLayer::from_single wires the three trait slots from a single
-    // backend handle. Future per-layer backends would replace this with
-    // an explicit DataLayer { metadata, vector, lexical, graph } struct.
-    Ok(DataLayer::from_single(Arc::new(store)))
+    // Phase 4 (v0.2): per-trait backend selection driven by
+    // DATAVAULT_*_BACKEND env vars. Default (all-Sqlite) collapses to
+    // the same single-store layout `DataLayer::from_single` produced
+    // before, so existing deployments keep their behavior with no env
+    // changes. Other combinations (Tantivy + LanceDB, Postgres-backed
+    // metadata, etc.) are routed by the factory.
+    build_data_layer(cfg, &path).await
 }
 
 /// Print a TOON-formatted operational-error block to stdout.

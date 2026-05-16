@@ -35,8 +35,7 @@ use crate::maintenance::{
 };
 use crate::rerank::{self, Reranker};
 use crate::retrieve::{RetrieveOptions, Retriever, SourceRef};
-use crate::store::sqlite::SqliteStore;
-use crate::store::DataLayer;
+use crate::store::{build_data_layer, DataLayer};
 use crate::{Document, DocumentId, KbConfig, KbError};
 
 /// Upload size cap for the KB ingest route. 32 MiB covers a typical
@@ -127,14 +126,21 @@ async fn ensure_kb_ctx() -> Result<Arc<KbContext>, ApiError> {
 
 async fn build_ctx(path: &std::path::Path) -> Result<Arc<KbContext>, String> {
     let cfg = KbConfig::from_env().map_err(|e| format!("kb config: {e}"))?;
-    let store = SqliteStore::open(path, cfg.embedding_dim)
-        .await
-        .map_err(|e| format!("sqlite open ({}): {e}", path.display()))?;
-    // SqliteStore implements MetadataStore + VectorStore + LexicalStore,
-    // so DataLayer::from_single wires the three trait slots from one
-    // backend handle. Graph slot stays None (no SqliteStore graph impl
-    // in v0.2).
-    let data = DataLayer::from_single(Arc::new(store));
+    // Phase 4 (v0.2): use the runtime-selectable factory so the HTTP
+    // server honors DATAVAULT_*_BACKEND just like the CLI. Default
+    // (all-Sqlite) is the same single-store deployment used before;
+    // operators opt into hybrid stacks via env. We deliberately avoid
+    // logging the connection-string fields (postgres_url etc.) verbatim
+    // since they may carry credentials — surface only the failure mode.
+    let data = build_data_layer(&cfg, path).await.map_err(|e| {
+        format!(
+            "data layer ({:?}/{:?}/{:?}/{:?}): {e}",
+            cfg.metadata_backend,
+            cfg.vector_backend,
+            cfg.lexical_backend,
+            cfg.graph_backend
+        )
+    })?;
     let embedder = embed::make_provider(&cfg).map_err(|e| format!("embed provider: {e}"))?;
     let reranker = rerank::make_reranker(&cfg).map(Arc::from);
     Ok(Arc::new(KbContext {
